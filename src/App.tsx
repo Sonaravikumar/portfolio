@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import About from "./components/About";
@@ -8,8 +9,11 @@ import Projects from "./components/projects/Projects";
 import Architecture from "./components/Architecture";
 import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
+import { architectures } from "./data/portfolio";
 
 function App() {
+  const [selectedArchId, setSelectedArchId] = useState<string>(architectures[0].id);
+
   return (
     <>
       <Navbar />
@@ -18,8 +22,8 @@ function App() {
       <Roadmap />
       <Skills />
       <Experience />
-      <Projects />
-      <Architecture />
+      <Projects onSelectArchitecture={setSelectedArchId} />
+      <Architecture selectedId={selectedArchId} onSelectId={setSelectedArchId} />
       <Certifications />
       <Contact />
       <footer className="footer">

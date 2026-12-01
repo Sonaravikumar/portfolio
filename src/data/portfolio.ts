@@ -9,17 +9,17 @@ export const profile = {
 
   about: {
     intro:
-      "AI & Backend Developer specializing in scalable backend architectures, intelligent automation, and AI-powered products.",
+      "AI & Backend Developer specializing in scalable backend architectures, multi-model AI pipelines, and high-throughput media systems.",
 
     highlights: [
-      "Build high-performance APIs with Node.js & Express.js",
-      "Integrate open-source models (Qwen), Claude MCP & ComfyUI workflows",
-      "Design automation workflows and messaging systems",
-      "Develop cloud-ready applications with MongoDB & PostgreSQL",
+      "Build high-performance APIs with Node.js, Express.js & Python FastAPI",
+      "Integrate 14 AI video & 10 AI image models, Qwen, Claude MCP & ComfyUI workflows",
+      "Engineer FFmpeg & Z-Depth map video pipelines (WebGPU, WebCodecs & PyTorch)",
+      "Develop cloud-ready systems with MongoDB, PostgreSQL, Redis, RabbitMQ & AWS S3",
     ],
 
     outro:
-      "Passionate about combining software engineering and artificial intelligence to create impactful digital solutions.",
+      "Passionate about combining backend engineering, open-source media pipelines, and artificial intelligence to create impactful digital solutions.",
   },
 };
 
@@ -40,11 +40,11 @@ export const skillCategories = [
   },
   {
     title: "AI & Integrations",
-    description: "AI services, open-source models & agentic systems",
+    description: "AI services, multi-model APIs & agentic systems",
     skills: [
       "Model Context Protocol (MCP)",
-      "ComfyUI (HDR & Upscaling)",
-      "Qwen (Open Source LLMs)",
+      "14 AI Video Models",
+      "10 AI Image Models",
       "Claude API",
       "OpenAI API",
       "BytePlus Seedance 2.5",
@@ -54,6 +54,16 @@ export const skillCategories = [
       "Meta WhatsApp Cloud API",
       "Razorpay Gateway",
       "Email Automation"
+    ]
+  },
+  {
+    title: "Open-Source & Custom Pipelines",
+    description: "Self-hosted models, ComfyUI workflows & open-source media code",
+    skills: [
+      "ComfyUI (HDR & Upscaling)",
+      "Qwen (Open Source LLMs)",
+      "Z-Depth Map Video Generation",
+      "FFmpeg"
     ]
   },
   {
@@ -71,6 +81,7 @@ export const skillCategories = [
     skills: [
       "JavaScript (ES6+)",
       "TypeScript",
+      "Python",
       "HTML5",
       "CSS3"
     ]
@@ -119,20 +130,27 @@ export const experiences: import("../types/portfolio").Experience[] = [
     isCurrent: true,
     description: [
       "Developed and maintained scalable REST APIs using Node.js, Express.js, and MongoDB with authentication and role-based access control.",
+      "Integrated 14 AI video models and 10 AI image models (including BytePlus Seedance 2.5, ComfyUI workflows, Claid AI, and OpenAI) into unified multi-model generation pipelines.",
       "Integrated open-source Qwen LLMs alongside commercial AI APIs to optimize inference costs and power script and scene generation pipelines.",
       "Engineered automated ComfyUI node workflows with latent HDR upscaling for high-resolution visual and cinematic storyboard rendering.",
+      "Built a standalone Z-Depth map video generator project (Python, React.js, Node.js, FFmpeg) for Kelly Gang, synthesizing depth-aware 2.5D parallax camera motion and depth-guided video sequences from static storyboard frames.",
+      "Engineered automated FFmpeg media pipelines for video transcoding, frame-to-video rendering, audio-video synchronization, and clip stitching.",
       "Built custom Model Context Protocol (MCP) servers to interface Claude with internal databases, tools, and production workflows.",
       "Implemented asynchronous background job processing and distributed task queues using RabbitMQ.",
-      "Integrated AI and third-party services including ElevenLabs voice cloning, BytePlus Seedance 2.5, Meta WhatsApp Cloud API, and Razorpay.",
-      "Developed automation workflows including keyword-based messaging, broadcast campaigns, and scheduled notifications.",
-      "Debugged production issues and improved system reliability, security, and performance."
+      "Integrated third-party and media services including ElevenLabs voice cloning, Meta WhatsApp Cloud API, and Razorpay.",
+      "Developed automation workflows including keyword-based messaging, broadcast campaigns, and scheduled notifications, while improving production reliability, security, and performance."
     ],
     skills: [
       "Node.js",
       "Express.js",
       "MongoDB",
       "Model Context Protocol (MCP)",
+      "14 AI Video Models",
+      "10 AI Image Models",
+      "FFmpeg",
+      "Python",
       "ComfyUI",
+      "Z-Depth Map Video",
       "Qwen (Open Source)",
       "Claude API",
       "OpenAI API",
@@ -199,8 +217,11 @@ export const projects: import("../types/portfolio").Project[] = [
     status: "In Development",
     description: [
       "Architecting a full-stack AI movie production platform capable of generating scripts, scenes, shots, storyboards, characters, props, worlds, sound, and production assets from natural language prompts.",
+      "Orchestrated 14 AI video models and 10 AI image models behind unified generation adapters for multi-style character consistency, scene rendering, and cinematic video synthesis.",
       "Integrated open-source Qwen models alongside commercial LLMs for cost-effective script analysis, character reasoning, and scene prompt expansion.",
       "Engineered automated ComfyUI workflows for HDR-resolution image upscaling, visual consistency, and cinematic storyboard rendering.",
+      "Built a Z-Depth map video generator pipeline that estimates scene depth maps and renders smooth 2.5D parallax camera motion and depth-guided video sequences from storyboard frames.",
+      "Implemented FFmpeg post-production pipelines for video encoding, frame-to-video assembly, audio-voiceover synchronization, and final scene stitching.",
       "Implemented custom Model Context Protocol (MCP) servers with Claude to enable autonomous agentic tool calling, asset management, and workflow orchestration.",
       "Designed backend orchestration workflows for scene management, asset generation, voice cloning, and production pipeline automation using scalable Node.js services."
     ],
@@ -208,9 +229,14 @@ export const projects: import("../types/portfolio").Project[] = [
       "Node.js",
       "Express.js",
       "MongoDB",
-      "ComfyUI",
-      "Qwen (Open Source)",
       "Claude & MCP",
+      "14 AI Video Models",
+      "10 AI Image Models",
+      "FFmpeg",
+      "Python",
+      "ComfyUI",
+      "Z-Depth Map Video",
+      "Qwen (Open Source)",
       "OpenAI API",
       "BytePlus Seedance 2.5",
       "Claid AI",
@@ -219,6 +245,32 @@ export const projects: import("../types/portfolio").Project[] = [
       "REST APIs"
     ],
     architectureId: "kellygang"
+  },
+  {
+    title: "Z-Depth Map Video Generator",
+    category: "Full-Stack & WebGPU Media",
+    tagline: "Dual-architecture Image & Video Depth Map Generator built on Depth Anything: in-browser WebGPU + WebCodecs Studio and a full-stack Python FastAPI, Express, MongoDB & S3 pipeline.",
+    status: "Private Repository",
+    description: [
+      "WebGPU Studio (In-Browser): Built a client-side depth video generator running Xenova/depth-anything-small-hf on WebGPU (with WASM fallback) and encoding MP4s directly in Chrome/Edge via WebCodecs VideoEncoder and mp4-muxer.",
+      "Media Depth Studio (Python + PyTorch): Engineered a FastAPI inference service using Depth Anything (DPT + DINOv2) supporting vits, vitb, and vitl encoders with CUDA GPU/CPU auto-detection and a standalone CLI (run_video.py) for batch video depth.",
+      "Express Orchestration & Cloud Storage: Built REST APIs (/api/depth/generate, /status/:jobId, /cancel/:jobId, /list, /:id) with JWT auth, live frame-by-frame progress tracking, job cancellation, AWS S3 / DigitalOcean Spaces uploads, and MongoDB DepthVideo & DepthImage schemas.",
+      "React + Vite Studio UI: Implemented synchronized side-by-side source vs. depth video playback (play, seek, restart), Inferno colormap or grayscale modes, and Depth-Only vs. Side-by-Side image & video export."
+    ],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PyTorch",
+      "React.js",
+      "WebGPU",
+      "WebCodecs",
+      "mp4-muxer",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "AWS S3"
+    ],
+    architectureId: "zdepth"
   },
   {
     title: "CareerPro AI",
@@ -317,6 +369,7 @@ export const architectures: import("../types/portfolio").Architecture[] = [
       "Agentic Claude & MCP Tooling",
       "Qwen Open-Source LLM Pipeline",
       "ComfyUI HDR Frame Generation",
+      "Z-Depth Map Video Generator",
       "Script & Storyboard Automation",
       "AI Voice Cloning & Soundscapes",
       "AI Video Production Pipeline"
@@ -325,6 +378,7 @@ export const architectures: import("../types/portfolio").Architecture[] = [
       "Agentic Tooling via Claude MCP: Deployed custom Model Context Protocol (MCP) servers allowing Claude to securely inspect project schemas, trigger workflows, and manage production assets.",
       "Open-Source Inference with Qwen: Utilized Qwen open-source models alongside proprietary LLMs for cost-efficient script breakdown, character logic, and high-fidelity prompt generation.",
       "ComfyUI Node Pipelines: Built dedicated ComfyUI worker workflows for multi-pass HDR upscaling and latent refinement, ensuring production-grade visual resolution.",
+      "Z-Depth Map Video Generation: Built a depth-estimation and 2.5D parallax rendering pipeline that converts static storyboard frames into depth-guided cinematic video shots with controlled camera motion.",
       "Modular Production Workflow: Split script generation, scene management, storyboard generation, asset creation, voice cloning, and video production into independent services to improve scalability.",
       "Centralized Asset & Audio Store: Designed shared repositories for characters, props, locations, voice clones, and generated media to ensure strict cinematic continuity across production stages."
     ],
@@ -367,7 +421,7 @@ export const architectures: import("../types/portfolio").Architecture[] = [
         type: "integration",
         protocol: "REST / WebSockets",
         detail:
-          "Executes ComfyUI node workflows for HDR image upscaling, visual consistency, voice cloning, and AI-generated video sequences."
+          "Executes ComfyUI node workflows for HDR image upscaling, Z-Depth map estimation & 2.5D parallax video generation, visual consistency, voice cloning, and AI-generated video sequences."
       },
       {
         layer: "Asset Management",
@@ -385,6 +439,67 @@ export const architectures: import("../types/portfolio").Architecture[] = [
       "Qwen & LLM Orchestration Engine",
       "ComfyUI HDR & Media Services",
       "MongoDB Media & Production Store"
+    ]
+  },
+  {
+    id: "zdepth",
+    title: "Z-Depth Map Video Generator - Dual Engine (WebGPU & FastAPI)",
+    tagline:
+      "One Depth Anything Concept, Two Production Architectures: Client-Side WebGPU + WebCodecs & Server-Side Python FastAPI + S3",
+    category: "Open-Source Media & Dual-Engine Depth",
+    overview:
+      "A dual-implementation image and video depth map generation platform built on Depth Anything (DPT + DINOv2). WebGPU Studio executes zero-server inference directly in Chrome/Edge via WebGPU & WebCodecs (mp4-muxer), while Media Depth Studio scales heavy image/video workloads through Python FastAPI (PyTorch CUDA/CPU), Express.js job polling & cancellation, MongoDB, and AWS S3.",
+    highlights: [
+      "WebGPU (@huggingface/transformers)",
+      "WebCodecs & mp4-muxer",
+      "Python FastAPI + PyTorch (vits/vitb/vitl)",
+      "Live Frame Progress & Cancel",
+      "AWS S3 & MongoDB Persistence"
+    ],
+    decisions: [
+      "Dual Execution Paths (Edge vs. Server): Implemented client-side WebGPU inference (with WASM fallback) + VideoEncoder/mp4-muxer for instant browser rendering, alongside a Python FastAPI/PyTorch (CUDA/CPU) backend for large videos and high-accuracy vitb/vitl models.",
+      "Async Job Polling & Cancellation: Designed Express.js orchestration routes (/api/depth/generate, /status/:jobId, /cancel/:jobId) for real-time frame-by-frame progress tracking and clean cancellation of running Python depth jobs.",
+      "Cloud Media & Dual-Schema Storage: Persisted source and generated depth media to AWS S3 / DigitalOcean Spaces while indexing user-scoped history in MongoDB using separate DepthVideo and DepthImage schemas."
+    ],
+    nodes: [
+      {
+        layer: "React + Vite Studio UI",
+        name: "Sync Preview & WebGPU Engine",
+        type: "client",
+        protocol: "WebGPU / WebCodecs",
+        detail:
+          "Runs in-browser Xenova/depth-anything-small-hf + VideoEncoder (mp4-muxer) encoding or dispatches server jobs with synced side-by-side playback."
+      },
+      {
+        layer: "Express.js API Gateway",
+        name: "Auth, Job Orchestrator & S3",
+        type: "backend",
+        protocol: "REST / JWT",
+        detail:
+          "Handles /api/auth/* login & profile lookup, /api/depth/generate, live /status/:jobId polling, /cancel/:jobId, and user-scoped history."
+      },
+      {
+        layer: "Python Inference Service",
+        name: "FastAPI + Depth Anything (PyTorch)",
+        type: "integration",
+        protocol: "HTTP / CUDA & CPU",
+        detail:
+          "Executes DPT + DINOv2 (vits, vitb, vitl) with Inferno/Grayscale and Depth-Only/Side-by-Side rendering plus standalone CLI batch processing."
+      },
+      {
+        layer: "Cloud Storage & DB",
+        name: "AWS S3 & MongoDB Atlas",
+        type: "database",
+        protocol: "S3 SDK / Mongoose",
+        detail:
+          "Uploads source & generated depth media to AWS S3 / DigitalOcean Spaces and stores DepthVideo & DepthImage metadata."
+      }
+    ],
+    flow: [
+      "Sync Preview & WebGPU Engine",
+      "Auth, Job Orchestrator & S3",
+      "FastAPI + Depth Anything (PyTorch)",
+      "AWS S3 & MongoDB Atlas"
     ]
   },
   {

@@ -100,8 +100,8 @@ const stages: Stage[] = [
     mood: "boss",
     badgeEmoji: "👑",
     themeColor: "#ec4899",
-    skills: ["Model Context Protocol (MCP)", "Claude API", "Multi-Agent AI", "Kelly Gang Studio", "System Orchestration"],
-    description: "The pinnacle quest! Architected custom Model Context Protocol (MCP) servers allowing Claude to act as an autonomous creative director — coordinating scripts, storyboard frames, audio, and asset databases.",
+    skills: ["Model Context Protocol (MCP)", "Claude API", "Z-Depth Map Video", "Multi-Agent AI", "Kelly Gang Studio", "System Orchestration"],
+    description: "The pinnacle quest! Architected custom Model Context Protocol (MCP) servers allowing Claude to act as an autonomous creative director — coordinating scripts, storyboard frames, Z-Depth map video generation, audio, and asset databases.",
     questLoot: "Agentic Crown of Kelly Gang 👑",
     highlight: "Autonomous multi-agent filmmaking platform orchestrating LLMs, diffusion, and media stores.",
     targetAnchor: "#projects"

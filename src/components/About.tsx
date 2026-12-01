@@ -3,7 +3,7 @@ import aboutImage from "../assets/about.png";
 
 const stats = [
     { value: "1+", label: "Years of experience" },
-    { value: "10+", label: "AI Features Built" },
+    { value: "24+", label: "AI Video & Image Models" },
     { value: "99%", label: "Backend Focus" },
 ];
 

@@ -95,6 +95,59 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
     );
   }
 
+  // 2. Z-Depth Map Video Generator: 2.5D Depth Layers & Parallax Camera Mascot
+  if (title.toLowerCase().includes("z-depth") || title.toLowerCase().includes("zdepth")) {
+    return (
+      <div className="cartoon-mascot-card mascot-kellygang" aria-label="Z-Depth Map Video Generator Mascot">
+        <div className="mascot-rec-badge" aria-hidden="true">
+          <span className="rec-dot"></span>
+          <span className="rec-text">2.5D Z-DEPTH</span>
+        </div>
+
+        <svg className="mascot-svg" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="zdepthLayerBack" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#1e293b" />
+              <stop offset="100%" stopColor="#0f172a" />
+            </linearGradient>
+            <linearGradient id="zdepthLayerMid" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#818cf8" stopOpacity="0.25" />
+            </linearGradient>
+            <linearGradient id="zdepthLayerFront" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#38bdf8" />
+              <stop offset="100%" stopColor="#c084fc" />
+            </linearGradient>
+          </defs>
+
+          {/* Back Depth Plane */}
+          <rect x="34" y="20" width="58" height="44" rx="6" fill="url(#zdepthLayerBack)" stroke="#475569" strokeWidth="1.5" />
+          <text x="41" y="34" fill="#64748b" fontSize="7" fontWeight="bold" fontFamily="monospace">Z-FAR</text>
+
+          {/* Mid Depth Plane */}
+          <rect x="52" y="26" width="58" height="44" rx="6" fill="url(#zdepthLayerMid)" stroke="#818cf8" strokeWidth="1.5" />
+          <text x="59" y="40" fill="#a5b4fc" fontSize="7" fontWeight="bold" fontFamily="monospace">Z-MID</text>
+
+          {/* Front Depth Plane */}
+          <rect x="70" y="32" width="58" height="44" rx="6" fill="#0f172a" stroke="url(#zdepthLayerFront)" strokeWidth="2" />
+          <text x="77" y="46" fill="#38bdf8" fontSize="7.5" fontWeight="bold" fontFamily="monospace">Z-NEAR</text>
+          <circle cx="99" cy="60" r="7" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" strokeWidth="1.5" />
+          <polygon points="97,56 104,60 97,64" fill="#38bdf8" />
+
+          {/* Output Video Frame on Right */}
+          <rect x="148" y="24" width="50" height="42" rx="6" fill="#0f172a" stroke="#10b981" strokeWidth="1.5" />
+          <text x="155" y="38" fill="#10b981" fontSize="7" fontWeight="bold" fontFamily="monospace">MP4 OUT</text>
+          <path d="M 156 56 L 166 44 L 175 52 L 182 46 L 190 56 Z" fill="rgba(16, 185, 129, 0.35)" stroke="#34d399" strokeWidth="1" />
+
+          {/* Parallax Motion Arrow */}
+          <path d="M 130 48 L 144 48" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" />
+          <text x="188" y="20" fontSize="13" className="floating-prop prop-1">🎞️</text>
+          <text x="20" y="68" fontSize="13" className="floating-prop prop-2">🐍</text>
+        </svg>
+      </div>
+    );
+  }
+
   // 2. CareerPro AI: Cartoon AI Career Robot & Holographic Resume
   if (architectureId === "careerpro" || title.toLowerCase().includes("career")) {
     return (

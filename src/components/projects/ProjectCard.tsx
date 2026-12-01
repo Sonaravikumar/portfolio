@@ -3,9 +3,10 @@ import ProjectCartoonMascot from "./ProjectCartoonMascot";
 
 interface ProjectCardProps {
   project: Project;
+  onSelectArchitecture?: (archId: string) => void;
 }
 
-function ProjectCard({ project }: ProjectCardProps) {
+function ProjectCard({ project, onSelectArchitecture }: ProjectCardProps) {
   return (
     <article className="project-card">
       <div className="project-card-glow"></div>
@@ -81,6 +82,7 @@ function ProjectCard({ project }: ProjectCardProps) {
             <a
               href="#architecture"
               className="project-btn-secondary"
+              onClick={() => onSelectArchitecture?.(project.architectureId!)}
             >
               <span>View Architecture</span>
               {/* <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

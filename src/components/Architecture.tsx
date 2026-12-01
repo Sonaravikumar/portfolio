@@ -84,8 +84,15 @@ function getLayerBadgeClass(type: ArchitectureNode["type"]) {
   }
 }
 
-function Architecture() {
-  const [selectedId, setSelectedId] = useState<string>(architectures[0].id);
+interface ArchitectureProps {
+  selectedId?: string;
+  onSelectId?: (id: string) => void;
+}
+
+function Architecture({ selectedId: controlledId, onSelectId }: ArchitectureProps) {
+  const [internalId, setInternalId] = useState<string>(architectures[0].id);
+  const selectedId = controlledId ?? internalId;
+  const setSelectedId = onSelectId ?? setInternalId;
 
   const activeArch =
     architectures.find((arch) => arch.id === selectedId) || architectures[0];

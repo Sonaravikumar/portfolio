@@ -9,7 +9,11 @@ const filterCategories = [
   "AI & Automation"
 ];
 
-function Projects() {
+interface ProjectsProps {
+  onSelectArchitecture?: (archId: string) => void;
+}
+
+function Projects({ onSelectArchitecture }: ProjectsProps) {
   const [activeFilter, setActiveFilter] = useState("All Projects");
 
   const filteredProjects = projects.filter((project) => {
@@ -44,7 +48,11 @@ function Projects() {
 
       <div className="projects-container">
         {filteredProjects.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+          <ProjectCard
+            key={project.title}
+            project={project}
+            onSelectArchitecture={onSelectArchitecture}
+          />
         ))}
       </div>
     </section>
