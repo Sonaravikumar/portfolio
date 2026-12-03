@@ -307,16 +307,18 @@ section:not(.hero) {
   display: inline-block;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: #ffffff;
-  background: rgba(56, 189, 248, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.28);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .nav-links a:hover {
+    color: #ffffff;
+    background: rgba(56, 189, 248, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.28);
+    transform: translateY(-1px);
+  }
 }
 
 .nav-links a.active {
   color: var(--primary);
+  background: rgba(56, 189, 248, 0.1);
   box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4), 0 0 14px rgba(56, 189, 248, 0.18);
 }
 
@@ -343,7 +345,9 @@ section:not(.hero) {
   .navbar::before,
   .logo-img,
   .logo-text,
-  .nav-links li {
+  .nav-links li,
+  .nav-mobile-drawer,
+  .nav-mobile-menu li {
     animation: none !important;
   }
 }
@@ -380,6 +384,10 @@ section:not(.hero) {
   .nav-links a {
     font-size: 13px;
     padding: 5px 8px;
+  }
+  .nav-links a::after {
+    left: 8px;
+    right: 8px;
   }
   .logo-img {
     width: 36px;
@@ -4024,6 +4032,10 @@ section:not(.hero) {
     height: 60px;
   }
 
+  .navbar::before {
+    width: 55%;
+  }
+
   .logo-img {
     width: 30px;
     height: 30px;
@@ -4031,6 +4043,34 @@ section:not(.hero) {
 
   .logo-text {
     font-size: 16px;
+  }
+
+  .nav-mobile-drawer {
+    width: min(300px, 88vw);
+  }
+
+  .nav-mobile-drawer-header {
+    height: 60px;
+    padding: 0 18px;
+  }
+
+  .nav-mobile-brand {
+    font-size: 18px;
+  }
+
+  .nav-mobile-menu {
+    padding: 12px 0;
+  }
+
+  .nav-mobile-menu li a {
+    padding: 12px 22px;
+    font-size: 15px;
+  }
+
+  .nav-mobile-menu li a:hover,
+  .nav-mobile-menu li a:active,
+  .nav-mobile-menu li a.active {
+    padding-left: 26px;
   }
 
   /* Hero */
@@ -4353,6 +4393,50 @@ section:not(.hero) {
   .cert-btn-primary,
   .cert-btn-download {
     width: 100%;
+  }
+
+  .navbar {
+    padding: 0 12px;
+    height: 56px;
+  }
+
+  .logo-img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .logo-text {
+    font-size: 15px;
+  }
+
+  .nav-mobile-drawer-header {
+    height: 56px;
+    padding: 0 16px;
+  }
+
+  .nav-mobile-menu li a {
+    padding: 11px 18px;
+    font-size: 14.5px;
+  }
+}
+
+/* Short Landscape Viewports (phones rotated horizontally) */
+@media (max-height: 520px) and (max-width: 1024px) {
+  .navbar {
+    height: 54px;
+  }
+
+  .nav-mobile-drawer-header {
+    height: 54px;
+  }
+
+  .nav-mobile-menu {
+    padding: 8px 0;
+  }
+
+  .nav-mobile-menu li a {
+    padding: 9px 20px;
+    font-size: 14px;
   }
 }
 
