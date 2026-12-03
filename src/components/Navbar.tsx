@@ -1,8 +1,22 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 
+const navLinks = [
+  { href: "#about", label: "About" },
+  { href: "#roadmap", label: "Roadmap" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#architecture", label: "Architecture" },
+  { href: "#certifications", label: "Certifications" },
+  { href: "#contact", label: "Contact" },
+];
+
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("");
 
   // Close menu on resize (to desktop)
   useEffect(() => {
@@ -13,28 +27,51 @@ function Navbar() {
     return () => window.removeEventListener("resize", close);
   }, []);
 
+  // Track scroll state, progress bar, and active section
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+
+      // Determine active section
+      const offset = 140;
+      let current = "";
+      for (const link of navLinks) {
+        const id = link.href.slice(1);
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= offset && rect.bottom > offset) {
+            current = link.href;
+            break;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   // Lock body scroll when menu open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
-  const handleNavClick = () => setMenuOpen(false);
-
-  const navLinks = [
-    { href: "#about", label: "About" },
-    { href: "#roadmap", label: "Roadmap" },
-    { href: "#skills", label: "Skills" },
-    { href: "#experience", label: "Experience" },
-    { href: "#projects", label: "Projects" },
-    { href: "#architecture", label: "Architecture" },
-    { href: "#certifications", label: "Certifications" },
-    { href: "#contact", label: "Contact" },
-  ];
+  const handleNavClick = (href: string) => {
+    setActiveSection(href);
+    setMenuOpen(false);
+  };
 
   return (
     <>
-      <nav className="navbar">
+      <nav className={`navbar${scrolled ? " navbar-scrolled" : ""}`}>
         <a href="#" className="logo" aria-label="Sona Pandi R - Portfolio Home">
           <img
             src="/Logo_for_letter__S_-removebg-preview.png"
@@ -46,9 +83,18 @@ function Navbar() {
 
         {/* Desktop nav */}
         <ul className="nav-links">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href}>{link.label}</a>
+          {navLinks.map((link, idx) => (
+            <li
+              key={link.href}
+              style={{ "--nav-idx": idx } as React.CSSProperties}
+            >
+              <a
+                href={link.href}
+                className={activeSection === link.href ? "active" : ""}
+                onClick={() => setActiveSection(link.href)}
+              >
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>
@@ -64,6 +110,13 @@ function Navbar() {
           <span></span>
           <span></span>
         </button>
+
+        {/* Animated Scroll Progress Indicator */}
+        <div
+          className="nav-scroll-progress"
+          style={{ width: `${scrollProgress}%` }}
+          aria-hidden="true"
+        />
       </nav>
 
       {/* Mobile Drawer — rendered at body level via Portal */}
@@ -90,9 +143,16 @@ function Navbar() {
               </button>
             </div>
             <ul className="nav-mobile-menu">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} onClick={handleNavClick}>
+              {navLinks.map((link, idx) => (
+                <li
+                  key={link.href}
+                  style={{ "--nav-idx": idx } as React.CSSProperties}
+                >
+                  <a
+                    href={link.href}
+                    className={activeSection === link.href ? "active" : ""}
+                    onClick={() => handleNavClick(link.href)}
+                  >
                     {link.label}
                   </a>
                 </li>

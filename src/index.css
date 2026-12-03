@@ -146,12 +146,84 @@ section:not(.hero) {
   align-items: center;
   padding: 0 40px;
   z-index: 1000;
-  background: rgba(3, 7, 18, 0.82);
+  background: rgba(3, 7, 18, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  transition: all 0.25s ease;
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: navSlideDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  overflow: hidden;
+}
+
+.navbar.navbar-scrolled {
+  background: rgba(3, 7, 18, 0.92);
+  border-bottom-color: rgba(56, 189, 248, 0.22);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.08);
+}
+
+/* Subtle traveling light beam along navbar bottom */
+.navbar::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -35%;
+  width: 35%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.85), rgba(168, 85, 247, 0.85), transparent);
+  animation: navBorderBeam 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.nav-scroll-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), #c084fc);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+  transition: width 0.1s linear;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes navSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navBorderBeam {
+  0% {
+    left: -35%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes navLinkReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .logo {
@@ -171,11 +243,23 @@ section:not(.hero) {
   object-fit: contain;
   flex-shrink: 0;
   filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.35));
-  transition: transform 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
 }
 
 .logo:hover .logo-img {
-  transform: rotate(-6deg) scale(1.08);
+  animation: none;
+  transform: rotate(-8deg) scale(1.1);
+  filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.6));
 }
 
 .logo-text {
@@ -184,10 +268,12 @@ section:not(.hero) {
   letter-spacing: -0.01em;
   white-space: nowrap;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #ffffff 40%, var(--primary) 100%);
+  background: linear-gradient(135deg, #ffffff 30%, var(--primary) 65%, #c084fc 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: gradientShimmer 6s linear infinite;
 }
 
 .nav-links {
@@ -203,6 +289,8 @@ section:not(.hero) {
 
 .nav-links li {
   flex-shrink: 0;
+  animation: navLinkReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--nav-idx, 0) * 45ms + 120ms);
 }
 
 .nav-links a {
@@ -211,7 +299,7 @@ section:not(.hero) {
   font-weight: 500;
   font-size: 13.5px;
   letter-spacing: 0.01em;
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   position: relative;
   padding: 6px 11px;
   border-radius: 8px;
@@ -219,11 +307,17 @@ section:not(.hero) {
   display: inline-block;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: #ffffff;
-  background: rgba(56, 189, 248, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.28);
   transform: translateY(-1px);
+}
+
+.nav-links a.active {
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4), 0 0 14px rgba(56, 189, 248, 0.18);
 }
 
 .nav-links a::after {
@@ -233,14 +327,25 @@ section:not(.hero) {
   left: 12px;
   right: 12px;
   height: 2px;
-  background: var(--primary);
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
   border-radius: 2px;
   transform: scaleX(0);
-  transition: transform 0.2s ease;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
   transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar::before,
+  .logo-img,
+  .logo-text,
+  .nav-links li {
+    animation: none !important;
+  }
 }
 
 @media (min-width: 1440px) {
@@ -3464,6 +3569,22 @@ section:not(.hero) {
   }
 }
 
+.nav-mobile-menu li {
+  animation: navMobileItemIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--nav-idx, 0) * 35ms + 60ms);
+}
+
+@keyframes navMobileItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .nav-mobile-menu li a {
   display: flex;
   align-items: center;
@@ -3478,7 +3599,8 @@ section:not(.hero) {
 }
 
 .nav-mobile-menu li a:hover,
-.nav-mobile-menu li a:active {
+.nav-mobile-menu li a:active,
+.nav-mobile-menu li a.active {
   color: var(--primary);
   border-left-color: var(--primary);
   background: rgba(56, 189, 248, 0.08);
