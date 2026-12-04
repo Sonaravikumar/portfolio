@@ -187,6 +187,102 @@ section:not(.hero) {
   z-index: 2;
 }
 
+/* Mini Cartoon Girl Running Along Navbar Highlight */
+.nav-runner {
+  position: absolute;
+  bottom: 1px;
+  width: 26px;
+  height: 28px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+  transition: left 0.1s linear;
+  filter: drop-shadow(0 2px 6px rgba(56, 189, 248, 0.45));
+}
+
+.nav-runner-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transition: transform 0.2s ease;
+}
+
+.nav-runner.facing-left .nav-runner-svg {
+  transform: scaleX(-1);
+}
+
+.nav-runner.running .nav-runner-svg {
+  animation: navRunnerBob 0.24s infinite ease-in-out;
+}
+
+.nav-runner.idle .nav-runner-svg {
+  animation: navRunnerIdle 2.2s infinite ease-in-out;
+}
+
+.nav-runner.running .nav-runner-leg-l {
+  transform-origin: 17.5px 27px;
+  animation: navLegL 0.24s infinite alternate ease-in-out;
+}
+
+.nav-runner.running .nav-runner-leg-r {
+  transform-origin: 22px 27px;
+  animation: navLegR 0.24s infinite alternate ease-in-out;
+}
+
+.nav-runner.running .nav-runner-arm {
+  transform-origin: 24px 20px;
+  animation: navArmSwing 0.24s infinite alternate ease-in-out;
+}
+
+.nav-runner.running .nav-runner-ponytail {
+  transform-origin: 14px 14px;
+  animation: navPonytailBounce 0.24s infinite alternate ease-in-out;
+}
+
+.nav-dust-1 {
+  animation: navDust 0.35s infinite ease-out;
+}
+
+.nav-dust-2 {
+  animation: navDust 0.35s infinite ease-out 0.14s;
+}
+
+@keyframes navRunnerBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes navRunnerIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+@keyframes navLegL {
+  0% { transform: rotate(-28deg); }
+  100% { transform: rotate(28deg); }
+}
+
+@keyframes navLegR {
+  0% { transform: rotate(28deg); }
+  100% { transform: rotate(-28deg); }
+}
+
+@keyframes navArmSwing {
+  0% { transform: rotate(-22deg); }
+  100% { transform: rotate(22deg); }
+}
+
+@keyframes navPonytailBounce {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-16deg); }
+}
+
+@keyframes navDust {
+  0% { opacity: 0.9; transform: translate(0, 0) scale(0.8); }
+  100% { opacity: 0; transform: translate(-6px, -3px) scale(1.4); }
+}
+
 @keyframes navSlideDown {
   from {
     opacity: 0;
@@ -347,7 +443,14 @@ section:not(.hero) {
   .logo-text,
   .nav-links li,
   .nav-mobile-drawer,
-  .nav-mobile-menu li {
+  .nav-mobile-menu li,
+  .nav-runner-svg,
+  .nav-runner-leg-l,
+  .nav-runner-leg-r,
+  .nav-runner-arm,
+  .nav-runner-ponytail,
+  .nav-dust-1,
+  .nav-dust-2 {
     animation: none !important;
   }
 }
