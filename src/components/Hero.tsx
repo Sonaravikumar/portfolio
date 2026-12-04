@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { profile } from "../data/portfolio";
 import { FiDownload, FiArrowUpRight  } from "react-icons/fi";
 
@@ -14,6 +14,22 @@ const codeLines = [
 function Hero() {
   const [activeLine, setActiveLine] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
+  const [isRobotDancing, setIsRobotDancing] = useState(false);
+  const danceTimerRef = useRef<number | null>(null);
+
+  const handleRobotDance = () => {
+    setIsRobotDancing(true);
+    if (danceTimerRef.current) window.clearTimeout(danceTimerRef.current);
+    danceTimerRef.current = window.setTimeout(() => {
+      setIsRobotDancing(false);
+    }, 3600);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (danceTimerRef.current) window.clearTimeout(danceTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (activeLine < codeLines.length) {
@@ -75,9 +91,23 @@ function Hero() {
                 AI &amp; Backend{" "}
                 <span className="hero-role-d">
                   D
-                  {/* Cute Mini AI Robot Sitting on Top of D */}
-                  <span className="hero-role-robot" aria-hidden="true">
+                  {/* Cute Mini AI Robot Sitting on Top of D (Click to Dance!) */}
+                  <button
+                    type="button"
+                    className={`hero-role-robot${isRobotDancing ? " dancing" : ""}`}
+                    onClick={handleRobotDance}
+                    aria-label="Make robot dance"
+                    title="Click me to dance!"
+                  >
                     <svg viewBox="0 0 40 42" fill="none" xmlns="http://www.w3.org/2000/svg" className="hero-robot-svg">
+                      {/* Music Notes when Dancing */}
+                      {isRobotDancing && (
+                        <g className="hero-robot-notes">
+                          <text x="-2" y="10" fontSize="9" fill="#38bdf8" className="robot-note n-1">🎵</text>
+                          <text x="32" y="8" fontSize="9" fill="#facc15" className="robot-note n-2">✨</text>
+                        </g>
+                      )}
+
                       {/* Antenna */}
                       <line x1="20" y1="9" x2="20" y2="3" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
                       <circle cx="20" cy="3" r="2.5" fill="#facc15" className="hero-robot-antenna" />
@@ -99,9 +129,9 @@ function Hero() {
                       <rect x="12" y="23" width="16" height="10" rx="3.5" fill="#0f172a" stroke="#818cf8" strokeWidth="1.5" />
                       <circle cx="20" cy="28" r="2" fill="#38bdf8" className="hero-robot-core" />
 
-                      {/* Little Arms resting on lap */}
-                      <path d="M 12 25 Q 7 28 11 31" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-                      <path d="M 28 25 Q 33 28 29 31" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+                      {/* Little Arms (raise & groove when dancing!) */}
+                      <path d="M 12 25 Q 7 28 11 31" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" fill="none" className="hero-robot-arm-l" />
+                      <path d="M 28 25 Q 33 28 29 31" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" fill="none" className="hero-robot-arm-r" />
 
                       {/* Bent Sitting Legs Dangling Over D */}
                       <g className="hero-robot-leg-l">
@@ -113,7 +143,7 @@ function Hero() {
                         <ellipse cx="25.5" cy="42" rx="2.3" ry="1.5" fill="#c084fc" />
                       </g>
                     </svg>
-                  </span>
+                  </button>
                 </span>
                 eveloper
               </>

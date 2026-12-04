@@ -549,7 +549,7 @@ section:not(.hero) {
 .hero h1 {
   font-size: 68px;
   line-height: 1.1;
-  margin-bottom: 24px;
+  margin-bottom: 34px;
   letter-spacing: -0.03em;
 }
 
@@ -573,14 +573,71 @@ section:not(.hero) {
 
 .hero-role-robot {
   position: absolute;
-  top: -0.56em;
+  top: -0.94em;
   left: 48%;
   transform: translateX(-50%);
-  width: 0.96em;
-  height: 1.04em;
-  pointer-events: none;
+  width: 1.48em;
+  height: 1.6em;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
   filter: drop-shadow(0 4px 10px rgba(56, 189, 248, 0.45));
+  transition: filter 0.2s ease;
   z-index: 3;
+}
+
+.hero-role-robot:hover {
+  filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.8));
+}
+
+.hero-role-robot.dancing {
+  animation: heroRobotDance 0.42s ease-in-out infinite alternate;
+}
+
+.hero-role-robot.dancing .hero-robot-arm-l {
+  transform-origin: 12px 25px;
+  animation: heroRobotArmDanceL 0.3s ease-in-out infinite alternate;
+}
+
+.hero-role-robot.dancing .hero-robot-arm-r {
+  transform-origin: 28px 25px;
+  animation: heroRobotArmDanceR 0.3s ease-in-out infinite alternate;
+}
+
+.hero-role-robot.dancing .hero-robot-leg-l,
+.hero-role-robot.dancing .hero-robot-leg-r {
+  animation-duration: 0.28s;
+}
+
+.robot-note {
+  animation: heroRobotNoteFloat 0.8s ease-in-out infinite alternate;
+}
+
+.robot-note.n-2 {
+  animation-delay: 0.25s;
+}
+
+@keyframes heroRobotDance {
+  0% { transform: translateX(-50%) translateY(0) rotate(-10deg) scale(1.06); }
+  50% { transform: translateX(-50%) translateY(-6px) rotate(0deg) scale(1.1); }
+  100% { transform: translateX(-50%) translateY(0) rotate(10deg) scale(1.06); }
+}
+
+@keyframes heroRobotArmDanceL {
+  0% { transform: rotate(25deg); }
+  100% { transform: rotate(110deg); }
+}
+
+@keyframes heroRobotArmDanceR {
+  0% { transform: rotate(-25deg); }
+  100% { transform: rotate(-110deg); }
+}
+
+@keyframes heroRobotNoteFloat {
+  0% { opacity: 0.55; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(-5px); }
 }
 
 .hero-robot-svg {
