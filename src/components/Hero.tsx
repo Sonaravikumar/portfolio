@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { profile } from "../data/portfolio";
 import { FiDownload, FiArrowUpRight  } from "react-icons/fi";
+import cuteAiRobot from "../assets/CUTE AI ROBOT.png";
 
 const codeLines = [
   { num: 1, text: 'const developer = {', tokens: [{ text: 'const ', cls: 'code-keyword' }, { text: 'developer ', cls: 'code-variable' }, { text: '= {', cls: 'code-punctuation' }] },
@@ -15,7 +16,9 @@ function Hero() {
   const [activeLine, setActiveLine] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isRobotDancing, setIsRobotDancing] = useState(false);
+  const [isCornerRobotJumping, setIsCornerRobotJumping] = useState(false);
   const danceTimerRef = useRef<number | null>(null);
+  const cornerTimerRef = useRef<number | null>(null);
 
   const handleRobotDance = () => {
     setIsRobotDancing(true);
@@ -25,9 +28,18 @@ function Hero() {
     }, 3600);
   };
 
+  const handleCornerRobotClick = () => {
+    setIsCornerRobotJumping(true);
+    if (cornerTimerRef.current) window.clearTimeout(cornerTimerRef.current);
+    cornerTimerRef.current = window.setTimeout(() => {
+      setIsCornerRobotJumping(false);
+    }, 2200);
+  };
+
   useEffect(() => {
     return () => {
       if (danceTimerRef.current) window.clearTimeout(danceTimerRef.current);
+      if (cornerTimerRef.current) window.clearTimeout(cornerTimerRef.current);
     };
   }, []);
 
@@ -237,6 +249,20 @@ function Hero() {
             })}
           </div>
         </div>
+
+        {/* Cute AI Robot Right Next to Code Card */}
+        <button
+          type="button"
+          className={`hero-corner-robot${isCornerRobotJumping ? " cheering" : ""}`}
+          onClick={handleCornerRobotClick}
+          aria-label="Cute AI Robot"
+          title="Hi! I'm Sona's AI Bot!"
+        >
+          {isCornerRobotJumping && (
+            <span className="hero-corner-sparkle" aria-hidden="true">✨ Hi!</span>
+          )}
+          <img src={cuteAiRobot} alt="Cute AI Robot" className="hero-corner-robot-img" />
+        </button>
       </div>
     </section>
   );

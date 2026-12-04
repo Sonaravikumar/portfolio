@@ -503,17 +503,22 @@ section:not(.hero) {
 }
 
 /* Hero Section — now uses the same max-width/centering container as every other section */
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+}
+
 .hero {
   min-height: 100vh;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.05fr 0.95fr;
 
   align-items: center;
   align-content: center;
-  gap: 60px;
+  gap: 44px;
 
   padding: 100px var(--hero-padding-x);
 
@@ -529,6 +534,7 @@ section:not(.hero) {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 18px;
   z-index: 2;
 }
 
@@ -638,6 +644,65 @@ section:not(.hero) {
 @keyframes heroRobotNoteFloat {
   0% { opacity: 0.55; transform: translateY(0); }
   100% { opacity: 1; transform: translateY(-5px); }
+}
+
+/* Cute AI Robot Right Next to Code Card */
+.hero-corner-robot {
+  position: relative;
+  flex-shrink: 0;
+  width: 175px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+  animation: heroCornerFloat 3.2s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 16px 32px rgba(56, 189, 248, 0.34));
+}
+
+.hero-corner-robot:hover {
+  transform: translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 16px 30px rgba(56, 189, 248, 0.48));
+}
+
+.hero-corner-robot.cheering {
+  animation: heroCornerDance 0.45s ease-in-out infinite alternate;
+}
+
+.hero-corner-robot-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-corner-sparkle {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  animation: heroRobotNoteFloat 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes heroCornerFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes heroCornerDance {
+  0% { transform: translateY(0) rotate(-6deg) scale(1.06); }
+  100% { transform: translateY(-10px) rotate(6deg) scale(1.08); }
 }
 
 .hero-robot-svg {
@@ -3935,7 +4000,11 @@ section:not(.hero) {
   }
 
   .hero {
-    gap: 40px;
+    gap: 32px;
+  }
+
+  .hero-corner-robot {
+    width: 135px;
   }
 }
 
@@ -4104,6 +4173,10 @@ section:not(.hero) {
 
   .hero-visual {
     order: -1;
+  }
+
+  .hero-corner-robot {
+    width: 110px;
   }
 
   .hero-visual-card {
@@ -4326,6 +4399,16 @@ section:not(.hero) {
   .hero {
     padding-top: 100px;
     padding-bottom: 50px;
+  }
+
+  .hero-visual {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-corner-robot {
+    width: 86px;
+    align-self: flex-end;
   }
 
   .hero h1 {
