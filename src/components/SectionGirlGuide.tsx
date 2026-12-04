@@ -140,6 +140,8 @@ export default function SectionGirlGuide() {
     return () => window.removeEventListener("scroll", detectSection);
   }, []);
 
+  if (activeSectionId === "hero") return null;
+
   const currentTip =
     sectionTips.find((tip) => tip.id === activeSectionId) || sectionTips[0];
   const { pose, accent } = currentTip;
