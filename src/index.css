@@ -103,6 +103,7 @@ section:not(.hero) {
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--section-spacing) var(--section-padding-x);
+  scroll-margin-top: 84px;
 }
 
 .section-title {
@@ -3829,6 +3830,15 @@ section:not(.hero) {
     height: 76px;
   }
 
+  .nav-runner {
+    width: 20px;
+    height: 22px;
+  }
+
+  section:not(.hero) {
+    scroll-margin-top: 76px;
+  }
+
   .nav-links {
     display: none !important;
   }
@@ -4138,6 +4148,10 @@ section:not(.hero) {
   .nav-runner {
     width: 20px;
     height: 21px;
+  }
+
+  section:not(.hero) {
+    scroll-margin-top: 70px;
   }
 
   .navbar::before {
@@ -4583,6 +4597,19 @@ section:not(.hero) {
     padding: 0 80px 24px;
     height: 92px;
     max-width: 100%;
+  }
+
+  .nav-runner {
+    width: 26px;
+    height: 28px;
+  }
+
+  .nav-scroll-progress {
+    height: 3px;
+  }
+
+  section:not(.hero) {
+    scroll-margin-top: 92px;
   }
 
   /* Hero section compact height & proportions for 4K */
