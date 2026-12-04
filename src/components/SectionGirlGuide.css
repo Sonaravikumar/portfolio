@@ -1,0 +1,552 @@
+/* ============================================================
+   3D-STYLE SECTION GIRL GUIDE (FLOATING EXPLAINER)
+   ============================================================ */
+
+.section-girl-guide {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.guide-avatar-btn {
+  position: relative;
+  width: 78px;
+  height: 94px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+}
+
+.guide-avatar-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.guide-avatar-btn.excited {
+  animation: guideBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes guideBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-10px) scale(1.08); }
+}
+
+.guide-3d-girl-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  animation: guideIdleFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes guideIdleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.guide-explaining-hand {
+  transform-origin: 72px 75px;
+  animation: guideHandWave 1.8s ease-in-out infinite alternate;
+}
+
+.pose-waving .guide-explaining-hand {
+  animation: guideHandWave 0.75s ease-in-out infinite alternate;
+}
+
+.pose-walking .guide-3d-girl-svg {
+  animation: guideWalkBob 0.42s ease-in-out infinite;
+}
+
+.pose-walking .guide-leg-l {
+  transform-origin: 48px 96px;
+  animation: guideWalkLegL 0.42s ease-in-out infinite alternate;
+}
+
+.pose-walking .guide-leg-r {
+  transform-origin: 61px 96px;
+  animation: guideWalkLegR 0.42s ease-in-out infinite alternate;
+}
+
+.pose-walking .guide-arm-l {
+  transform-origin: 38px 75px;
+  animation: guideWalkArmL 0.42s ease-in-out infinite alternate;
+}
+
+.pose-walking .guide-explaining-hand {
+  animation: guideWalkArmR 0.42s ease-in-out infinite alternate;
+}
+
+.pose-train .guide-3d-girl-svg {
+  animation: guideTrainChug 0.55s ease-in-out infinite;
+}
+
+.guide-train-wave {
+  transform-origin: 38px 75px;
+  animation: guideTrainWave 0.7s ease-in-out infinite alternate;
+}
+
+.guide-train-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: guideWheelSpin 0.9s linear infinite;
+}
+
+.guide-steam {
+  animation: guideSteamRise 1.5s ease-out infinite;
+}
+
+.guide-steam.s-2 { animation-delay: 0.45s; }
+.guide-steam.s-3 { animation-delay: 0.9s; }
+
+.guide-track-ties {
+  animation: guideTrackScroll 0.8s linear infinite;
+}
+
+@keyframes guideTrainChug {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes guideTrainWave {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(10deg); }
+}
+
+@keyframes guideWheelSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes guideSteamRise {
+  0% { opacity: 0.85; transform: translate(0, 0) scale(0.7); }
+  100% { opacity: 0; transform: translate(-14px, -16px) scale(1.5); }
+}
+
+@keyframes guideTrackScroll {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 12; }
+}
+
+.guide-talking-mouth {
+  transform-origin: 55px 56.5px;
+  animation: guideMouthTalk 0.4s ease-in-out infinite alternate;
+}
+
+.guide-sketching-arm {
+  transform-origin: 72px 75px;
+  animation: guideSketchMove 0.9s ease-in-out infinite alternate;
+}
+
+.guide-blueprint-board {
+  animation: guideBoardIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.28));
+}
+
+.guide-blueprint-flow {
+  animation: guideBlueprintDash 1.4s linear infinite;
+}
+
+.guide-idea-bulb {
+  animation: guideIdeaFloat 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes guideSketchMove {
+  0% { transform: rotate(-5deg) translateY(0); }
+  100% { transform: rotate(7deg) translateY(-2px); }
+}
+
+@keyframes guideBlueprintDash {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -12; }
+}
+
+@keyframes guideIdeaFloat {
+  0% { transform: translateY(0) scale(0.95); opacity: 0.8; }
+  100% { transform: translateY(-3px) scale(1.12); opacity: 1; }
+}
+
+.guide-call-wave {
+  animation: guideCallPulse 1.2s ease-out infinite;
+}
+
+.guide-call-wave.w-2 {
+  animation-delay: 0.35s;
+}
+
+.guide-trophy-star {
+  animation: guideTrophyBounce 1.4s ease-in-out infinite alternate;
+}
+
+.guide-dust-1 {
+  animation: guideDustPuff 0.45s ease-out infinite;
+}
+
+.guide-dust-2 {
+  animation: guideDustPuff 0.45s ease-out infinite 0.18s;
+}
+
+.guide-presentation-board {
+  animation: guideBoardIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  filter: drop-shadow(0 6px 14px rgba(192, 132, 252, 0.28));
+}
+
+.guide-slide-bar {
+  transform-origin: center 75px;
+  animation: guideBarPulse 1.6s ease-in-out infinite alternate;
+}
+
+.guide-slide-bar.b-2 { animation-delay: 0.25s; }
+.guide-slide-bar.b-3 { animation-delay: 0.5s; }
+.guide-slide-bar.b-4 { animation-delay: 0.75s; }
+
+@keyframes guideBoardIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes guideBarPulse {
+  0% { transform: scaleY(0.72); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes guideHandWave {
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(12deg); }
+}
+
+@keyframes guideWalkBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes guideWalkLegL {
+  0% { transform: rotate(-20deg); }
+  100% { transform: rotate(20deg); }
+}
+
+@keyframes guideWalkLegR {
+  0% { transform: rotate(20deg); }
+  100% { transform: rotate(-20deg); }
+}
+
+@keyframes guideWalkArmL {
+  0% { transform: rotate(16deg); }
+  100% { transform: rotate(-16deg); }
+}
+
+@keyframes guideWalkArmR {
+  0% { transform: rotate(-14deg); }
+  100% { transform: rotate(14deg); }
+}
+
+@keyframes guideMouthTalk {
+  0% { transform: scaleY(0.45); }
+  100% { transform: scaleY(1.1); }
+}
+
+@keyframes guidePointPulse {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-3px) rotate(-4deg); }
+}
+
+@keyframes guideCallPulse {
+  0% { opacity: 0.25; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0.25; transform: scale(0.92); }
+}
+
+@keyframes guideTrophyBounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
+
+@keyframes guideDustPuff {
+  0% { opacity: 0.9; transform: translate(0, 0) scale(0.7); }
+  100% { opacity: 0; transform: translate(-8px, -5px) scale(1.5); }
+}
+
+.guide-eyes {
+  transform-origin: 55px 42px;
+  animation: guideEyeBlink 4s infinite;
+}
+
+@keyframes guideEyeBlink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+.guide-ponytail {
+  transform-origin: 32px 42px;
+  animation: guideHairSway 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes guideHairSway {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-6deg); }
+}
+
+.guide-ping-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  animation: guidePing 2s infinite;
+}
+
+@keyframes guidePing {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+
+/* Speech Bubble Card (Over the Girl) */
+.guide-speech-card {
+  position: relative;
+  pointer-events: auto;
+  width: 268px;
+  max-width: calc(100vw - 40px);
+  background: rgba(11, 18, 33, 0.95);
+  border: 1.5px solid var(--primary);
+  border-radius: 16px;
+  padding: 12px 15px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(56, 189, 248, 0.16);
+  animation: guideCardPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.guide-speech-tail {
+  position: absolute;
+  bottom: -9px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 9px solid var(--primary);
+}
+
+@keyframes guideCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.guide-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guide-section-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.guide-section-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f8fafc;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.guide-minimize-btn {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  color: var(--text-muted);
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.guide-minimize-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.guide-card-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-3d-girl-svg,
+  .guide-explaining-hand,
+  .guide-leg-l,
+  .guide-leg-r,
+  .guide-arm-l,
+  .guide-train-wave,
+  .guide-train-wheel,
+  .guide-steam,
+  .guide-track-ties,
+  .guide-talking-mouth,
+  .guide-sketching-arm,
+  .guide-blueprint-board,
+  .guide-blueprint-flow,
+  .guide-idea-bulb,
+  .guide-call-wave,
+  .guide-trophy-star,
+  .guide-dust-1,
+  .guide-dust-2,
+  .guide-eyes,
+  .guide-ponytail,
+  .guide-ping-badge,
+  .guide-speech-card {
+    animation: none !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .section-girl-guide {
+    bottom: 14px;
+    left: 14px;
+    gap: 12px;
+  }
+
+  .guide-avatar-btn {
+    width: 66px;
+    height: 80px;
+  }
+
+  .guide-speech-card {
+    width: 245px;
+    max-width: calc(100vw - 28px);
+    padding: 10px 13px;
+  }
+
+  .guide-speech-tail {
+    left: 25px;
+  }
+
+  .guide-card-text {
+    font-size: 11.5px;
+    line-height: 1.44;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-girl-guide {
+    bottom: 12px;
+    left: 12px;
+    gap: 10px;
+  }
+
+  .guide-avatar-btn {
+    width: 56px;
+    height: 68px;
+  }
+
+  .guide-speech-card {
+    width: 225px;
+    max-width: calc(100vw - 24px);
+    padding: 9px 11px;
+    border-radius: 14px;
+  }
+
+  .guide-speech-tail {
+    left: 21px;
+    bottom: -8px;
+    border-left-width: 7px;
+    border-right-width: 7px;
+    border-top-width: 8px;
+  }
+
+  .guide-card-top {
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+  }
+
+  .guide-card-text {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 360px) {
+  .section-girl-guide {
+    bottom: 10px;
+    left: 10px;
+    gap: 8px;
+  }
+
+  .guide-avatar-btn {
+    width: 50px;
+    height: 60px;
+  }
+
+  .guide-speech-card {
+    width: 205px;
+    max-width: calc(100vw - 20px);
+    padding: 8px 10px;
+  }
+
+  .guide-speech-tail {
+    left: 18px;
+  }
+}
+
+@media (max-height: 500px) {
+  .section-girl-guide {
+    bottom: 8px;
+    left: 10px;
+    gap: 8px;
+  }
+
+  .guide-avatar-btn {
+    width: 48px;
+    height: 58px;
+  }
+
+  .guide-speech-card {
+    width: 220px;
+    padding: 8px 10px;
+  }
+}
