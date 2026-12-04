@@ -285,14 +285,14 @@
 .roadmap-path-container {
   position: relative;
   width: 100%;
-  padding: 280px 10px 40px; /* Headroom prevents any bubble clipping */
+  padding: 335px 10px 40px; /* Headroom for UFO spotlight + speech bubble */
   margin-bottom: 24px;
 }
 
 /* Cartoon Girl Walker on the Road */
 .cartoon-girl-walker {
   position: absolute;
-  top: 200px; /* Steps right along the road track line */
+  top: 255px; /* Steps right along the road track line */
   transform: translateX(-50%);
   transition: left 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95);
   z-index: 10;
@@ -302,10 +302,80 @@
   pointer-events: none;
 }
 
+/* Cartoon UFO / Satellite Spotlight Shining on Girl */
+.cartoon-ufo-spotlight {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 148px;
+  height: 162px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ufo-spotlight-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(129, 140, 248, 0.45));
+}
+
+.ufo-saucer-body {
+  animation: ufoHover 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.cartoon-ufo-spotlight.tracking .ufo-saucer-body {
+  animation: ufoTrackTilt 0.5s ease-in-out infinite alternate;
+}
+
+.ufo-beam-cone {
+  animation: ufoBeamPulse 2.4s ease-in-out infinite;
+}
+
+.ufo-porthole {
+  animation: ufoLightBlink 1.4s ease-in-out infinite alternate;
+}
+
+.ufo-star {
+  animation: ufoStarTwinkle 2s ease-in-out infinite alternate;
+}
+
+.ufo-star.s-2 { animation-delay: 0.4s; }
+.ufo-star.s-3 { animation-delay: 0.8s; }
+.ufo-star.s-4 { animation-delay: 1.2s; }
+
+@keyframes ufoHover {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes ufoTrackTilt {
+  0% { transform: translateY(-2px) rotate(-3deg); }
+  100% { transform: translateY(-4px) rotate(3deg); }
+}
+
+@keyframes ufoBeamPulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+@keyframes ufoLightBlink {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+@keyframes ufoStarTwinkle {
+  0% { opacity: 0.35; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
 .cartoon-girl-figure {
   width: 78px;
   height: 98px;
   position: relative;
+  z-index: 2;
   filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.6));
   transition: transform 0.25s ease;
 }
@@ -451,10 +521,10 @@
   }
 }
 
-/* Floating Speech Bubble Above Cartoon Girl */
+/* Floating Speech Bubble Above Cartoon Girl & UFO */
 .girl-speech-bubble {
   position: absolute;
-  bottom: 108px;
+  bottom: 168px;
   background: rgba(11, 18, 33, 0.98);
   border: 2px solid var(--primary);
   border-radius: 18px;
@@ -562,7 +632,7 @@
 
 .roadmap-path-svg {
   position: absolute;
-  top: 282px;
+  top: 337px;
   left: 0;
   width: 100%;
   height: 60px;
@@ -909,15 +979,20 @@
   }
 
   .roadmap-path-container {
-    padding: 240px 8px 30px;
+    padding: 295px 8px 30px;
   }
 
   .cartoon-girl-walker {
-    top: 170px;
+    top: 225px;
+  }
+
+  .cartoon-ufo-spotlight {
+    width: 136px;
+    height: 150px;
   }
 
   .roadmap-path-svg {
-    top: 248px;
+    top: 303px;
     height: 52px;
   }
 
@@ -944,6 +1019,7 @@
   .girl-speech-bubble {
     min-width: 230px;
     max-width: 300px;
+    bottom: 156px;
   }
 }
 
@@ -960,15 +1036,20 @@
   }
 
   .roadmap-path-container {
-    padding: 220px 6px 24px;
+    padding: 275px 6px 24px;
   }
 
   .cartoon-girl-walker {
-    top: 155px;
+    top: 210px;
+  }
+
+  .cartoon-ufo-spotlight {
+    width: 124px;
+    height: 138px;
   }
 
   .roadmap-path-svg {
-    top: 232px;
+    top: 287px;
     height: 48px;
     display: block; /* Keep visible on tablets/mobile for connected visual progression */
   }
@@ -1024,7 +1105,7 @@
     min-width: 210px;
     max-width: min(290px, 86vw);
     padding: 10px 14px;
-    bottom: 96px;
+    bottom: 146px;
   }
 
   .bubble-text {
@@ -1057,15 +1138,20 @@
   }
 
   .roadmap-path-container {
-    padding: 195px 4px 20px;
+    padding: 245px 4px 20px;
   }
 
   .cartoon-girl-walker {
-    top: 135px;
+    top: 185px;
+  }
+
+  .cartoon-ufo-spotlight {
+    width: 104px;
+    height: 116px;
   }
 
   .roadmap-path-svg {
-    top: 206px;
+    top: 256px;
     height: 40px;
   }
 
@@ -1077,7 +1163,7 @@
   .girl-speech-bubble {
     min-width: 190px;
     max-width: min(250px, 88vw);
-    bottom: 84px;
+    bottom: 124px;
     padding: 8px 12px;
   }
 

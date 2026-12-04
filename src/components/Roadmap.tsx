@@ -292,6 +292,92 @@ function CartoonGirl({
   );
 }
 
+function CartoonSaucerSpotlight({
+  themeColor,
+  isWalking,
+}: {
+  themeColor: string;
+  isWalking: boolean;
+}) {
+  return (
+    <div className={`cartoon-ufo-spotlight${isWalking ? " tracking" : ""}`} aria-hidden="true">
+      <svg
+        className="ufo-spotlight-svg"
+        viewBox="0 0 120 140"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="ufoBeamGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stopColor="#e0e7ff" stopOpacity="0.62" />
+            <stop offset="55%" stopColor={themeColor} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={themeColor} stopOpacity="0.02" />
+          </linearGradient>
+          <linearGradient id="ufoDomeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#eef2ff" />
+            <stop offset="100%" stopColor="#a5b4fc" />
+          </linearGradient>
+          <linearGradient id="ufoRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#6366f1" />
+            <stop offset="50%" stopColor="#818cf8" />
+            <stop offset="100%" stopColor="#4f46e5" />
+          </linearGradient>
+        </defs>
+
+        {/* Conical Satellite / UFO Spotlight Beam */}
+        <polygon
+          points="44,36 76,36 112,138 8,138"
+          fill="url(#ufoBeamGrad)"
+          className="ufo-beam-cone"
+        />
+
+        {/* Subtle Horizontal Beam Scanlines */}
+        <line x1="40" y1="54" x2="80" y2="54" stroke="#ffffff" strokeOpacity="0.18" strokeWidth="1" />
+        <line x1="34" y1="74" x2="86" y2="74" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1" />
+        <line x1="26" y1="96" x2="94" y2="96" stroke="#ffffff" strokeOpacity="0.1" strokeWidth="1" />
+
+        {/* Twinkling Stars & Sparkles around Saucer */}
+        <circle cx="20" cy="18" r="1.6" fill="#c7d2fe" className="ufo-star s-1" />
+        <circle cx="102" cy="24" r="1.4" fill="#fde047" className="ufo-star s-2" />
+        <circle cx="14" cy="44" r="1.3" fill="#fde047" className="ufo-star s-3" />
+        <circle cx="106" cy="48" r="1.5" fill="#c7d2fe" className="ufo-star s-4" />
+
+        {/* UFO Saucer Body */}
+        <g className="ufo-saucer-body">
+          {/* Twin Antennas */}
+          <line x1="50" y1="14" x2="43" y2="4" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="43" cy="4" r="2.4" fill="#facc15" />
+          <line x1="70" y1="14" x2="77" y2="4" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="77" cy="4" r="2.4" fill="#facc15" />
+
+          {/* Underside Glow Nodes */}
+          <circle cx="52" cy="36" r="2" fill="#facc15" />
+          <circle cx="60" cy="37" r="2.2" fill="#facc15" />
+          <circle cx="68" cy="36" r="2" fill="#facc15" />
+
+          {/* Lower Hull */}
+          <ellipse cx="60" cy="31" rx="18" ry="6" fill="#4f46e5" />
+
+          {/* Main Rim */}
+          <ellipse cx="60" cy="25" rx="30" ry="8.5" fill="url(#ufoRimGrad)" stroke="#a5b4fc" strokeWidth="1.2" />
+
+          {/* Golden Porthole Lights */}
+          <ellipse cx="36" cy="25" rx="2.4" ry="1.3" fill="#facc15" className="ufo-porthole" />
+          <ellipse cx="47" cy="28" rx="2.4" ry="1.3" fill="#fde047" className="ufo-porthole" />
+          <ellipse cx="60" cy="29" rx="2.6" ry="1.3" fill="#facc15" className="ufo-porthole" />
+          <ellipse cx="73" cy="28" rx="2.4" ry="1.3" fill="#fde047" className="ufo-porthole" />
+          <ellipse cx="84" cy="25" rx="2.4" ry="1.3" fill="#facc15" className="ufo-porthole" />
+
+          {/* Glass Cockpit Dome */}
+          <path d="M 45 23 C 45 10 75 10 75 23 Z" fill="url(#ufoDomeGrad)" stroke="#c7d2fe" strokeWidth="1" />
+          {/* Dome Specular Highlight */}
+          <ellipse cx="54" cy="16" rx="4" ry="2" transform="rotate(-20 54 16)" fill="#ffffff" opacity="0.7" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 const girlPositions = [10, 30, 50, 70, 90];
 
 export default function Roadmap() {
@@ -478,6 +564,11 @@ export default function Roadmap() {
               <p className="bubble-text">{currentStage.quote}</p>
               <div className="bubble-tail" style={{ borderTopColor: currentStage.themeColor }} />
             </div>
+
+            <CartoonSaucerSpotlight
+              themeColor={currentStage.themeColor}
+              isWalking={isWalking}
+            />
 
             <CartoonGirl
               isWalking={isWalking}
