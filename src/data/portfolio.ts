@@ -9,17 +9,17 @@ export const profile = {
 
   about: {
     intro:
-      "AI & Backend Developer specializing in scalable backend architectures, multi-model AI pipelines, and high-throughput media systems.",
+      "AI & Backend Developer specializing in autonomous Agentic AI orchestration (Claude Sonnet 5.5 & custom MCP tools), scalable backend architectures, and high-throughput media systems.",
 
     highlights: [
       "Build high-performance APIs with Node.js, Express.js & Python FastAPI",
-      "Integrate 14 AI video & 10 AI image models, Qwen, Claude MCP & ComfyUI workflows",
-      "Engineer FFmpeg & Z-Depth map video pipelines (WebGPU, WebCodecs & PyTorch)",
-      "Develop cloud-ready systems with MongoDB, PostgreSQL, Redis, RabbitMQ & AWS S3",
+      "Architect autonomous AI agents using Claude Sonnet 5.5 & custom MCP servers for multi-step backend orchestration",
+      "Integrate 14 AI video & 10 AI image models, open-source Qwen LLMs & ComfyUI HDR workflows",
+      "Engineer FFmpeg & Z-Depth map video pipelines (WebGPU, WebCodecs & PyTorch) with MongoDB, Redis, RabbitMQ & AWS S3",
     ],
 
     outro:
-      "Passionate about combining backend engineering, open-source media pipelines, and artificial intelligence to create impactful digital solutions.",
+      "Passionate about combining backend engineering, autonomous AI agents, and open-source media pipelines to create impactful digital solutions.",
   },
 };
 
@@ -30,6 +30,7 @@ export const skillCategories = [
     skills: [
       "Node.js",
       "Express.js",
+      "FastAPI (Python)",
       "RESTful APIs",
       "RabbitMQ (Queues)",
       "Rate Limiting",
@@ -133,9 +134,9 @@ export const experiences: import("../types/portfolio").Experience[] = [
       "Integrated 14 AI video models and 10 AI image models (including BytePlus Seedance 2.5, ComfyUI workflows, Claid AI, and OpenAI) into unified multi-model generation pipelines.",
       "Integrated open-source Qwen LLMs alongside commercial AI APIs to optimize inference costs and power script and scene generation pipelines.",
       "Engineered automated ComfyUI node workflows with latent HDR upscaling for high-resolution visual and cinematic storyboard rendering.",
-      "Built a standalone Z-Depth map video generator project (Python, React.js, Node.js, FFmpeg) for Kelly Gang, synthesizing depth-aware 2.5D parallax camera motion and depth-guided video sequences from static storyboard frames.",
+      "Built a standalone Z-Depth map video generator project (Python FastAPI, PyTorch, React.js, Node.js, WebGPU, FFmpeg) for Kelly Gang, synthesizing depth-aware 2.5D parallax camera motion and depth-guided video sequences from static storyboard frames.",
       "Engineered automated FFmpeg media pipelines for video transcoding, frame-to-video rendering, audio-video synchronization, and clip stitching.",
-      "Built custom Model Context Protocol (MCP) servers to interface Claude with internal databases, tools, and production workflows.",
+      "Engineered an autonomous AI Agent for Kelly Gang powered by Claude Sonnet 5.5 and custom Model Context Protocol (MCP) tool servers, enabling multi-step reasoning, schema-validated tool execution, and end-to-end coordination across backend microservices and media workers.",
       "Implemented asynchronous background job processing and distributed task queues using RabbitMQ.",
       "Integrated third-party and media services including ElevenLabs voice cloning, Meta WhatsApp Cloud API, and Razorpay.",
       "Developed automation workflows including keyword-based messaging, broadcast campaigns, and scheduled notifications, while improving production reliability, security, and performance."
@@ -149,10 +150,11 @@ export const experiences: import("../types/portfolio").Experience[] = [
       "10 AI Image Models",
       "FFmpeg",
       "Python",
+      "FastAPI",
       "ComfyUI",
       "Z-Depth Map Video",
       "Qwen (Open Source)",
-      "Claude API",
+      "Claude Sonnet 5.5",
       "OpenAI API",
       "RabbitMQ",
       "Redis",
@@ -222,18 +224,19 @@ export const projects: import("../types/portfolio").Project[] = [
       "Engineered automated ComfyUI workflows for HDR-resolution image upscaling, visual consistency, and cinematic storyboard rendering.",
       "Built a Z-Depth map video generator pipeline that estimates scene depth maps and renders smooth 2.5D parallax camera motion and depth-guided video sequences from storyboard frames.",
       "Implemented FFmpeg post-production pipelines for video encoding, frame-to-video assembly, audio-voiceover synchronization, and final scene stitching.",
-      "Implemented custom Model Context Protocol (MCP) servers with Claude to enable autonomous agentic tool calling, asset management, and workflow orchestration.",
+      "Architected an autonomous AI production agent using Claude Sonnet 5.5 and custom Model Context Protocol (MCP) tool servers that plans multi-step filmmaking workflows, invokes backend Node.js services, validates MongoDB schemas, and coordinates asset, audio, and video generation end-to-end.",
       "Designed backend orchestration workflows for scene management, asset generation, voice cloning, and production pipeline automation using scalable Node.js services."
     ],
     technologies: [
       "Node.js",
       "Express.js",
       "MongoDB",
-      "Claude & MCP",
+      "Claude Sonnet 5.5 & MCP",
       "14 AI Video Models",
       "10 AI Image Models",
       "FFmpeg",
       "Python",
+      "FastAPI",
       "ComfyUI",
       "Z-Depth Map Video",
       "Qwen (Open Source)",
@@ -364,9 +367,9 @@ export const architectures: import("../types/portfolio").Architecture[] = [
       "Multi-Agent AI Pipeline for Script Generation, Storyboarding, Asset Creation & Video Production",
     category: "Generative AI & Content Orchestration",
     overview:
-      "An AI-powered movie production platform that transforms user ideas into complete cinematic productions through automated script generation, scene planning, storyboard creation, character design, asset generation, and AI-driven video workflows.",
+      "An Agentic AI movie production platform powered by a custom Claude Sonnet 5.5 & MCP orchestration agent. It transforms natural-language ideas into complete cinematic productions by autonomously planning multi-step workflows, coordinating backend Node.js services, and driving script, storyboard, character, audio, and video pipelines.",
     highlights: [
-      "Agentic Claude & MCP Tooling",
+      "Claude Sonnet 5.5 AI Agent (MCP)",
       "Qwen Open-Source LLM Pipeline",
       "ComfyUI HDR Frame Generation",
       "Z-Depth Map Video Generator",
@@ -375,7 +378,7 @@ export const architectures: import("../types/portfolio").Architecture[] = [
       "AI Video Production Pipeline"
     ],
     decisions: [
-      "Agentic Tooling via Claude MCP: Deployed custom Model Context Protocol (MCP) servers allowing Claude to securely inspect project schemas, trigger workflows, and manage production assets.",
+      "Autonomous Agentic Orchestration (Claude Sonnet 5.5 + MCP): Designed custom Model Context Protocol (MCP) tool servers with strict input/output schemas so the Claude Sonnet 5.5 agent can autonomously chain multi-step backend actions—inspecting project state, triggering scene/shot pipelines, and coordinating media workers without manual intervention.",
       "Open-Source Inference with Qwen: Utilized Qwen open-source models alongside proprietary LLMs for cost-efficient script breakdown, character logic, and high-fidelity prompt generation.",
       "ComfyUI Node Pipelines: Built dedicated ComfyUI worker workflows for multi-pass HDR upscaling and latent refinement, ensuring production-grade visual resolution.",
       "Z-Depth Map Video Generation: Built a depth-estimation and 2.5D parallax rendering pipeline that converts static storyboard frames into depth-guided cinematic video shots with controlled camera motion.",
@@ -393,11 +396,11 @@ export const architectures: import("../types/portfolio").Architecture[] = [
       },
       {
         layer: "Agentic Orchestration",
-        name: "Claude & MCP Server Hub",
+        name: "Claude Sonnet 5.5 AI Agent & MCP",
         type: "ai",
         protocol: "Model Context Protocol (MCP)",
         detail:
-          "Coordinates tool-use agents for scene synthesis, schema validation, and intelligent workflow automation."
+          "Autonomous AI agent that reasons over production goals, executes multi-step custom MCP tool calls, and coordinates backend services and media pipelines."
       },
       {
         layer: "Backend Orchestration",
@@ -434,7 +437,7 @@ export const architectures: import("../types/portfolio").Architecture[] = [
     ],
     flow: [
       "Movie Creation Dashboard",
-      "Claude & MCP Server Hub",
+      "Claude Sonnet 5.5 AI Agent & MCP",
       "Node.js & Express Workflow Engine",
       "Qwen & LLM Orchestration Engine",
       "ComfyUI HDR & Media Services",
