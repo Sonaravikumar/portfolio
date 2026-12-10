@@ -1,6 +1,19 @@
 import { useState, useEffect, useRef } from "react";
 import { FiPlay, FiPause, FiChevronLeft, FiChevronRight, FiAward, FiZap, FiCode, FiArrowUpRight } from "react-icons/fi";
+import roadmapLevel1Girl from "../assets/roadmap level1.png";
+import roadmapLevel2Girl from "../assets/roadmap level2.png";
+import roadmapLevel3Girl from "../assets/roadmap level3.png";
+import roadmapLevel4Girl from "../assets/roadmap level 4.png";
+import roadmapLevel5Girl from "../assets/roadmap level 5.png";
 import "./Roadmap.css";
+
+const levelAvatars: Record<number, { src: string; alt: string }> = {
+  1: { src: roadmapLevel1Girl, alt: "Sona - Level 1 Frontend Explorer" },
+  2: { src: roadmapLevel2Girl, alt: "Sona - Level 2 Backend & APIs" },
+  3: { src: roadmapLevel3Girl, alt: "Sona - Level 3 Cloud & Scale" },
+  4: { src: roadmapLevel4Girl, alt: "Sona - Level 4 AI Integrations" },
+  5: { src: roadmapLevel5Girl, alt: "Sona - Level 5 Agentic Master" },
+};
 
 interface Stage {
   id: number;
@@ -110,184 +123,27 @@ const stages: Stage[] = [
 
 function CartoonGirl({
   isWalking,
-  facingRight,
   themeColor,
+  stageId,
+  stageTitle,
 }: {
   isWalking: boolean;
-  facingRight: boolean;
   themeColor: string;
+  stageId: number;
+  stageTitle: string;
 }) {
+  const avatar = levelAvatars[stageId] ?? levelAvatars[1];
+
   return (
-    <div className={`cartoon-girl-figure ${isWalking ? "walking" : "idle"} ${facingRight ? "facing-right" : "facing-left"}`}>
-      <svg
-        className="cartoon-girl-svg"
-        viewBox="0 0 100 130"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="girlHairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1e1b2e" />
-            <stop offset="100%" stopColor="#0f0e17" />
-          </linearGradient>
-          <linearGradient id="girlHoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1e293b" />
-            <stop offset="100%" stopColor="#0f172a" />
-          </linearGradient>
-          <radialGradient id="girlGlowAura" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={themeColor} stopOpacity="0.4" />
-            <stop offset="100%" stopColor={themeColor} stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* Soft Ground Shadow on the road */}
-        <ellipse cx="50" cy="122" rx="22" ry="5" fill="rgba(0, 0, 0, 0.45)" className="girl-ground-shadow" />
-
-        {/* Ambient Tech Aura */}
-        <circle cx="50" cy="65" r="48" fill="url(#girlGlowAura)" className="girl-aura" />
-
-        {/* Dust / Energy Sparkles when walking */}
-        {isWalking && (
-          <g className="girl-walk-dust">
-            <circle cx="28" cy="118" r="3.5" fill="#facc15" className="dust-puff dust-1" />
-            <circle cx="20" cy="120" r="2.5" fill={themeColor} className="dust-puff dust-2" />
-            <circle cx="14" cy="122" r="1.5" fill="#ffffff" className="dust-puff dust-3" />
-          </g>
-        )}
-
-        {/* Back Ponytail (swings while walking!) */}
-        <g className="girl-ponytail-group">
-          <path
-            d="M 32 32 C 16 16 6 34 4 48 C 12 50 20 44 28 38 Z"
-            fill="url(#girlHairGrad)"
-            stroke="#09090b"
-            strokeWidth="1.5"
-            className="girl-ponytail-path"
-          />
-          {/* Cute Hair Tie / Ribbon */}
-          <ellipse cx="30" cy="32" rx="4" ry="5" fill={themeColor} />
-          <circle cx="30" cy="32" r="2" fill="#ffffff" />
-        </g>
-
-        {/* Legs & Sneakers */}
-        <g className="girl-legs-group">
-          {/* Left Leg */}
-          <g className={`girl-leg girl-leg-left ${isWalking ? "leg-anim-left" : ""}`}>
-            <rect x="38" y="78" width="8" height="18" rx="4" fill="#334155" />
-            <rect x="39" y="93" width="6" height="15" rx="3" fill="#fed7aa" />
-            <rect x="39" y="104" width="6" height="5" fill="#ffffff" />
-            {/* Left Sneaker */}
-            <path
-              d="M 35 110 L 49 110 C 51 110 52 114 49 117 L 33 117 C 32 117 32 110 35 110 Z"
-              fill="#ffffff"
-              stroke={themeColor}
-              strokeWidth="1.5"
-            />
-            <line x1="38" y1="113" x2="44" y2="113" stroke={themeColor} strokeWidth="1.5" />
-          </g>
-
-          {/* Right Leg */}
-          <g className={`girl-leg girl-leg-right ${isWalking ? "leg-anim-right" : ""}`}>
-            <rect x="49" y="78" width="8" height="18" rx="4" fill="#1e293b" />
-            <rect x="50" y="93" width="6" height="15" rx="3" fill="#fed7aa" />
-            <rect x="50" y="104" width="6" height="5" fill="#ffffff" />
-            {/* Right Sneaker */}
-            <path
-              d="M 46 110 L 60 110 C 62 110 63 114 60 117 L 44 117 C 43 117 43 110 46 110 Z"
-              fill="#ffffff"
-              stroke={themeColor}
-              strokeWidth="1.5"
-            />
-            <line x1="49" y1="113" x2="55" y2="113" stroke={themeColor} strokeWidth="1.5" />
-          </g>
-        </g>
-
-        {/* Torso & Tech Hoodie */}
-        <g className="girl-torso-group">
-          <path
-            d="M 32 50 C 32 44 64 44 64 50 L 68 78 C 68 81 64 83 60 83 L 36 83 C 32 83 28 81 28 78 Z"
-            fill="url(#girlHoodieGrad)"
-            stroke="#475569"
-            strokeWidth="2"
-          />
-          {/* Zipper / Accent Line */}
-          <line x1="48" y1="52" x2="48" y2="81" stroke="#334155" strokeWidth="1.5" strokeDasharray="2 2" />
-          {/* Glowing AI Dev Badge on chest */}
-          <rect x="52" y="56" width="8" height="6" rx="2" fill="#0f172a" stroke={themeColor} strokeWidth="1" />
-          <circle cx="56" cy="59" r="1.5" fill={themeColor} />
-          {/* Front Pocket */}
-          <path d="M 37 68 L 59 68 L 56 78 L 40 78 Z" fill="#0f172a" opacity="0.5" />
-        </g>
-
-        {/* Left Arm holding glowing mini-laptop */}
-        <g className="girl-left-arm">
-          <path d="M 32 54 L 24 66 L 36 72" stroke="#fed7aa" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          {/* Laptop Base */}
-          <rect x="18" y="66" width="18" height="13" rx="2.5" fill="#0f172a" stroke={themeColor} strokeWidth="1.5" />
-          {/* Glowing Screen */}
-          <rect x="20" y="68" width="14" height="9" rx="1.5" fill="#0369a1" />
-          <line x1="22" y1="71" x2="30" y2="71" stroke="#38bdf8" strokeWidth="1" />
-          <line x1="22" y1="74" x2="28" y2="74" stroke="#38bdf8" strokeWidth="1" />
-        </g>
-
-        {/* Right Arm swinging naturally */}
-        <g className={`girl-right-arm ${isWalking ? "arm-anim-right" : ""}`}>
-          <path d="M 64 54 Q 74 66 68 76" stroke="#fed7aa" strokeWidth="5.5" strokeLinecap="round" fill="none" />
-          {/* Hand */}
-          <circle cx="67" cy="77" r="3.5" fill="#fed7aa" />
-        </g>
-
-        {/* Head & Neck */}
-        <g className="girl-head-group">
-          {/* Neck */}
-          <rect x="44" y="44" width="8" height="9" rx="3" fill="#fdba74" />
-
-          {/* Cute Face */}
-          <ellipse cx="48" cy="33" rx="18" ry="19" fill="#fed7aa" />
-
-          {/* Cheerful Blush Marks */}
-          <ellipse cx="37" cy="39" rx="3.5" ry="2" fill="#f43f5e" opacity="0.65" />
-          <ellipse cx="59" cy="39" rx="3.5" ry="2" fill="#f43f5e" opacity="0.65" />
-
-          {/* Expressive Anime Cartoon Eyes */}
-          <g className="girl-eyes">
-            {/* Left Eye */}
-            <ellipse cx="40" cy="31" rx="3.8" ry="5.5" fill="#0f172a" className="girl-eye" />
-            <circle cx="41.2" cy="29" r="1.8" fill="#ffffff" />
-            <circle cx="39.2" cy="33" r="0.8" fill={themeColor} />
-            {/* Left Brow */}
-            <path d="M 36 24 Q 40 22 44 24" stroke="#18181b" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-
-            {/* Right Eye */}
-            <ellipse cx="56" cy="31" rx="3.8" ry="5.5" fill="#0f172a" className="girl-eye" />
-            <circle cx="57.2" cy="29" r="1.8" fill="#ffffff" />
-            <circle cx="55.2" cy="33" r="0.8" fill={themeColor} />
-            {/* Right Brow */}
-            <path d="M 52 24 Q 56 22 60 24" stroke="#18181b" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-          </g>
-
-          {/* Cute Smile */}
-          <path d="M 45 40 Q 48 44 51 40" stroke="#e11d48" strokeWidth="2" strokeLinecap="round" fill="none" />
-
-          {/* Front Hair Bangs framing the face */}
-          <path
-            d="M 28 32 C 28 16 68 16 68 32 C 68 35 64 45 62 47 C 60 42 60 33 58 31 C 52 35 44 35 38 31 C 36 34 36 43 34 47 C 32 44 28 35 28 32 Z"
-            fill="url(#girlHairGrad)"
-          />
-
-          {/* Gamer / Developer Headphones */}
-          <g className="girl-headphones">
-            {/* Headband arch */}
-            <path d="M 30 24 A 18 16 0 0 1 66 24" stroke="#334155" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-            {/* Left Ear cup */}
-            <rect x="25" y="24" width="7" height="15" rx="3.5" fill="#1e293b" stroke={themeColor} strokeWidth="1.5" />
-            <circle cx="28.5" cy="31.5" r="2" fill={themeColor} />
-            {/* Right Ear cup */}
-            <rect x="64" y="24" width="7" height="15" rx="3.5" fill="#1e293b" stroke={themeColor} strokeWidth="1.5" />
-            <circle cx="67.5" cy="31.5" r="2" fill={themeColor} />
-          </g>
-        </g>
-      </svg>
+    <div
+      className={`cartoon-girl-figure level-avatar ${isWalking ? "walking" : "idle"}`}
+      style={{ filter: `drop-shadow(0 10px 22px ${themeColor}73)` }}
+    >
+      <img
+        src={avatar.src}
+        alt={avatar.alt || `Sona - Level ${stageId} ${stageTitle}`}
+        className="roadmap-level-girl-img"
+      />
     </div>
   );
 }
@@ -384,7 +240,6 @@ export default function Roadmap() {
   const [activeIdx, setActiveIdx] = useState(4); // Default to current Boss level (Level 5)
   const [isPlaying, setIsPlaying] = useState(false);
   const [isWalking, setIsWalking] = useState(false);
-  const [facingRight, setFacingRight] = useState(true);
   const timerRef = useRef<number | null>(null);
   const walkTimeoutRef = useRef<number | null>(null);
 
@@ -392,7 +247,6 @@ export default function Roadmap() {
 
   const triggerMove = (targetIdx: number) => {
     if (targetIdx === activeIdx) return;
-    setFacingRight(targetIdx >= activeIdx);
     setIsWalking(true);
     setActiveIdx(targetIdx);
 
@@ -408,7 +262,6 @@ export default function Roadmap() {
       timerRef.current = window.setInterval(() => {
         setActiveIdx((current) => {
           const next = (current + 1) % stages.length;
-          setFacingRight(next >= current);
           setIsWalking(true);
           if (walkTimeoutRef.current) clearTimeout(walkTimeoutRef.current);
           walkTimeoutRef.current = window.setTimeout(() => {
@@ -561,8 +414,9 @@ export default function Roadmap() {
 
             <CartoonGirl
               isWalking={isWalking}
-              facingRight={facingRight}
               themeColor={currentStage.themeColor}
+              stageId={currentStage.id}
+              stageTitle={currentStage.title}
             />
           </div>
 

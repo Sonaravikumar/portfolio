@@ -321,16 +321,20 @@
   50% { transform: scale(1.14); }
 }
 
-/* Speech Bubble Card (Over the Girl) */
+/* Speech Bubble Card (Over the Girl — Vertical Portrait Proportions) */
 .guide-speech-card {
   position: relative;
   pointer-events: auto;
-  width: 268px;
+  width: 215px;
+  min-height: 165px;
   max-width: calc(100vw - 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   background: rgba(11, 18, 33, 0.95);
   border: 1.5px solid var(--primary);
   border-radius: 16px;
-  padding: 12px 15px;
+  padding: 16px 14px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(56, 189, 248, 0.16);
@@ -412,7 +416,7 @@
 .guide-card-text {
   margin: 0;
   font-size: 12.5px;
-  line-height: 1.5;
+  line-height: 1.62;
   color: #cbd5e1;
 }
 
@@ -457,9 +461,10 @@
   }
 
   .guide-speech-card {
-    width: 245px;
+    width: 200px;
+    min-height: 140px;
     max-width: calc(100vw - 28px);
-    padding: 10px 13px;
+    padding: 13px 12px;
   }
 
   .guide-speech-tail {
@@ -485,9 +490,10 @@
   }
 
   .guide-speech-card {
-    width: 225px;
+    width: 185px;
+    min-height: 125px;
     max-width: calc(100vw - 24px);
-    padding: 9px 11px;
+    padding: 11px 11px;
     border-radius: 14px;
   }
 
@@ -523,9 +529,10 @@
   }
 
   .guide-speech-card {
-    width: 205px;
+    width: 170px;
+    min-height: 115px;
     max-width: calc(100vw - 20px);
-    padding: 8px 10px;
+    padding: 10px 10px;
   }
 
   .guide-speech-tail {
@@ -546,7 +553,8 @@
   }
 
   .guide-speech-card {
-    width: 220px;
-    padding: 8px 10px;
+    width: 200px;
+    min-height: auto;
+    padding: 10px 12px;
   }
 }

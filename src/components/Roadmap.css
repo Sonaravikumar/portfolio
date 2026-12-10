@@ -281,6 +281,21 @@
   transition: transform 0.25s ease;
 }
 
+.cartoon-girl-figure.level-avatar {
+  width: 84px;
+  height: 106px;
+}
+
+.roadmap-level-girl-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+}
+
 .cartoon-girl-figure.facing-right {
   transform: scaleX(1);
 }
@@ -1059,6 +1074,11 @@
   .cartoon-girl-figure {
     width: 60px;
     height: 76px;
+  }
+
+  .cartoon-girl-figure.level-avatar {
+    width: 66px;
+    height: 84px;
   }
 
   .girl-speech-bubble {

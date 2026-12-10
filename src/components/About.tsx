@@ -1,5 +1,5 @@
 import { profile } from "../data/portfolio";
-import aboutImage from "../assets/about.png";
+import aboutImage from "../assets/experience section.jpeg";
 
 const stats = [
     { value: "1+", label: "Years of experience" },

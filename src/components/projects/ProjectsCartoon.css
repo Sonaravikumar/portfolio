@@ -122,21 +122,38 @@
   margin-bottom: 16px;
 }
 
-/* Anime Developer Girl Avatar */
+/* Developer Projects Presentation Image */
 .dispatcher-avatar-zone {
   flex-shrink: 0;
-  width: 78px;
-  height: 86px;
+  width: 280px;
+  height: 158px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: none;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.3));
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  mask-image: radial-gradient(ellipse 94% 92% at center, black 68%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 94% 92% at center, black 68%, transparent 100%);
 }
 
-.dispatcher-girl-svg {
+.dispatcher-avatar-zone:hover {
+  transform: scale(1.03);
+}
+
+.dispatcher-presentation-img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
   display: block;
+  opacity: 0.92;
+  transition: opacity 0.25s ease;
+}
+
+.dispatcher-avatar-zone:hover .dispatcher-presentation-img {
+  opacity: 1;
 }
 
 .typing-arm.left {
@@ -741,6 +758,11 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+  }
+  .dispatcher-avatar-zone {
+    width: min(320px, 100%);
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
   .dispatcher-speech-bubble::before {
     display: none;
