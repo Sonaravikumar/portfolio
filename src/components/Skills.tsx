@@ -1,5 +1,6 @@
+import { useRef } from "react";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { skillCategories } from "../data/portfolio";
-import skillsImage from "../assets/skills.jpg";
 
 function getCategoryIcon(title: string) {
   switch (title) {
@@ -65,44 +66,53 @@ function getCategoryIcon(title: string) {
 }
 
 function Skills() {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollCarousel = (direction: "prev" | "next") => {
+    if (!trackRef.current) return;
+    const step = Math.min(360, trackRef.current.clientWidth * 0.85);
+    trackRef.current.scrollBy({
+      left: direction === "next" ? step : -step,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section className="skills" id="skills">
-      <h2 className="section-title">
-        I've <span className="gradient-text">Built With</span>
-      </h2>
-      <p className="section-subtitle">
-        A curated selection of languages, backend frameworks, databases, and architectural tools that I use to engineer robust digital systems.
-      </p>
-
-      <div className="skills-content">
-        <div className="skills-image-wrapper">
-          <div className="skills-image-glow"></div>
-          <div className="skills-image-card">
-            <div className="skills-image-header">
-              <div className="skills-header-dots">
-                <span className="dot dot-red"></span>
-                <span className="dot dot-yellow"></span>
-                <span className="dot dot-green"></span>
-              </div>
-              <div className="skills-header-badge">
-                <span className="status-indicator"></span>
-                <span>BACKEND ARCHITECTURE</span>
-              </div>
-            </div>
-
-            <div className="skills-image-inner">
-              <img src={skillsImage} alt="Backend Architecture & Developer Skills" />
-            </div>
-
-            <div className="skills-image-footer">
-              <div className="skills-footer-pill">⚡ High Throughput</div>
-              <div className="skills-footer-pill">🛡️ Secure APIs</div>
-              <div className="skills-footer-pill">📬 Event-Driven</div>
-            </div>
-          </div>
+      <div className="skills-header-row">
+        <div>
+          <h2 className="section-title">
+            I've <span className="gradient-text">Built With</span>
+          </h2>
+          <p className="section-subtitle">
+            A curated selection of languages, backend frameworks, databases, and architectural tools that I use to engineer robust digital systems.
+          </p>
         </div>
 
-        <div className="skills-container">
+        <div className="skills-carousel-controls" aria-label="Skills carousel controls">
+          <button
+            type="button"
+            className="skills-carousel-btn"
+            onClick={() => scrollCarousel("prev")}
+            aria-label="Scroll skills left"
+            title="Previous skills"
+          >
+            <FiChevronLeft />
+          </button>
+          <button
+            type="button"
+            className="skills-carousel-btn"
+            onClick={() => scrollCarousel("next")}
+            aria-label="Scroll skills right"
+            title="Next skills"
+          >
+            <FiChevronRight />
+          </button>
+        </div>
+      </div>
+
+      <div className="skills-carousel-wrapper">
+        <div className="skills-container" ref={trackRef}>
           {skillCategories.map((category) => (
             <div className="skill-card" key={category.title}>
               <div className="skill-card-header">

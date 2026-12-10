@@ -15,18 +15,8 @@ const codeLines = [
 function Hero() {
   const [activeLine, setActiveLine] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
-  const [isRobotDancing, setIsRobotDancing] = useState(false);
   const [isCornerRobotJumping, setIsCornerRobotJumping] = useState(false);
-  const danceTimerRef = useRef<number | null>(null);
   const cornerTimerRef = useRef<number | null>(null);
-
-  const handleRobotDance = () => {
-    setIsRobotDancing(true);
-    if (danceTimerRef.current) window.clearTimeout(danceTimerRef.current);
-    danceTimerRef.current = window.setTimeout(() => {
-      setIsRobotDancing(false);
-    }, 3600);
-  };
 
   const handleCornerRobotClick = () => {
     setIsCornerRobotJumping(true);
@@ -38,7 +28,6 @@ function Hero() {
 
   useEffect(() => {
     return () => {
-      if (danceTimerRef.current) window.clearTimeout(danceTimerRef.current);
       if (cornerTimerRef.current) window.clearTimeout(cornerTimerRef.current);
     };
   }, []);
@@ -98,70 +87,19 @@ function Hero() {
 
         <div className="hero-role-wrap">
           <h2 className="hero-role-heading">
-            {profile.role.startsWith("AI & Backend Developer") ? (
-              <>
-                AI &amp; Backend{" "}
-                <span className="hero-role-d">
-                  D
-                  {/* Cute Mini AI Robot Sitting on Top of D (Click to Dance!) */}
-                  <button
-                    type="button"
-                    className={`hero-role-robot${isRobotDancing ? " dancing" : ""}`}
-                    onClick={handleRobotDance}
-                    aria-label="Make robot dance"
-                    title="Click me to dance!"
-                  >
-                    <svg viewBox="0 0 40 42" fill="none" xmlns="http://www.w3.org/2000/svg" className="hero-robot-svg">
-                      {/* Music Notes when Dancing */}
-                      {isRobotDancing && (
-                        <g className="hero-robot-notes">
-                          <text x="-2" y="10" fontSize="9" fill="#38bdf8" className="robot-note n-1">🎵</text>
-                          <text x="32" y="8" fontSize="9" fill="#facc15" className="robot-note n-2">✨</text>
-                        </g>
-                      )}
-
-                      {/* Antenna */}
-                      <line x1="20" y1="9" x2="20" y2="3" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
-                      <circle cx="20" cy="3" r="2.5" fill="#facc15" className="hero-robot-antenna" />
-
-                      {/* Robot Head */}
-                      <rect x="9" y="9" width="22" height="14" rx="5" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.6" />
-                      {/* Side Ear Bolts */}
-                      <rect x="6.5" y="13.5" width="2.5" height="5" rx="1.2" fill="#818cf8" />
-                      <rect x="31" y="13.5" width="2.5" height="5" rx="1.2" fill="#818cf8" />
-                      {/* Visor Screen */}
-                      <rect x="12" y="12" width="16" height="8" rx="3" fill="#030712" />
-                      {/* Glowing Eyes */}
-                      <g className="hero-robot-eyes">
-                        <circle cx="16.5" cy="16" r="1.9" fill="#38bdf8" />
-                        <circle cx="23.5" cy="16" r="1.9" fill="#38bdf8" />
-                      </g>
-
-                      {/* Robot Torso (seated right on top of D) */}
-                      <rect x="12" y="23" width="16" height="10" rx="3.5" fill="#0f172a" stroke="#818cf8" strokeWidth="1.5" />
-                      <circle cx="20" cy="28" r="2" fill="#38bdf8" className="hero-robot-core" />
-
-                      {/* Little Arms (raise & groove when dancing!) */}
-                      <path d="M 12 25 Q 7 28 11 31" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" fill="none" className="hero-robot-arm-l" />
-                      <path d="M 28 25 Q 33 28 29 31" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" fill="none" className="hero-robot-arm-r" />
-
-                      {/* Bent Sitting Legs Dangling Over D */}
-                      <g className="hero-robot-leg-l">
-                        <path d="M 16 32 L 13 36 L 14 41.5" stroke="#94a3b8" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                        <ellipse cx="14.5" cy="42" rx="2.3" ry="1.5" fill="#38bdf8" />
-                      </g>
-                      <g className="hero-robot-leg-r">
-                        <path d="M 24 32 L 27 36 L 26 41.5" stroke="#94a3b8" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                        <ellipse cx="25.5" cy="42" rx="2.3" ry="1.5" fill="#c084fc" />
-                      </g>
-                    </svg>
-                  </button>
-                </span>
-                eveloper
-              </>
-            ) : (
-              profile.role
-            )}
+            <span>{profile.role}</span>
+            <button
+              type="button"
+              className={`hero-inline-robot${isCornerRobotJumping ? " cheering" : ""}`}
+              onClick={handleCornerRobotClick}
+              aria-label="Cute AI Robot"
+              title="Click me!"
+            >
+              {isCornerRobotJumping && (
+                <span className="hero-corner-sparkle" aria-hidden="true">✨ Hi!</span>
+              )}
+              <img src={cuteAiRobot} alt="Cute AI Robot" className="hero-inline-robot-img" />
+            </button>
           </h2>
         </div>
 
@@ -249,20 +187,6 @@ function Hero() {
             })}
           </div>
         </div>
-
-        {/* Cute AI Robot Right Next to Code Card */}
-        <button
-          type="button"
-          className={`hero-corner-robot${isCornerRobotJumping ? " cheering" : ""}`}
-          onClick={handleCornerRobotClick}
-          aria-label="Cute AI Robot"
-          title="Hi! I'm Sona's AI Bot!"
-        >
-          {isCornerRobotJumping && (
-            <span className="hero-corner-sparkle" aria-hidden="true">✨ Hi!</span>
-          )}
-          <img src={cuteAiRobot} alt="Cute AI Robot" className="hero-corner-robot-img" />
-        </button>
       </div>
     </section>
   );

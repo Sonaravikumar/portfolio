@@ -103,7 +103,7 @@ section:not(.hero) {
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--section-spacing) var(--section-padding-x);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 68px;
 }
 
 .section-title {
@@ -141,11 +141,11 @@ section:not(.hero) {
   top: 0;
   left: 0;
   right: 0;
-  height: 82px;
+  height: 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 40px 22px;
+  padding: 0 40px;
   z-index: 1000;
   background: rgba(3, 7, 18, 0.78);
   backdrop-filter: blur(16px);
@@ -154,7 +154,7 @@ section:not(.hero) {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   animation: navSlideDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .navbar.navbar-scrolled {
@@ -188,100 +188,37 @@ section:not(.hero) {
   z-index: 2;
 }
 
-/* Mini Cartoon Girl Running Along Navbar Highlight */
-.nav-runner {
+/* Glowing Sparkle at Leading Tip of Navbar Progress Bar */
+.nav-progress-sparkle {
   position: absolute;
-  bottom: 2px;
-  width: 22px;
-  height: 24px;
-  transform: translateX(-50%);
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
-  z-index: 3;
-  transition: left 0.1s linear;
-  filter: drop-shadow(0 2px 6px rgba(56, 189, 248, 0.45));
+  filter: drop-shadow(0 0 6px #38bdf8) drop-shadow(0 0 12px #c084fc);
 }
 
-.nav-runner-svg {
+.nav-sparkle-svg {
   width: 100%;
   height: 100%;
   display: block;
-  overflow: visible;
-  transition: transform 0.2s ease;
+  animation: navSparklePulse 1.4s ease-in-out infinite;
 }
 
-.nav-runner.facing-left .nav-runner-svg {
-  transform: scaleX(-1);
-}
-
-.nav-runner.running .nav-runner-svg {
-  animation: navRunnerBob 0.24s infinite ease-in-out;
-}
-
-.nav-runner.idle .nav-runner-svg {
-  animation: navRunnerIdle 2.2s infinite ease-in-out;
-}
-
-.nav-runner.running .nav-runner-leg-l {
-  transform-origin: 17.5px 27px;
-  animation: navLegL 0.24s infinite alternate ease-in-out;
-}
-
-.nav-runner.running .nav-runner-leg-r {
-  transform-origin: 22px 27px;
-  animation: navLegR 0.24s infinite alternate ease-in-out;
-}
-
-.nav-runner.running .nav-runner-arm {
-  transform-origin: 24px 20px;
-  animation: navArmSwing 0.24s infinite alternate ease-in-out;
-}
-
-.nav-runner.running .nav-runner-ponytail {
-  transform-origin: 14px 14px;
-  animation: navPonytailBounce 0.24s infinite alternate ease-in-out;
-}
-
-.nav-dust-1 {
-  animation: navDust 0.35s infinite ease-out;
-}
-
-.nav-dust-2 {
-  animation: navDust 0.35s infinite ease-out 0.14s;
-}
-
-@keyframes navRunnerBob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2.5px); }
-}
-
-@keyframes navRunnerIdle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-1.5px); }
-}
-
-@keyframes navLegL {
-  0% { transform: rotate(-28deg); }
-  100% { transform: rotate(28deg); }
-}
-
-@keyframes navLegR {
-  0% { transform: rotate(28deg); }
-  100% { transform: rotate(-28deg); }
-}
-
-@keyframes navArmSwing {
-  0% { transform: rotate(-22deg); }
-  100% { transform: rotate(22deg); }
-}
-
-@keyframes navPonytailBounce {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(-16deg); }
-}
-
-@keyframes navDust {
-  0% { opacity: 0.9; transform: translate(0, 0) scale(0.8); }
-  100% { opacity: 0; transform: translate(-6px, -3px) scale(1.4); }
+@keyframes navSparklePulse {
+  0%, 100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.25) rotate(45deg);
+    opacity: 1;
+  }
 }
 
 @keyframes navSlideDown {
@@ -445,21 +382,15 @@ section:not(.hero) {
   .nav-links li,
   .nav-mobile-drawer,
   .nav-mobile-menu li,
-  .nav-runner-svg,
-  .nav-runner-leg-l,
-  .nav-runner-leg-r,
-  .nav-runner-arm,
-  .nav-runner-ponytail,
-  .nav-dust-1,
-  .nav-dust-2 {
+  .nav-sparkle-svg {
     animation: none !important;
   }
 }
 
 @media (min-width: 1440px) {
   .navbar {
-    padding: 0 56px 22px;
-    height: 86px;
+    padding: 0 56px;
+    height: 68px;
   }
   .nav-links {
     gap: 8px;
@@ -469,18 +400,18 @@ section:not(.hero) {
     padding: 6px 13px;
   }
   .logo-img {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
   }
   .logo-text {
-    font-size: 21px;
+    font-size: 20px;
   }
 }
 
 @media (max-width: 1439px) and (min-width: 1121px) {
   .navbar {
-    padding: 0 20px 22px;
-    height: 80px;
+    padding: 0 20px;
+    height: 62px;
   }
   .nav-links {
     gap: 4px;
@@ -510,15 +441,15 @@ section:not(.hero) {
 
 .hero {
   min-height: 100vh;
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.2fr 0.8fr;
 
   align-items: center;
   align-content: center;
-  gap: 44px;
+  gap: 60px;
 
   padding: 100px var(--hero-padding-x);
 
@@ -534,7 +465,6 @@ section:not(.hero) {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 18px;
   z-index: 2;
 }
 
@@ -555,7 +485,7 @@ section:not(.hero) {
 .hero h1 {
   font-size: 68px;
   line-height: 1.1;
-  margin-bottom: 34px;
+  margin-bottom: 16px;
   letter-spacing: -0.03em;
 }
 
@@ -564,115 +494,48 @@ section:not(.hero) {
 }
 
 .hero h2 {
-  display: inline-block;
-  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   font-size: 32px;
   color: var(--text-muted);
   margin-bottom: 0;
   font-weight: 500;
 }
 
-.hero-role-d {
+/* White Cute AI Robot Inline After "Developer" (Visible Size Matched) */
+.hero-inline-robot {
   position: relative;
-  display: inline-block;
-}
-
-.hero-role-robot {
-  position: absolute;
-  top: -0.94em;
-  left: 48%;
-  transform: translateX(-50%);
-  width: 1.48em;
-  height: 1.6em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.15em;
+  width: auto;
+  margin: -0.35em 0;
   padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
-  pointer-events: auto;
-  filter: drop-shadow(0 4px 10px rgba(56, 189, 248, 0.45));
-  transition: filter 0.2s ease;
-  z-index: 3;
-}
-
-.hero-role-robot:hover {
-  filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.8));
-}
-
-.hero-role-robot.dancing {
-  animation: heroRobotDance 0.42s ease-in-out infinite alternate;
-}
-
-.hero-role-robot.dancing .hero-robot-arm-l {
-  transform-origin: 12px 25px;
-  animation: heroRobotArmDanceL 0.3s ease-in-out infinite alternate;
-}
-
-.hero-role-robot.dancing .hero-robot-arm-r {
-  transform-origin: 28px 25px;
-  animation: heroRobotArmDanceR 0.3s ease-in-out infinite alternate;
-}
-
-.hero-role-robot.dancing .hero-robot-leg-l,
-.hero-role-robot.dancing .hero-robot-leg-r {
-  animation-duration: 0.28s;
-}
-
-.robot-note {
-  animation: heroRobotNoteFloat 0.8s ease-in-out infinite alternate;
-}
-
-.robot-note.n-2 {
-  animation-delay: 0.25s;
-}
-
-@keyframes heroRobotDance {
-  0% { transform: translateX(-50%) translateY(0) rotate(-10deg) scale(1.06); }
-  50% { transform: translateX(-50%) translateY(-6px) rotate(0deg) scale(1.1); }
-  100% { transform: translateX(-50%) translateY(0) rotate(10deg) scale(1.06); }
-}
-
-@keyframes heroRobotArmDanceL {
-  0% { transform: rotate(25deg); }
-  100% { transform: rotate(110deg); }
-}
-
-@keyframes heroRobotArmDanceR {
-  0% { transform: rotate(-25deg); }
-  100% { transform: rotate(-110deg); }
-}
-
-@keyframes heroRobotNoteFloat {
-  0% { opacity: 0.55; transform: translateY(0); }
-  100% { opacity: 1; transform: translateY(-5px); }
-}
-
-/* Cute AI Robot Right Next to Code Card */
-.hero-corner-robot {
-  position: relative;
   flex-shrink: 0;
-  width: 175px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  z-index: 3;
+  vertical-align: middle;
   animation: heroCornerFloat 3.2s ease-in-out infinite;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  filter: drop-shadow(0 16px 32px rgba(56, 189, 248, 0.34));
+  filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.4));
 }
 
-.hero-corner-robot:hover {
-  transform: translateY(-6px) scale(1.06);
-  filter: drop-shadow(0 16px 30px rgba(56, 189, 248, 0.48));
+.hero-inline-robot:hover {
+  transform: translateY(-3px) scale(1.08);
+  filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.6));
 }
 
-.hero-corner-robot.cheering {
+.hero-inline-robot.cheering {
   animation: heroCornerDance 0.45s ease-in-out infinite alternate;
 }
 
-.hero-corner-robot-img {
-  width: 100%;
-  height: auto;
+.hero-inline-robot-img {
+  height: 100%;
+  width: auto;
   display: block;
   user-select: none;
   pointer-events: none;
@@ -680,7 +543,7 @@ section:not(.hero) {
 
 .hero-corner-sparkle {
   position: absolute;
-  top: -18px;
+  top: -22px;
   left: 50%;
   transform: translateX(-50%);
   background: rgba(15, 23, 42, 0.92);
@@ -692,17 +555,16 @@ section:not(.hero) {
   border-radius: 999px;
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-  animation: heroRobotNoteFloat 0.6s ease-in-out infinite alternate;
 }
 
 @keyframes heroCornerFloat {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-4px); }
 }
 
 @keyframes heroCornerDance {
-  0% { transform: translateY(0) rotate(-6deg) scale(1.06); }
-  100% { transform: translateY(-10px) rotate(6deg) scale(1.08); }
+  0% { transform: translateY(0) rotate(-8deg) scale(1.08); }
+  100% { transform: translateY(-6px) rotate(8deg) scale(1.12); }
 }
 
 .hero-robot-svg {
@@ -1197,12 +1059,49 @@ section:not(.hero) {
   letter-spacing: 0.08em;
 }
 
-/* Skills Section */
-.skills-content {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 40px;
-  align-items: start;
+/* Skills Section (Horizontal 1-Line Carousel) */
+.skills-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.skills-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+  flex-shrink: 0;
+}
+
+.skills-carousel-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.skills-carousel-btn:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
+}
+
+.skills-carousel-wrapper {
+  position: relative;
+  width: 100%;
 }
 
 .skills-image-wrapper {
@@ -1357,12 +1256,36 @@ section:not(.hero) {
 }
 
 .skills-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 10px 4px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) rgba(255, 255, 255, 0.04);
+  -webkit-overflow-scrolling: touch;
+}
+
+.skills-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.skills-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.skills-container::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
 }
 
 .skill-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -1443,9 +1366,10 @@ section:not(.hero) {
 .skill-list {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 8px;
   list-style: none;
-  margin-top: auto;
+  margin-top: 0;
 }
 
 .skill-list li {
@@ -4000,11 +3924,7 @@ section:not(.hero) {
   }
 
   .hero {
-    gap: 32px;
-  }
-
-  .hero-corner-robot {
-    width: 135px;
+    gap: 40px;
   }
 }
 
@@ -4022,17 +3942,12 @@ section:not(.hero) {
 /* Navbar Switch Breakpoint — ≤1120px (tablets, split-screen, compact viewports) */
 @media (max-width: 1120px) {
   .navbar {
-    padding: 0 20px 20px;
-    height: 76px;
-  }
-
-  .nav-runner {
-    width: 20px;
-    height: 22px;
+    padding: 0 20px;
+    height: 60px;
   }
 
   section:not(.hero) {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 64px;
   }
 
   .nav-links {
@@ -4175,8 +4090,8 @@ section:not(.hero) {
     order: -1;
   }
 
-  .hero-corner-robot {
-    width: 110px;
+  .hero h2 {
+    justify-content: center;
   }
 
   .hero-visual-card {
@@ -4341,17 +4256,12 @@ section:not(.hero) {
 
   /* Navbar */
   .navbar {
-    padding: 0 16px 18px;
-    height: 70px;
-  }
-
-  .nav-runner {
-    width: 20px;
-    height: 21px;
+    padding: 0 16px;
+    height: 56px;
   }
 
   section:not(.hero) {
-    scroll-margin-top: 70px;
+    scroll-margin-top: 58px;
   }
 
   .navbar::before {
@@ -4401,16 +4311,6 @@ section:not(.hero) {
     padding-bottom: 50px;
   }
 
-  .hero-visual {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .hero-corner-robot {
-    width: 86px;
-    align-self: flex-end;
-  }
-
   .hero h1 {
     font-size: 36px;
   }
@@ -4448,8 +4348,13 @@ section:not(.hero) {
   }
 
   /* Skills */
-  .skills-container {
-    grid-template-columns: 1fr;
+  .skills-carousel-controls {
+    margin-bottom: 20px;
+  }
+
+  .skill-card {
+    flex: 0 0 min(290px, 84vw);
+    padding: 20px;
   }
 
   /* Experience */
@@ -4728,13 +4633,8 @@ section:not(.hero) {
   }
 
   .navbar {
-    padding: 0 12px 16px;
-    height: 66px;
-  }
-
-  .nav-runner {
-    width: 18px;
-    height: 19px;
+    padding: 0 12px;
+    height: 52px;
   }
 
   .logo-img {
@@ -4760,13 +4660,7 @@ section:not(.hero) {
 /* Short Landscape Viewports (phones rotated horizontally) */
 @media (max-height: 520px) and (max-width: 1024px) {
   .navbar {
-    height: 64px;
-    padding-bottom: 16px;
-  }
-
-  .nav-runner {
-    width: 18px;
-    height: 19px;
+    height: 50px;
   }
 
   .nav-mobile-drawer-header {
@@ -4804,22 +4698,22 @@ section:not(.hero) {
   }
 
   .navbar {
-    padding: 0 80px 24px;
-    height: 92px;
+    padding: 0 80px;
+    height: 72px;
     max-width: 100%;
-  }
-
-  .nav-runner {
-    width: 26px;
-    height: 28px;
   }
 
   .nav-scroll-progress {
     height: 3px;
   }
 
+  .nav-progress-sparkle {
+    width: 14px;
+    height: 14px;
+  }
+
   section:not(.hero) {
-    scroll-margin-top: 92px;
+    scroll-margin-top: 76px;
   }
 
   /* Hero section compact height & proportions for 4K */
@@ -4878,9 +4772,8 @@ section:not(.hero) {
     gap: 32px;
   }
 
-  .skills-container {
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
+  .skill-card {
+    flex: 0 0 340px;
   }
 
   .certifications-container {

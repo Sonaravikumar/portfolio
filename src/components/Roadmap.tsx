@@ -446,17 +446,6 @@ export default function Roadmap() {
 
   return (
     <section className="roadmap-section" id="roadmap">
-      {/* Cartoon Background Elements (Passing Clouds & Floating Stars) */}
-      <div className="roadmap-bg-particles" aria-hidden="true">
-        <span className="floating-star star-1">✨</span>
-        <span className="floating-star star-2">⭐</span>
-        <span className="floating-star star-3">✨</span>
-        <span className="floating-star star-4">⭐</span>
-        <span className="floating-cloud cloud-1">☁️</span>
-        <span className="floating-cloud cloud-2">☁️</span>
-        <span className="floating-cloud cloud-3">☁️</span>
-      </div>
-
       <div className="roadmap-header">
         <div className="roadmap-badge-pill">
           <span className="pulse-star">⭐</span>
