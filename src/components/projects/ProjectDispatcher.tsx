@@ -9,7 +9,7 @@ interface ProjectDispatcherProps {
 
 const filterVoiceLines: Record<string, { quote: string; mood: string; icon: string }> = {
   "All Projects": {
-    quote: "All 6 production systems online! Pick any blueprint below to inspect full architectures!",
+    quote: "All 7 production systems online! Pick any blueprint below to inspect full architectures!",
     mood: "✨ Ready for Inspection",
     icon: "🚀"
   },

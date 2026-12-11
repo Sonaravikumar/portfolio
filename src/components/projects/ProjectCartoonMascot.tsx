@@ -349,7 +349,46 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
     );
   }
 
-  // 5. AI Gen Studio: Cartoon Prompt Alchemy & Cyber Cauldron
+  // 5. Voice Prompt Studio (voice_text): Cartoon Microphone & Live Transcript Waveform (Zero AI)
+  if (architectureId === "voicetext" || title.toLowerCase().includes("voice")) {
+    return (
+      <div className="cartoon-mascot-card mascot-voicetext" aria-label="Voice to Transcript Mascot">
+        <svg className="mascot-svg" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {/* Glowing Mic Capsule */}
+          <g>
+            <rect x="28" y="18" width="20" height="32" rx="10" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
+            <line x1="33" y1="28" x2="43" y2="28" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="33" y1="34" x2="43" y2="34" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="33" y1="40" x2="43" y2="40" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M 22 38 C 22 50 54 50 54 38" stroke="#a855f7" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+            <line x1="38" y1="49" x2="38" y2="62" stroke="#a855f7" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="28" y1="62" x2="48" y2="62" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
+          </g>
+
+          {/* Live Speech Waveform Bars */}
+          <g>
+            <rect x="66" y="36" width="4" height="16" rx="2" fill="#38bdf8" className="floating-prop prop-1" />
+            <rect x="74" y="26" width="4" height="36" rx="2" fill="#a855f7" className="floating-prop prop-2" />
+            <rect x="82" y="32" width="4" height="24" rx="2" fill="#34d399" className="floating-prop prop-3" />
+            <rect x="90" y="22" width="4" height="44" rx="2" fill="#38bdf8" className="floating-prop prop-1" />
+            <rect x="98" y="34" width="4" height="20" rx="2" fill="#a855f7" className="floating-prop prop-2" />
+          </g>
+
+          {/* Transcript Bubble */}
+          <g>
+            <rect x="114" y="20" width="92" height="50" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
+            <rect x="122" y="27" width="48" height="12" rx="4" fill="rgba(52, 211, 153, 0.16)" stroke="#34d399" strokeWidth="0.9" />
+            <text x="127" y="36" fill="#34d399" fontSize="6.5" fontWeight="bold">WEB SPEECH</text>
+            <line x1="122" y1="47" x2="194" y2="47" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+            <line x1="122" y1="55" x2="178" y2="55" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+            <text x="122" y="65" fill="#c084fc" fontSize="6.5" fontWeight="bold">Tanglish • Zero AI</text>
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
+  // 6. AI Gen Studio: Cartoon Prompt Alchemy & Cyber Cauldron
   return (
     <div className="cartoon-mascot-card mascot-aigenstudio" aria-label="AI Prompt Alchemy Mascot">
       <svg className="mascot-svg" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg">

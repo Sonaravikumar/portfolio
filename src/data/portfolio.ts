@@ -276,6 +276,27 @@ export const projects: import("../types/portfolio").Project[] = [
     architectureId: "zdepth"
   },
   {
+    title: "Voice Prompt Studio (voice_text)",
+    category: "Frontend & Browser Speech",
+    tagline: "Zero-API-cost, ChatGPT-style voice-to-text prompt studio with simple login, real-time Web Speech API dictation, and Tanglish transliteration — built without AI.",
+    status: "Public Repository",
+    description: [
+      "Zero-AI Real-Time Voice Dictation: Built a browser-native speech-to-transcript studio using the Web Speech API (SpeechRecognition / webkitSpeechRecognition) with continuous interim streaming and zero external AI API costs.",
+      "Simple Login & Transcript Recording: Implemented a lightweight login flow alongside recorded transcript history, Enter/Shift+Enter prompt composer controls, one-click clipboard copy, and quick draft/history clearing.",
+      "Tanglish Transliteration & Script Detection: Engineered a deterministic Tamil-to-Tanglish romanization utility (ta-IN) preserving English words, numbers, and punctuation, plus automatic script/language detection across Latin, Tamil, Hindi, Telugu, Malayalam, and Kannada.",
+      "Searchable Language Picker & HTTPS Dev Server: Added a searchable BCP-47 locale selector (Auto, regional presets, and custom tags) and configured Vite 6 with @vitejs/plugin-basic-ssl for out-of-the-box HTTPS microphone permissions."
+    ],
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite 6",
+      "Web Speech API",
+      "Tanglish Romanization",
+      "Basic SSL (HTTPS)"
+    ],
+    architectureId: "voicetext"
+  },
+  {
     title: "CareerPro AI",
     category: "AI Platform & Career Engine",
     tagline: "Multimodal AI career platform for ATS resume generation, LinkedIn optimization & interview simulation.",
@@ -503,6 +524,66 @@ export const architectures: import("../types/portfolio").Architecture[] = [
       "Auth, Job Orchestrator & S3",
       "FastAPI + Depth Anything (PyTorch)",
       "AWS S3 & MongoDB Atlas"
+    ]
+  },
+  {
+    id: "voicetext",
+    title: "Voice Prompt Studio (voice_text) - Zero-AI Speech Pipeline",
+    tagline: "Browser-Native Real-Time Voice Dictation, Tanglish Transliteration & Transcript Composer",
+    category: "Frontend & Browser Speech",
+    overview:
+      "A zero-API-cost voice-to-transcript web application built with React 19, TypeScript, and Vite 6. Uses the browser's built-in Web Speech API over an HTTPS-ready dev server with simple login, real-time interim transcript streaming, deterministic Tamil-to-Tanglish romanization, script detection, and prompt history management — completely without AI models.",
+    highlights: [
+      "Web Speech API (Zero AI Cost)",
+      "Continuous Interim Streaming",
+      "Tamil-to-Tanglish Romanization",
+      "BCP-47 Language Picker",
+      "HTTPS Dev Server (basic-ssl)"
+    ],
+    decisions: [
+      "Zero-AI Browser Speech Engine: Used native SpeechRecognition / webkitSpeechRecognition in useSpeechRecognition.ts to stream live interim and finalized transcripts with zero backend or AI inference cost.",
+      "Deterministic Tanglish & Script Detection: Built pure TypeScript utilities (tanglish.ts and languageDetect.ts) to romanize Tamil speech into conversational Tanglish and tag script/language automatically.",
+      "HTTPS Microphone Readiness: Enabled @vitejs/plugin-basic-ssl with host: true so Chrome/Edge microphone permissions work seamlessly on localhost and local network devices."
+    ],
+    nodes: [
+      {
+        layer: "React 19 + Vite 6 UI",
+        name: "VoicePromptTester & Login",
+        type: "client",
+        protocol: "HTTPS / Local State",
+        detail:
+          "Provides simple login, ChatGPT-style transcript composer, searchable BCP-47 language popover, and one-click clipboard copy for drafts and history."
+      },
+      {
+        layer: "Speech Lifecycle Hook",
+        name: "useSpeechRecognition.ts",
+        type: "backend",
+        protocol: "continuous + interimResults",
+        detail:
+          "Manages Web Speech API start/stop lifecycle, appends finalized speech chunks, and surfaces clean microphone/browser error handling."
+      },
+      {
+        layer: "Deterministic Text Utils",
+        name: "tanglish.ts & languageDetect.ts",
+        type: "integration",
+        protocol: "Pure TypeScript",
+        detail:
+          "Transliterates Tamil (ta-IN) speech into conversational Tanglish while preserving English words/numbers, and tags detected scripts."
+      },
+      {
+        layer: "Browser Native Engine",
+        name: "Web Speech API & Clipboard",
+        type: "database",
+        protocol: "SpeechRecognition",
+        detail:
+          "Runs built-in Chrome/Edge SpeechRecognition over HTTPS (@vitejs/plugin-basic-ssl) with zero external AI API calls."
+      }
+    ],
+    flow: [
+      "VoicePromptTester & Login",
+      "useSpeechRecognition.ts",
+      "tanglish.ts & languageDetect.ts",
+      "Web Speech API & Clipboard"
     ]
   },
   {
