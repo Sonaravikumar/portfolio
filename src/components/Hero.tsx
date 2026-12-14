@@ -23,7 +23,7 @@ function Hero() {
   }, []);
 
   return (
-    <section className="hero">
+    <section className="hero" id="hero">
       <div className="hero-content">
         <p className="hero-tag">
           👋 Hello, I'm

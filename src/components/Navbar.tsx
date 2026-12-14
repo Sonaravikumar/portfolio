@@ -73,11 +73,41 @@ function Navbar() {
     <>
       <nav className={`navbar${scrolled ? " navbar-scrolled" : ""}`}>
         <a href="#" className="logo" aria-label="Sona Pandi R - Portfolio Home">
-          <img
-            src="/Logo_for_letter__S_-removebg-preview.png"
-            alt="Sona Logo"
-            className="logo-img"
-          />
+          <svg
+            className="logo-s-badge"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 64 64"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#38bdf8" />
+                <stop offset="100%" stopColor="#818cf8" />
+              </linearGradient>
+            </defs>
+            <rect
+              x="2"
+              y="2"
+              width="60"
+              height="60"
+              rx="15"
+              fill="#030712"
+              stroke="url(#navLogoGrad)"
+              strokeWidth="3.5"
+            />
+            <text
+              x="50%"
+              y="54%"
+              dominantBaseline="middle"
+              textAnchor="middle"
+              fontFamily="Arial, sans-serif"
+              fontWeight="800"
+              fontSize="38"
+              fill="url(#navLogoGrad)"
+            >
+              S
+            </text>
+          </svg>
           <span className="logo-text">Sona Pandi R</span>
         </a>
 
