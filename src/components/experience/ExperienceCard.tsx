@@ -18,7 +18,7 @@ function TrainEngine() {
       <svg className="train-engine-svg" viewBox="0 0 80 46" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="trainBodyGrad" x1="100%" y1="0%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#38bdf8" />
+            <stop offset="0%" stopColor="#8b35e8" />
             <stop offset="100%" stopColor="#0284c7" />
           </linearGradient>
           <linearGradient id="trainCabinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -44,29 +44,29 @@ function TrainEngine() {
         <line x1="40" y1="16" x2="40" y2="34" stroke="#0284c7" strokeWidth="1.5" />
 
         {/* Smokestack Chimney */}
-        <rect x="19" y="6" width="8" height="10" rx="1.5" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" />
-        <rect x="17" y="4" width="12" height="3" rx="1" fill="#38bdf8" />
+        <rect x="19" y="6" width="8" height="10" rx="1.5" fill="#0f172a" stroke="#8b35e8" strokeWidth="1" />
+        <rect x="17" y="4" width="12" height="3" rx="1" fill="#8b35e8" />
 
         {/* Golden Bell on boiler */}
         <ellipse cx="33" cy="13" rx="3" ry="3.5" fill="#facc15" stroke="#ca8a04" strokeWidth="1" />
 
         {/* Driver Cabin */}
-        <rect x="52" y="8" width="22" height="26" rx="3" fill="url(#trainCabinGrad)" stroke="#38bdf8" strokeWidth="1.5" />
+        <rect x="52" y="8" width="22" height="26" rx="3" fill="url(#trainCabinGrad)" stroke="#8b35e8" strokeWidth="1.5" />
         {/* Cabin Window with warm yellow glow */}
         <rect x="56" y="12" width="14" height="10" rx="2" fill="#fef08a" stroke="#0f172a" strokeWidth="1" />
         {/* Cartoon Driver Silhouette (with cap!) */}
         <circle cx="63" cy="16" r="3" fill="#0f172a" />
-        <path d="M59 15 Q63 13 67 15" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+        <path d="M59 15 Q63 13 67 15" stroke="#8b35e8" strokeWidth="2" strokeLinecap="round" />
 
         {/* Wheels & Driving Rod */}
         <g className="train-engine-wheels">
-          <circle cx="23" cy="37" r="6.5" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" className="wheel-spin" />
+          <circle cx="23" cy="37" r="6.5" fill="#1e293b" stroke="#8b35e8" strokeWidth="2" strokeDasharray="3 2" className="wheel-spin" />
           <circle cx="23" cy="37" r="2.5" fill="#f8fafc" />
-          <circle cx="43" cy="37" r="6.5" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" className="wheel-spin" />
+          <circle cx="43" cy="37" r="6.5" fill="#1e293b" stroke="#8b35e8" strokeWidth="2" strokeDasharray="3 2" className="wheel-spin" />
           <circle cx="43" cy="37" r="2.5" fill="#f8fafc" />
-          <circle cx="63" cy="37" r="6.5" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" className="wheel-spin" />
+          <circle cx="63" cy="37" r="6.5" fill="#1e293b" stroke="#8b35e8" strokeWidth="2" strokeDasharray="3 2" className="wheel-spin" />
           <circle cx="63" cy="37" r="2.5" fill="#f8fafc" />
-          <line x1="23" y1="37" x2="63" y2="37" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" className="wheel-drive-rod" />
+          <line x1="23" y1="37" x2="63" y2="37" stroke="#8b35e8" strokeWidth="2" strokeLinecap="round" className="wheel-drive-rod" />
         </g>
       </svg>
 

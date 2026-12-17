@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { certifications } from "../data/portfolio";
 import type { Certification } from "../types/portfolio";
+import certificateImg from "../assets/certificate.png";
 
 function getCategoryIcon(category: string) {
   if (category.includes("Backend")) {
@@ -60,8 +61,9 @@ function Certifications() {
         Accredited credentials and specialized engineering certifications validating my backend, framework, and AI development skills.
       </p>
 
-      <div className="certifications-container">
-        {certifications.map((cert) => (
+      <div className="certifications-showcase">
+        <div className="certifications-container">
+          {certifications.map((cert) => (
           <div key={cert.id} className="cert-card">
             <div className="cert-card-inner">
               {/* Header Bar */}
@@ -150,6 +152,15 @@ function Certifications() {
             </div>
           </div>
         ))}
+        </div>
+
+        <div className="certifications-mascot-wrap" aria-hidden="true">
+          <img
+            src={certificateImg}
+            alt="Sona Pandi standing beside certifications"
+            className="certifications-mascot-img"
+          />
+        </div>
       </div>
 
       {/* Interactive Certificate Preview Modal */}

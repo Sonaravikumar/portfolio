@@ -11,7 +11,6 @@ import Projects from "./components/projects/Projects";
 import Architecture from "./components/Architecture";
 import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
-import SectionGirlGuide from "./components/SectionGirlGuide";
 import { architectures } from "./data/portfolio";
 
 function App() {
@@ -61,7 +60,6 @@ function App() {
           <footer className="footer">
             <p>&copy; {new Date().getFullYear()} Sona Pandi. Built with React & TypeScript.</p>
           </footer>
-          <SectionGirlGuide />
         </div>
       )}
 

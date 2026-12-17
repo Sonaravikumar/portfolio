@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { skillCategories } from "../data/portfolio";
+import skillImg from "../assets/skill.png";
 
 function getCategoryIcon(title: string) {
   switch (title) {
@@ -80,34 +81,42 @@ function Skills() {
   return (
     <section className="skills" id="skills">
       <div className="skills-header-row">
-        <div>
+        <div className="skills-header-left">
           <h2 className="section-title">
-            I've <span className="gradient-text">Built With</span>
+            I&apos;ve <span className="gradient-text">Built With</span>
           </h2>
           <p className="section-subtitle">
             A curated selection of languages, backend frameworks, databases, and architectural tools that I use to engineer robust digital systems.
           </p>
+
+          <div className="skills-carousel-controls" aria-label="Skills carousel controls">
+            <button
+              type="button"
+              className="skills-carousel-btn"
+              onClick={() => scrollCarousel("prev")}
+              aria-label="Scroll skills left"
+              title="Previous skills"
+            >
+              <FiChevronLeft />
+            </button>
+            <button
+              type="button"
+              className="skills-carousel-btn"
+              onClick={() => scrollCarousel("next")}
+              aria-label="Scroll skills right"
+              title="Next skills"
+            >
+              <FiChevronRight />
+            </button>
+          </div>
         </div>
 
-        <div className="skills-carousel-controls" aria-label="Skills carousel controls">
-          <button
-            type="button"
-            className="skills-carousel-btn"
-            onClick={() => scrollCarousel("prev")}
-            aria-label="Scroll skills left"
-            title="Previous skills"
-          >
-            <FiChevronLeft />
-          </button>
-          <button
-            type="button"
-            className="skills-carousel-btn"
-            onClick={() => scrollCarousel("next")}
-            aria-label="Scroll skills right"
-            title="Next skills"
-          >
-            <FiChevronRight />
-          </button>
+        <div className="skills-mascot-wrap">
+          <img
+            src={skillImg}
+            alt="Sona Pandi — Design, Develop, Deploy"
+            className="skills-mascot-image"
+          />
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FiArrowRight, FiGlobe } from "react-icons/fi";
-import headerIntroImg from "../assets/header intro.png";
+import headerIntroImg from "../assets/header_intro.png";
 import "./HeaderIntro.css";
 
 interface HeaderIntroProps {

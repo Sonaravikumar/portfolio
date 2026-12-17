@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { architectures } from "../data/portfolio";
 import type { ArchitectureNode } from "../types/portfolio";
+import systemArchImg from "../assets/system_arch.png";
 
 function getNodeIcon(type: ArchitectureNode["type"]) {
   switch (type) {
@@ -99,29 +100,41 @@ function Architecture({ selectedId: controlledId, onSelectId }: ArchitectureProp
 
   return (
     <section className="architecture" id="architecture">
-      <h2 className="section-title">
-        System <span className="gradient-text">Architectures</span>
-      </h2>
-      <p className="section-subtitle">
-        Production-grade system designs, request lifecycles, and asynchronous event-driven pipelines I've engineered.
-      </p>
+      <div className="arch-top-showcase">
+        <div className="arch-header-block">
+          <h2 className="section-title">
+            System <span className="gradient-text">Architectures</span>
+          </h2>
+          <p className="section-subtitle">
+            Production-grade system designs, request lifecycles, and asynchronous event-driven pipelines I&apos;ve engineered.
+          </p>
+        </div>
 
-      {/* Interactive System Tabs */}
-      <div className="arch-tabs">
-        {architectures.map((arch) => {
-          const isActive = arch.id === activeArch.id;
-          return (
-            <button
-              key={arch.id}
-              className={`arch-tab-btn ${isActive ? "active" : ""}`}
-              onClick={() => setSelectedId(arch.id)}
-            >
-              <span className="arch-tab-status"></span>
-              <span className="arch-tab-title">{arch.title.split(" - ")[0]}</span>
-              <span className="arch-tab-category">{arch.category}</span>
-            </button>
-          );
-        })}
+        <div className="arch-mascot-wrap">
+          <img
+            src={systemArchImg}
+            alt="System Architecture Tiers — Monolithic, Microservices & Serverless"
+            className="arch-mascot-image"
+          />
+        </div>
+
+        {/* Interactive System Tabs */}
+        <div className="arch-tabs">
+          {architectures.map((arch) => {
+            const isActive = arch.id === activeArch.id;
+            return (
+              <button
+                key={arch.id}
+                className={`arch-tab-btn ${isActive ? "active" : ""}`}
+                onClick={() => setSelectedId(arch.id)}
+              >
+                <span className="arch-tab-status"></span>
+                <span className="arch-tab-title">{arch.title.split(" - ")[0]}</span>
+                <span className="arch-tab-category">{arch.category}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Main Architectural Blueprint Showcase */}

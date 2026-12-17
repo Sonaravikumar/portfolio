@@ -24,7 +24,7 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
         <svg className="mascot-svg" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="kgCameraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#38bdf8" />
+              <stop offset="0%" stopColor="#8b35e8" />
               <stop offset="100%" stopColor="#0369a1" />
             </linearGradient>
             <linearGradient id="kgReelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -48,8 +48,8 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
           {/* Camera Body */}
           <rect x="22" y="36" width="40" height="26" rx="6" fill="url(#kgCameraGrad)" stroke="#0284c7" strokeWidth="1.5" className="movie-camera-body" />
           {/* Lens */}
-          <path d="M 62 43 L 74 38 L 74 58 L 62 53 Z" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
-          <circle cx="74" cy="48" r="4" fill="#38bdf8" opacity="0.8" />
+          <path d="M 62 43 L 74 38 L 74 58 L 62 53 Z" fill="#0f172a" stroke="#8b35e8" strokeWidth="1.5" />
+          <circle cx="74" cy="48" r="4" fill="#8b35e8" opacity="0.8" />
 
           {/* Film Reels on top */}
           <g className="film-reel-left">
@@ -69,8 +69,8 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
           {/* Clapperboard on Right */}
           <g className="cartoon-clapperboard">
             {/* Base */}
-            <rect x="130" y="38" width="48" height="34" rx="4" fill="#18181b" stroke="#38bdf8" strokeWidth="1.5" />
-            <text x="136" y="52" fill="#38bdf8" fontSize="8" fontWeight="bold" fontFamily="monospace">SCENE 1</text>
+            <rect x="130" y="38" width="48" height="34" rx="4" fill="#18181b" stroke="#8b35e8" strokeWidth="1.5" />
+            <text x="136" y="52" fill="#8b35e8" fontSize="8" fontWeight="bold" fontFamily="monospace">SCENE 1</text>
             <text x="136" y="63" fill="#fde047" fontSize="7" fontWeight="bold" fontFamily="monospace">TAKE: AI</text>
 
             {/* Clapper Arm (Snaps down on hover) */}
@@ -111,12 +111,12 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
               <stop offset="100%" stopColor="#0f172a" />
             </linearGradient>
             <linearGradient id="zdepthLayerMid" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#818cf8" stopOpacity="0.25" />
+              <stop offset="0%" stopColor="#8b35e8" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#b78bff" stopOpacity="0.25" />
             </linearGradient>
             <linearGradient id="zdepthLayerFront" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#38bdf8" />
-              <stop offset="100%" stopColor="#c084fc" />
+              <stop offset="0%" stopColor="#8b35e8" />
+              <stop offset="100%" stopColor="#b78bff" />
             </linearGradient>
           </defs>
 
@@ -125,14 +125,14 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
           <text x="41" y="34" fill="#64748b" fontSize="7" fontWeight="bold" fontFamily="monospace">Z-FAR</text>
 
           {/* Mid Depth Plane */}
-          <rect x="52" y="26" width="58" height="44" rx="6" fill="url(#zdepthLayerMid)" stroke="#818cf8" strokeWidth="1.5" />
+          <rect x="52" y="26" width="58" height="44" rx="6" fill="url(#zdepthLayerMid)" stroke="#b78bff" strokeWidth="1.5" />
           <text x="59" y="40" fill="#a5b4fc" fontSize="7" fontWeight="bold" fontFamily="monospace">Z-MID</text>
 
           {/* Front Depth Plane */}
           <rect x="70" y="32" width="58" height="44" rx="6" fill="#0f172a" stroke="url(#zdepthLayerFront)" strokeWidth="2" />
-          <text x="77" y="46" fill="#38bdf8" fontSize="7.5" fontWeight="bold" fontFamily="monospace">Z-NEAR</text>
-          <circle cx="99" cy="60" r="7" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" strokeWidth="1.5" />
-          <polygon points="97,56 104,60 97,64" fill="#38bdf8" />
+          <text x="77" y="46" fill="#8b35e8" fontSize="7.5" fontWeight="bold" fontFamily="monospace">Z-NEAR</text>
+          <circle cx="99" cy="60" r="7" fill="rgba(139, 53, 232, 0.2)" stroke="#8b35e8" strokeWidth="1.5" />
+          <polygon points="97,56 104,60 97,64" fill="#8b35e8" />
 
           {/* Output Video Frame on Right */}
           <rect x="148" y="24" width="50" height="42" rx="6" fill="#0f172a" stroke="#10b981" strokeWidth="1.5" />
@@ -140,7 +140,7 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
           <path d="M 156 56 L 166 44 L 175 52 L 182 46 L 190 56 Z" fill="rgba(16, 185, 129, 0.35)" stroke="#34d399" strokeWidth="1" />
 
           {/* Parallax Motion Arrow */}
-          <path d="M 130 48 L 144 48" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" />
+          <path d="M 130 48 L 144 48" stroke="#8b35e8" strokeWidth="2" strokeDasharray="3 2" />
           <text x="188" y="20" fontSize="13" className="floating-prop prop-1">🎞️</text>
           <text x="20" y="68" fontSize="13" className="floating-prop prop-2">🐍</text>
         </svg>
@@ -157,7 +157,7 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
         <svg className="mascot-svg" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="robotBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#38bdf8" />
+              <stop offset="0%" stopColor="#8b35e8" />
               <stop offset="100%" stopColor="#1e293b" />
             </linearGradient>
             <linearGradient id="holoDocGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -167,15 +167,15 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
           </defs>
 
           {/* Pulsing Neural Waves from Antenna */}
-          <circle cx="58" cy="14" r="6" stroke="#38bdf8" strokeWidth="1" strokeDasharray="2 2" className="antenna-wave wave-1" />
-          <circle cx="58" cy="14" r="11" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" className="antenna-wave wave-2" />
+          <circle cx="58" cy="14" r="6" stroke="#8b35e8" strokeWidth="1" strokeDasharray="2 2" className="antenna-wave wave-1" />
+          <circle cx="58" cy="14" r="11" stroke="#8b35e8" strokeWidth="1" strokeDasharray="3 3" className="antenna-wave wave-2" />
 
           {/* Robot Antenna */}
           <line x1="58" y1="20" x2="58" y2="30" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="58" cy="18" r="3" fill="#38bdf8" className="antenna-bulb" />
+          <circle cx="58" cy="18" r="3" fill="#8b35e8" className="antenna-bulb" />
 
           {/* Robot Head */}
-          <rect x="36" y="30" width="44" height="38" rx="10" fill="url(#robotBodyGrad)" stroke="#38bdf8" strokeWidth="2" className="robot-head" />
+          <rect x="36" y="30" width="44" height="38" rx="10" fill="url(#robotBodyGrad)" stroke="#8b35e8" strokeWidth="2" className="robot-head" />
           {/* Ear Bolts */}
           <rect x="31" y="42" width="5" height="12" rx="2" fill="#64748b" />
           <rect x="80" y="42" width="5" height="12" rx="2" fill="#64748b" />
@@ -184,13 +184,13 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
           <rect x="42" y="37" width="32" height="18" rx="6" fill="#090d16" stroke="#0284c7" strokeWidth="1" />
           {/* Glowing Eyes */}
           <g className="robot-eyes">
-            <ellipse cx="50" cy="46" rx="4" ry="4.5" fill="#38bdf8" className="robot-eye" />
+            <ellipse cx="50" cy="46" rx="4" ry="4.5" fill="#8b35e8" className="robot-eye" />
             <circle cx="51.5" cy="44.5" r="1.5" fill="#ffffff" />
-            <ellipse cx="66" cy="46" rx="4" ry="4.5" fill="#38bdf8" className="robot-eye" />
+            <ellipse cx="66" cy="46" rx="4" ry="4.5" fill="#8b35e8" className="robot-eye" />
             <circle cx="67.5" cy="44.5" r="1.5" fill="#ffffff" />
           </g>
           {/* Cute digital smile */}
-          <path d="M 52 51 Q 58 54 64 51" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+          <path d="M 52 51 Q 58 54 64 51" stroke="#8b35e8" strokeWidth="1.5" strokeLinecap="round" fill="none" />
 
           {/* Robot Bowtie */}
           <polygon points="53,68 63,68 58,72" fill="#f43f5e" />
@@ -204,7 +204,7 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
             <rect x="116" y="23" width="22" height="4" rx="2" fill="#10b981" />
             <circle cx="154" cy="25" r="4" fill="#10b981" opacity="0.8" />
             {/* Resume lines */}
-            <line x1="116" y1="33" x2="154" y2="33" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" className="doc-line line-1" />
+            <line x1="116" y1="33" x2="154" y2="33" stroke="#8b35e8" strokeWidth="2" strokeLinecap="round" className="doc-line line-1" />
             <line x1="116" y1="41" x2="148" y2="41" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" className="doc-line line-2" />
             <line x1="116" y1="49" x2="152" y2="49" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" className="doc-line line-3" />
             <line x1="116" y1="57" x2="140" y2="57" stroke="#10b981" strokeWidth="2" strokeLinecap="round" className="doc-line line-4" />
@@ -268,7 +268,7 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
 
           <g className="flying-chat-bubble bubble-2">
             <rect x="140" y="48" width="52" height="24" rx="8" fill="#1e293b" stroke="#10b981" strokeWidth="1" />
-            <text x="146" y="64" fill="#38bdf8" fontSize="9" fontWeight="bold">Queue: OK</text>
+            <text x="146" y="64" fill="#8b35e8" fontSize="9" fontWeight="bold">Queue: OK</text>
             <text x="180" y="64" fill="#10b981" fontSize="8">⚡</text>
           </g>
 
@@ -314,7 +314,7 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
 
             {/* Dropping Component Block */}
             <g className="crane-carried-block">
-              <rect x="66" y="48" width="36" height="16" rx="4" fill="#38bdf8" stroke="#0284c7" strokeWidth="1.5" />
+              <rect x="66" y="48" width="36" height="16" rx="4" fill="#8b35e8" stroke="#0284c7" strokeWidth="1.5" />
               <text x="70" y="60" fill="#0f172a" fontSize="8" fontWeight="bold">&lt;Hero /&gt;</text>
             </g>
           </g>
@@ -335,7 +335,7 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
           </g>
 
           {/* Assembled Blocks Stack */}
-          <rect x="180" y="58" width="28" height="14" rx="3" fill="#818cf8" stroke="#4f46e5" strokeWidth="1" />
+          <rect x="180" y="58" width="28" height="14" rx="3" fill="#b78bff" stroke="#4f46e5" strokeWidth="1" />
           <text x="184" y="68" fill="#ffffff" fontSize="7" fontWeight="bold">Button</text>
 
           <rect x="182" y="42" width="24" height="13" rx="3" fill="#f43f5e" stroke="#e11d48" strokeWidth="1" />
@@ -356,32 +356,32 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
         <svg className="mascot-svg" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg">
           {/* Glowing Mic Capsule */}
           <g>
-            <rect x="28" y="18" width="20" height="32" rx="10" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
-            <line x1="33" y1="28" x2="43" y2="28" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" />
-            <line x1="33" y1="34" x2="43" y2="34" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" />
-            <line x1="33" y1="40" x2="43" y2="40" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" />
+            <rect x="28" y="18" width="20" height="32" rx="10" fill="#1e293b" stroke="#8b35e8" strokeWidth="2" />
+            <line x1="33" y1="28" x2="43" y2="28" stroke="#8b35e8" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="33" y1="34" x2="43" y2="34" stroke="#8b35e8" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="33" y1="40" x2="43" y2="40" stroke="#8b35e8" strokeWidth="1.5" strokeLinecap="round" />
             <path d="M 22 38 C 22 50 54 50 54 38" stroke="#a855f7" strokeWidth="2.2" strokeLinecap="round" fill="none" />
             <line x1="38" y1="49" x2="38" y2="62" stroke="#a855f7" strokeWidth="2.2" strokeLinecap="round" />
-            <line x1="28" y1="62" x2="48" y2="62" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="28" y1="62" x2="48" y2="62" stroke="#8b35e8" strokeWidth="2.2" strokeLinecap="round" />
           </g>
 
           {/* Live Speech Waveform Bars */}
           <g>
-            <rect x="66" y="36" width="4" height="16" rx="2" fill="#38bdf8" className="floating-prop prop-1" />
+            <rect x="66" y="36" width="4" height="16" rx="2" fill="#8b35e8" className="floating-prop prop-1" />
             <rect x="74" y="26" width="4" height="36" rx="2" fill="#a855f7" className="floating-prop prop-2" />
             <rect x="82" y="32" width="4" height="24" rx="2" fill="#34d399" className="floating-prop prop-3" />
-            <rect x="90" y="22" width="4" height="44" rx="2" fill="#38bdf8" className="floating-prop prop-1" />
+            <rect x="90" y="22" width="4" height="44" rx="2" fill="#8b35e8" className="floating-prop prop-1" />
             <rect x="98" y="34" width="4" height="20" rx="2" fill="#a855f7" className="floating-prop prop-2" />
           </g>
 
           {/* Transcript Bubble */}
           <g>
-            <rect x="114" y="20" width="92" height="50" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
+            <rect x="114" y="20" width="92" height="50" rx="8" fill="#0f172a" stroke="#8b35e8" strokeWidth="1.5" />
             <rect x="122" y="27" width="48" height="12" rx="4" fill="rgba(52, 211, 153, 0.16)" stroke="#34d399" strokeWidth="0.9" />
             <text x="127" y="36" fill="#34d399" fontSize="6.5" fontWeight="bold">WEB SPEECH</text>
             <line x1="122" y1="47" x2="194" y2="47" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
-            <line x1="122" y1="55" x2="178" y2="55" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
-            <text x="122" y="65" fill="#c084fc" fontSize="6.5" fontWeight="bold">Tanglish • Zero AI</text>
+            <line x1="122" y1="55" x2="178" y2="55" stroke="#8b35e8" strokeWidth="2" strokeLinecap="round" />
+            <text x="122" y="65" fill="#b78bff" fontSize="6.5" fontWeight="bold">Tanglish • Zero AI</text>
           </g>
         </svg>
       </div>
@@ -395,7 +395,7 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
         <defs>
           <linearGradient id="flaskLiquidGrad" x1="0%" y1="100%" x2="0%" y2="0%">
             <stop offset="0%" stopColor="#a855f7" />
-            <stop offset="50%" stopColor="#38bdf8" />
+            <stop offset="50%" stopColor="#8b35e8" />
             <stop offset="100%" stopColor="#34d399" />
           </linearGradient>
         </defs>
@@ -410,7 +410,7 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
             strokeWidth="2"
           />
           {/* Flask Rim */}
-          <rect x="49" y="23" width="22" height="4" rx="2" fill="#c084fc" />
+          <rect x="49" y="23" width="22" height="4" rx="2" fill="#b78bff" />
 
           {/* Bubbling Glowing Liquid */}
           <path
@@ -422,15 +422,15 @@ export const ProjectCartoonMascot: React.FC<ProjectCartoonMascotProps> = ({
           {/* Rising bubbles */}
           <circle cx="50" cy="58" r="2.5" fill="#ffffff" opacity="0.8" className="liquid-bubble b-1" />
           <circle cx="68" cy="52" r="3.5" fill="#ffffff" opacity="0.8" className="liquid-bubble b-2" />
-          <circle cx="58" cy="42" r="2" fill="#38bdf8" opacity="0.9" className="liquid-bubble b-3" />
+          <circle cx="58" cy="42" r="2" fill="#8b35e8" opacity="0.9" className="liquid-bubble b-3" />
         </g>
 
         {/* Floating AI Neural Spark */}
         <g className="floating-neural-core">
-          <circle cx="140" cy="46" r="22" fill="#1e1b4b" stroke="#818cf8" strokeWidth="2" className="neural-core-circle" />
+          <circle cx="140" cy="46" r="22" fill="#1e1b4b" stroke="#b78bff" strokeWidth="2" className="neural-core-circle" />
           <text x="129" y="54" fontSize="18">🧠</text>
           {/* Orbiting particles */}
-          <circle cx="140" cy="18" r="3" fill="#38bdf8" className="orbit-particle p-1" />
+          <circle cx="140" cy="18" r="3" fill="#8b35e8" className="orbit-particle p-1" />
           <circle cx="166" cy="54" r="3" fill="#f43f5e" className="orbit-particle p-2" />
           <circle cx="120" cy="62" r="2.5" fill="#facc15" className="orbit-particle p-3" />
         </g>

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { profile } from "../data/portfolio";
 import { FiDownload, FiArrowUpRight } from "react-icons/fi";
 import cuteAiRobot from "../assets/CUTE AI ROBOT.png";
-import heroAvatar from "../assets/header.png";
+import heroBgVideo from "../assets/hero_section.mp4";
 
 function Hero() {
   const [isCornerRobotJumping, setIsCornerRobotJumping] = useState(false);
@@ -24,6 +24,17 @@ function Hero() {
 
   return (
     <section className="hero" id="hero">
+      <div className="hero-video-backdrop" aria-hidden="true">
+        <video
+          src={heroBgVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="hero-bg-video"
+        />
+      </div>
+
       <div className="hero-content">
         <p className="hero-tag">
           👋 Hello, I'm
@@ -106,17 +117,6 @@ function Hero() {
           >
             ✉
           </a>
-        </div>
-      </div>
-
-      <div className="hero-visual">
-        <div className="hero-avatar-wrapper">
-          <div className="hero-avatar-glow" aria-hidden="true" />
-          <img
-            src={heroAvatar}
-            alt="Sona Pandi - AI & Backend Developer"
-            className="hero-avatar-img"
-          />
         </div>
       </div>
     </section>

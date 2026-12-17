@@ -1,5 +1,5 @@
 import { profile } from "../data/portfolio";
-import aboutImage from "../assets/experience section.jpeg";
+import aboutImage from "../assets/about.png";
 
 const stats = [
     { value: "1+", label: "Years of experience" },
@@ -17,8 +17,11 @@ function About() {
             </div>
 
             <div className="about-content">
-                <div>
+                <div className="about-left-col">
                     <div className="about-card">
+                        <div className="about-bg-backdrop" aria-hidden="true">
+                            <img src={aboutImage} alt="" className="about-bg-img" />
+                        </div>
                         <div className="about-text">
                             <p className="about-intro">{profile.about.intro}</p>
 
@@ -40,10 +43,6 @@ function About() {
                             </div>
                         ))}
                     </div>
-                </div>
-
-                <div className="about-image">
-                    <img src={aboutImage} alt="Sona Pandi" />
                 </div>
             </div>
         </section>

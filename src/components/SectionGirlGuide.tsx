@@ -27,7 +27,7 @@ const sectionTips: SectionTip[] = [
     label: "Welcome",
     badge: "👋 Intro",
     message: "Hi! I'm Sona's guide. Scroll down to explore my backend systems, AI pipelines & projects!",
-    accent: "#38bdf8",
+    accent: "#8b35e8",
     pose: "waving",
   },
   {
@@ -35,7 +35,7 @@ const sectionTips: SectionTip[] = [
     label: "About Me",
     badge: "👩‍💻 Story",
     message: "I build scalable Node.js & Python FastAPI backends, 24+ AI video/image pipelines & media engines!",
-    accent: "#818cf8",
+    accent: "#c084fc",
     pose: "talking",
   },
   {
@@ -59,7 +59,7 @@ const sectionTips: SectionTip[] = [
     label: "Experience",
     badge: "🚂 Career",
     message: "All aboard! Check out my backend engineering impact at Zevotria and Lithi Info Tech.",
-    accent: "#38bdf8",
+    accent: "#8b35e8",
     pose: "train",
   },
   {
@@ -75,7 +75,7 @@ const sectionTips: SectionTip[] = [
     label: "Architectures",
     badge: "🏗️ Systems",
     message: "Switch tabs to inspect live request pipelines, RabbitMQ queues, WebGPU & FastAPI architectures!",
-    accent: "#38bdf8",
+    accent: "#8b35e8",
     pose: "planning",
   },
   {
@@ -245,22 +245,22 @@ export default function SectionGirlGuide() {
                 height="78"
                 rx="8"
                 fill="rgba(8, 47, 73, 0.9)"
-                stroke="#38bdf8"
+                stroke="#8b35e8"
                 strokeWidth="1.8"
                 strokeDasharray="4 2"
               />
               {/* Blueprint Grid Lines */}
-              <line x1="16" y1="32" x2="126" y2="32" stroke="#38bdf8" strokeOpacity="0.16" strokeWidth="1" />
-              <line x1="16" y1="52" x2="126" y2="52" stroke="#38bdf8" strokeOpacity="0.16" strokeWidth="1" />
-              <line x1="16" y1="72" x2="126" y2="72" stroke="#38bdf8" strokeOpacity="0.16" strokeWidth="1" />
+              <line x1="16" y1="32" x2="126" y2="32" stroke="#8b35e8" strokeOpacity="0.16" strokeWidth="1" />
+              <line x1="16" y1="52" x2="126" y2="52" stroke="#8b35e8" strokeOpacity="0.16" strokeWidth="1" />
+              <line x1="16" y1="72" x2="126" y2="72" stroke="#8b35e8" strokeOpacity="0.16" strokeWidth="1" />
 
               {/* Connected System Nodes on Blueprint */}
-              <rect x="20" y="24" width="22" height="14" rx="3" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
-              <rect x="92" y="22" width="24" height="14" rx="3" fill="#0f172a" stroke="#818cf8" strokeWidth="1.2" />
+              <rect x="20" y="24" width="22" height="14" rx="3" fill="#0f172a" stroke="#8b35e8" strokeWidth="1.2" />
+              <rect x="92" y="22" width="24" height="14" rx="3" fill="#0f172a" stroke="#c084fc" strokeWidth="1.2" />
               <rect x="92" y="54" width="24" height="14" rx="3" fill="#0f172a" stroke="#10b981" strokeWidth="1.2" />
 
               {/* Animated Blueprint Data Connections */}
-              <path d="M 42 31 L 92 29" stroke="#38bdf8" strokeWidth="1.4" strokeDasharray="3 3" className="guide-blueprint-flow" />
+              <path d="M 42 31 L 92 29" stroke="#8b35e8" strokeWidth="1.4" strokeDasharray="3 3" className="guide-blueprint-flow" />
               <path d="M 104 36 L 104 54" stroke="#34d399" strokeWidth="1.4" strokeDasharray="3 3" className="guide-blueprint-flow" />
 
               {/* Thinking / Planning Idea Spark */}
@@ -295,13 +295,13 @@ export default function SectionGirlGuide() {
               </text>
 
               {/* Left Slide Mini-Card */}
-              <rect x="20" y="30" width="32" height="22" rx="3" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" strokeWidth="1" />
-              <line x1="24" y1="37" x2="46" y2="37" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" />
+              <rect x="20" y="30" width="32" height="22" rx="3" fill="rgba(139, 53, 232, 0.14)" stroke="#8b35e8" strokeWidth="1" />
+              <line x1="24" y1="37" x2="46" y2="37" stroke="#8b35e8" strokeWidth="1.5" strokeLinecap="round" />
               <line x1="24" y1="43" x2="40" y2="43" stroke="#94a3b8" strokeWidth="1.2" strokeLinecap="round" />
 
               {/* Right Slide Animated Bar Chart */}
               <rect x="82" y="29" width="41" height="52" rx="4" fill="rgba(192, 132, 252, 0.12)" stroke={accent} strokeWidth="1" />
-              <rect x="88" y="60" width="6" height="15" rx="1.5" fill="#38bdf8" className="guide-slide-bar b-1" />
+              <rect x="88" y="60" width="6" height="15" rx="1.5" fill="#8b35e8" className="guide-slide-bar b-1" />
               <rect x="97" y="50" width="6" height="25" rx="1.5" fill={accent} className="guide-slide-bar b-2" />
               <rect x="106" y="40" width="6" height="35" rx="1.5" fill="#34d399" className="guide-slide-bar b-3" />
               <rect x="115" y="46" width="5" height="29" rx="1.5" fill="#facc15" className="guide-slide-bar b-4" />
@@ -401,7 +401,7 @@ export default function SectionGirlGuide() {
             <g className="guide-planning-pose">
               {/* Left arm holding blueprint tablet */}
               <path d="M 38 75 Q 30 85 40 89" stroke="url(#g3dSkin)" strokeWidth="5.5" strokeLinecap="round" fill="none" />
-              <rect x="34" y="81" width="24" height="16" rx="3" fill="#0c4a6e" stroke="#38bdf8" strokeWidth="1.4" />
+              <rect x="34" y="81" width="24" height="16" rx="3" fill="#0c4a6e" stroke="#8b35e8" strokeWidth="1.4" />
               <line x1="38" y1="86" x2="52" y2="86" stroke="#7dd3fc" strokeWidth="1.3" />
               <line x1="38" y1="90" x2="48" y2="90" stroke="#7dd3fc" strokeWidth="1.3" />
 
@@ -409,7 +409,7 @@ export default function SectionGirlGuide() {
               <g className="guide-sketching-arm">
                 <path d="M 72 75 Q 84 68 82 54" stroke="url(#g3dSkin)" strokeWidth="5.5" strokeLinecap="round" fill="none" />
                 <line x1="80" y1="56" x2="91" y2="43" stroke="#facc15" strokeWidth="2.5" strokeLinecap="round" />
-                <circle cx="92" cy="42" r="2" fill="#38bdf8" />
+                <circle cx="92" cy="42" r="2" fill="#8b35e8" />
               </g>
             </g>
           )}
@@ -418,35 +418,35 @@ export default function SectionGirlGuide() {
             <g className="guide-train-carriage">
               {/* Puffing Chimney Steam */}
               <circle cx="94" cy="48" r="3.2" fill="#e2e8f0" className="guide-steam s-1" />
-              <circle cx="88" cy="39" r="2.4" fill="#38bdf8" className="guide-steam s-2" />
+              <circle cx="88" cy="39" r="2.4" fill="#8b35e8" className="guide-steam s-2" />
               <circle cx="82" cy="32" r="1.8" fill="#ffffff" className="guide-steam s-3" />
 
               {/* Left Arm Waving out of Train Cabin */}
               <path d="M 38 75 Q 25 65 24 55" stroke="url(#g3dSkin)" strokeWidth="5.5" strokeLinecap="round" fill="none" className="guide-train-wave" />
 
               {/* Train Cabin & Locomotive Front */}
-              <rect x="26" y="72" width="52" height="36" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="2" />
+              <rect x="26" y="72" width="52" height="36" rx="6" fill="#0f172a" stroke="#8b35e8" strokeWidth="2" />
               {/* Open Cabin Window Frame around Girl */}
-              <rect x="34" y="64" width="38" height="20" rx="4" fill="rgba(56, 189, 248, 0.14)" stroke="#7dd3fc" strokeWidth="1.4" />
+              <rect x="34" y="64" width="38" height="20" rx="4" fill="rgba(139, 53, 232, 0.14)" stroke="#7dd3fc" strokeWidth="1.4" />
               {/* Boiler Front */}
-              <rect x="76" y="80" width="28" height="26" rx="5" fill="#0284c7" stroke="#38bdf8" strokeWidth="1.6" />
+              <rect x="76" y="80" width="28" height="26" rx="5" fill="#0284c7" stroke="#8b35e8" strokeWidth="1.6" />
               {/* Chimney */}
-              <rect x="88" y="64" width="9" height="16" rx="2" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.4" />
-              <rect x="86" y="61" width="13" height="4" rx="1.5" fill="#38bdf8" />
+              <rect x="88" y="64" width="9" height="16" rx="2" fill="#1e293b" stroke="#8b35e8" strokeWidth="1.4" />
+              <rect x="86" y="61" width="13" height="4" rx="1.5" fill="#8b35e8" />
               {/* Headlight & Beam */}
               <polygon points="104,90 120,82 120,98" fill="rgba(250, 204, 21, 0.35)" className="guide-train-beam" />
               <circle cx="104" cy="90" r="3.5" fill="#facc15" />
 
               {/* Spinning Wheels */}
-              <circle cx="38" cy="112" r="7" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" className="guide-train-wheel" />
+              <circle cx="38" cy="112" r="7" fill="#1e293b" stroke="#8b35e8" strokeWidth="2" strokeDasharray="3 2" className="guide-train-wheel" />
               <circle cx="38" cy="112" r="2.2" fill="#f8fafc" />
-              <circle cx="64" cy="112" r="7" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" className="guide-train-wheel" />
+              <circle cx="64" cy="112" r="7" fill="#1e293b" stroke="#8b35e8" strokeWidth="2" strokeDasharray="3 2" className="guide-train-wheel" />
               <circle cx="64" cy="112" r="2.2" fill="#f8fafc" />
-              <circle cx="92" cy="112" r="6.5" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" className="guide-train-wheel" />
+              <circle cx="92" cy="112" r="6.5" fill="#1e293b" stroke="#8b35e8" strokeWidth="2" strokeDasharray="3 2" className="guide-train-wheel" />
               <circle cx="92" cy="112" r="2" fill="#f8fafc" />
 
               {/* Railroad Track Line */}
-              <line x1="12" y1="120" x2="112" y2="120" stroke="#38bdf8" strokeWidth="2" strokeOpacity="0.6" strokeLinecap="round" />
+              <line x1="12" y1="120" x2="112" y2="120" stroke="#8b35e8" strokeWidth="2" strokeOpacity="0.6" strokeLinecap="round" />
               <line x1="12" y1="123" x2="112" y2="123" stroke="#64748b" strokeWidth="2" strokeDasharray="6 6" className="guide-track-ties" />
             </g>
           )}

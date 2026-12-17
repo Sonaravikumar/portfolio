@@ -1,40 +1,26 @@
 import { experiences } from "../../data/portfolio";
 import ExperienceCard from "./ExperienceCard";
-import experienceBannerImg from "../../assets/experience section.jpeg";
+import experienceBannerImg from "../../assets/experience_sona.png";
 
 function Experience() {
   return (
     <section className="experience" id="experience">
-      <h2 className="section-title">
-        Work <span className="gradient-text">Experience</span>
-      </h2>
-      <p className="section-subtitle">
-        A timeline of my professional career, roles, and accomplishments in building scalable backend systems.
-      </p>
+      <div className="experience-header-row">
+        <div className="experience-header-text">
+          <h2 className="section-title">
+            Work <span className="gradient-text">Experience</span>
+          </h2>
+          <p className="section-subtitle">
+            A timeline of my professional career, roles, and accomplishments in building scalable backend systems.
+          </p>
+        </div>
 
-      {/* Experience Visual Showcase Banner */}
-      <div className="experience-showcase-banner">
-        <div className="experience-banner-image-wrap">
+        <div className="experience-mascot-wrap">
           <img
             src={experienceBannerImg}
-            alt="Developer Workspace and Engineering Experience"
-            className="experience-banner-image"
+            alt="Sona Pandi — Software Engineer"
+            className="experience-mascot-image"
           />
-        </div>
-        <div className="experience-banner-info">
-          <span className="experience-banner-badge">💼 Engineering Journey</span>
-          <h3 className="experience-banner-title">
-            Building Production AI &amp; Scalable Backends
-          </h3>
-          <p className="experience-banner-desc">
-            From crafting interactive React UIs to architecting Node.js &amp; Python FastAPI microservices, custom Claude Sonnet 5.5 MCP agents, and multi-model media pipelines.
-          </p>
-          <div className="experience-banner-pills">
-            <span className="exp-banner-pill">⚡ 1+ Year Experience</span>
-            <span className="exp-banner-pill">🤖 Agentic AI &amp; MCP</span>
-            <span className="exp-banner-pill">🎬 24+ AI Models</span>
-            <span className="exp-banner-pill">🚂 Event-Driven Systems</span>
-          </div>
         </div>
       </div>
 

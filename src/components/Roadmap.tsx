@@ -44,7 +44,7 @@ const stages: Stage[] = [
     quote: "“Hello World! Turning blank screens into responsive UI and visual drag-and-drop builders!”",
     mood: "happy",
     badgeEmoji: "🎨",
-    themeColor: "#38bdf8",
+    themeColor: "#8b35e8",
     skills: ["React.js", "Tailwind CSS", "GrapesJS", "HTML5 & Modern CSS", "DOM Serialization"],
     description: "Started my journey crafting modern web apps. Engineered drag-and-drop builder components with GrapesJS, responsive landing pages, and interactive client-side state at Lithi & Zevotria.",
     questLoot: "Visual Canvas Mastery 🖌️",
@@ -61,7 +61,7 @@ const stages: Stage[] = [
     quote: "“Entering the server room! Non-blocking I/O, secure JWT gates, and database schema design!”",
     mood: "focused",
     badgeEmoji: "⚡",
-    themeColor: "#818cf8",
+    themeColor: "#b78bff",
     skills: ["Node.js", "Express.js", "MongoDB", "JWT Auth & RBAC", "RESTful Architecture"],
     description: "Ventured into the core backend realm. Developed scalable REST APIs, role-based access control, cryptographic verification, and optimized MongoDB document indexing.",
     questLoot: "API Architect Seal 🛡️",
@@ -175,7 +175,7 @@ function CartoonSaucerSpotlight({
           </linearGradient>
           <linearGradient id="ufoRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#6366f1" />
-            <stop offset="50%" stopColor="#818cf8" />
+            <stop offset="50%" stopColor="#b78bff" />
             <stop offset="100%" stopColor="#4f46e5" />
           </linearGradient>
         </defs>
@@ -374,8 +374,8 @@ export default function Roadmap() {
             />
             <defs>
               <linearGradient id={`roadGrad-${activeIdx}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#38bdf8" />
-                <stop offset="50%" stopColor="#818cf8" />
+                <stop offset="0%" stopColor="#8b35e8" />
+                <stop offset="50%" stopColor="#b78bff" />
                 <stop offset="100%" stopColor="#ec4899" />
               </linearGradient>
             </defs>
