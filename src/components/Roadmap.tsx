@@ -1,5 +1,14 @@
 import { useState, useEffect, useRef } from "react";
-import { FiPlay, FiPause, FiChevronLeft, FiChevronRight, FiAward, FiZap, FiCode, FiArrowUpRight } from "react-icons/fi";
+import {
+  FiPlay,
+  FiPause,
+  FiChevronLeft,
+  FiChevronRight,
+  FiAward,
+  FiZap,
+  FiCode,
+  FiArrowUpRight,
+} from "react-icons/fi";
 import roadmapLevel1Girl from "../assets/roadmap level1.png";
 import roadmapLevel2Girl from "../assets/roadmap level2.png";
 import roadmapLevel3Girl from "../assets/roadmap level3.png";
@@ -23,14 +32,15 @@ interface Stage {
   subtitle: string;
   period: string;
   quote: string;
-  mood: "happy" | "focused" | "excited" | "creative" | "boss";
   badgeEmoji: string;
-  themeColor: string;
   skills: string[];
   description: string;
   questLoot: string;
   highlight: string;
   targetAnchor?: string;
+  campLabel: string;
+  xPct: number;
+  yPct: number;
 }
 
 const stages: Stage[] = [
@@ -41,15 +51,17 @@ const stages: Stage[] = [
     title: "The Frontend Haven",
     subtitle: "Pixel Craft & Interactive Canvas",
     period: "Early 2024",
+    campLabel: "Base Camp",
+    xPct: 10,
+    yPct: 79,
     quote: "“Hello World! Turning blank screens into responsive UI and visual drag-and-drop builders!”",
-    mood: "happy",
     badgeEmoji: "🎨",
-    themeColor: "#8b35e8",
     skills: ["React.js", "Tailwind CSS", "GrapesJS", "HTML5 & Modern CSS", "DOM Serialization"],
-    description: "Started my journey crafting modern web apps. Engineered drag-and-drop builder components with GrapesJS, responsive landing pages, and interactive client-side state at Lithi & Zevotria.",
+    description:
+      "Started my journey crafting modern web apps. Engineered drag-and-drop builder components with GrapesJS, responsive landing pages, and interactive client-side state at Lithi & Zevotria.",
     questLoot: "Visual Canvas Mastery 🖌️",
     highlight: "Built modular website & email builders with real-time DOM serialization.",
-    targetAnchor: "#projects"
+    targetAnchor: "#projects",
   },
   {
     id: 2,
@@ -58,15 +70,17 @@ const stages: Stage[] = [
     title: "The Server Stronghold",
     subtitle: "APIs, Security & Data Engines",
     period: "Mid 2024",
+    campLabel: "Foothills",
+    xPct: 29,
+    yPct: 64,
     quote: "“Entering the server room! Non-blocking I/O, secure JWT gates, and database schema design!”",
-    mood: "focused",
     badgeEmoji: "⚡",
-    themeColor: "#b78bff",
     skills: ["Node.js", "Express.js", "MongoDB", "JWT Auth & RBAC", "RESTful Architecture"],
-    description: "Ventured into the core backend realm. Developed scalable REST APIs, role-based access control, cryptographic verification, and optimized MongoDB document indexing.",
+    description:
+      "Ventured into the core backend realm. Developed scalable REST APIs, role-based access control, cryptographic verification, and optimized MongoDB document indexing.",
     questLoot: "API Architect Seal 🛡️",
     highlight: "Engineered secure backend APIs with strict JWT auth and compound database indexing.",
-    targetAnchor: "#architecture"
+    targetAnchor: "#architecture",
   },
   {
     id: 3,
@@ -75,15 +89,17 @@ const stages: Stage[] = [
     title: "Event-Driven Outpost",
     subtitle: "Message Brokers & High Throughput",
     period: "Early 2025",
+    campLabel: "Mid Ridge",
+    xPct: 49,
+    yPct: 49,
     quote: "“Queues are running! Buffering bursts of webhooks without dropping a single packet!”",
-    mood: "excited",
     badgeEmoji: "📨",
-    themeColor: "#10b981",
     skills: ["RabbitMQ", "Redis Caching", "Meta WhatsApp API", "Rate Limiting", "Webhook Security"],
-    description: "Tamed massive traffic spikes. Built decoupled asynchronous job systems with RabbitMQ, Redis session caching for sub-millisecond lookups, and token-bucket rate limiters.",
+    description:
+      "Tamed massive traffic spikes. Built decoupled asynchronous job systems with RabbitMQ, Redis session caching for sub-millisecond lookups, and token-bucket rate limiters.",
     questLoot: "Burst Shield ⚡",
     highlight: "Engineered sub-50ms webhook acknowledgment pipelines with RabbitMQ buffering.",
-    targetAnchor: "#architecture"
+    targetAnchor: "#architecture",
   },
   {
     id: 4,
@@ -92,15 +108,25 @@ const stages: Stage[] = [
     title: "Open-Source GenAI Forge",
     subtitle: "ComfyUI HDR, Qwen & Z-Depth FastAPI",
     period: "2025",
+    campLabel: "High Peak",
+    xPct: 69,
+    yPct: 33,
     quote: "“Local Qwen & FastAPI booted! Running ComfyUI HDR workflows, 24+ AI models & Z-Depth video!”",
-    mood: "creative",
     badgeEmoji: "🧪",
-    themeColor: "#f59e0b",
-    skills: ["ComfyUI", "Python FastAPI", "WebGPU & WebCodecs", "FFmpeg", "Qwen Open Source", "14 Video & 10 Image Models"],
-    description: "Stepped into open-source AI and custom media engines. Built ComfyUI node workflows for HDR upscaling, integrated Qwen with 14 AI video & 10 image models, and engineered the dual-engine Z-Depth Map Video Generator (Python FastAPI + PyTorch & in-browser WebGPU) with FFmpeg pipelines.",
+    skills: [
+      "ComfyUI",
+      "Python FastAPI",
+      "WebGPU & WebCodecs",
+      "FFmpeg",
+      "Qwen Open Source",
+      "14 Video & 10 Image Models",
+    ],
+    description:
+      "Stepped into open-source AI and custom media engines. Built ComfyUI node workflows for HDR upscaling, integrated Qwen with 14 AI video & 10 image models, and engineered the dual-engine Z-Depth Map Video Generator (Python FastAPI + PyTorch & in-browser WebGPU) with FFmpeg pipelines.",
     questLoot: "HDR Neural Lens 🔮",
-    highlight: "Automated HDR latent upscaling, multi-model media pipelines, and FastAPI/WebGPU Z-Depth video rendering.",
-    targetAnchor: "#projects"
+    highlight:
+      "Automated HDR latent upscaling, multi-model media pipelines, and FastAPI/WebGPU Z-Depth video rendering.",
+    targetAnchor: "#projects",
   },
   {
     id: 5,
@@ -109,164 +135,68 @@ const stages: Stage[] = [
     title: "The Autonomous Studio",
     subtitle: "Agentic AI (Claude Sonnet 5.5 + MCP) & Kelly Gang",
     period: "Present",
+    campLabel: "Summit",
+    xPct: 88,
+    yPct: 18,
     quote: "“Final Boss unlocked! Building an Agentic AI with Claude Sonnet 5.5 & custom MCP tools to direct full movies!”",
-    mood: "boss",
     badgeEmoji: "👑",
-    themeColor: "#ec4899",
-    skills: ["Agentic AI", "Claude Sonnet 5.5", "Model Context Protocol (MCP)", "FastAPI & Node.js", "Z-Depth Map Video", "Kelly Gang Studio"],
-    description: "The pinnacle quest! Engineered an Agentic AI orchestration system for Kelly Gang powered by Claude Sonnet 5.5 and custom Model Context Protocol (MCP) tool servers — executing multi-step workflows, coordinating backend Node.js & Python FastAPI services, and automating end-to-end movie production.",
+    skills: [
+      "Agentic AI",
+      "Claude Sonnet 5.5",
+      "Model Context Protocol (MCP)",
+      "FastAPI & Node.js",
+      "Z-Depth Map Video",
+      "Kelly Gang Studio",
+    ],
+    description:
+      "The pinnacle quest! Engineered an Agentic AI orchestration system for Kelly Gang powered by Claude Sonnet 5.5 and custom Model Context Protocol (MCP) tool servers — executing multi-step workflows, coordinating backend Node.js & Python FastAPI services, and automating end-to-end movie production.",
     questLoot: "Agentic Crown of Kelly Gang 👑",
-    highlight: "Autonomous Agentic AI platform orchestrating Claude Sonnet 5.5 MCP tools, backend services, and media pipelines.",
-    targetAnchor: "#projects"
-  }
+    highlight:
+      "Autonomous Agentic AI platform orchestrating Claude Sonnet 5.5 MCP tools, backend services, and media pipelines.",
+    targetAnchor: "#projects",
+  },
 ];
 
-function CartoonGirl({
-  isWalking,
-  themeColor,
-  stageId,
-  stageTitle,
-}: {
-  isWalking: boolean;
-  themeColor: string;
-  stageId: number;
-  stageTitle: string;
-}) {
-  const avatar = levelAvatars[stageId] ?? levelAvatars[1];
-
-  return (
-    <div
-      className={`cartoon-girl-figure level-avatar ${isWalking ? "walking" : "idle"}`}
-      style={{ filter: `drop-shadow(0 10px 22px ${themeColor}73)` }}
-    >
-      <img
-        src={avatar.src}
-        alt={avatar.alt || `Sona - Level ${stageId} ${stageTitle}`}
-        className="roadmap-level-girl-img"
-      />
-    </div>
-  );
-}
-
-function CartoonSaucerSpotlight({
-  themeColor,
-  isWalking,
-}: {
-  themeColor: string;
-  isWalking: boolean;
-}) {
-  return (
-    <div className={`cartoon-ufo-spotlight${isWalking ? " tracking" : ""}`} aria-hidden="true">
-      <svg
-        className="ufo-spotlight-svg"
-        viewBox="0 0 120 140"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="ufoBeamGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stopColor="#e0e7ff" stopOpacity="0.62" />
-            <stop offset="55%" stopColor={themeColor} stopOpacity="0.28" />
-            <stop offset="100%" stopColor={themeColor} stopOpacity="0.02" />
-          </linearGradient>
-          <linearGradient id="ufoDomeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#eef2ff" />
-            <stop offset="100%" stopColor="#a5b4fc" />
-          </linearGradient>
-          <linearGradient id="ufoRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#6366f1" />
-            <stop offset="50%" stopColor="#b78bff" />
-            <stop offset="100%" stopColor="#4f46e5" />
-          </linearGradient>
-        </defs>
-
-        {/* Conical Satellite / UFO Spotlight Beam */}
-        <polygon
-          points="44,36 76,36 112,138 8,138"
-          fill="url(#ufoBeamGrad)"
-          className="ufo-beam-cone"
-        />
-
-        {/* Subtle Horizontal Beam Scanlines */}
-        <line x1="40" y1="54" x2="80" y2="54" stroke="#ffffff" strokeOpacity="0.18" strokeWidth="1" />
-        <line x1="34" y1="74" x2="86" y2="74" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1" />
-        <line x1="26" y1="96" x2="94" y2="96" stroke="#ffffff" strokeOpacity="0.1" strokeWidth="1" />
-
-        {/* Twinkling Stars & Sparkles around Saucer */}
-        <circle cx="20" cy="18" r="1.6" fill="#c7d2fe" className="ufo-star s-1" />
-        <circle cx="102" cy="24" r="1.4" fill="#fde047" className="ufo-star s-2" />
-        <circle cx="14" cy="44" r="1.3" fill="#fde047" className="ufo-star s-3" />
-        <circle cx="106" cy="48" r="1.5" fill="#c7d2fe" className="ufo-star s-4" />
-
-        {/* UFO Saucer Body */}
-        <g className="ufo-saucer-body">
-          {/* Twin Antennas */}
-          <line x1="50" y1="14" x2="43" y2="4" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="43" cy="4" r="2.4" fill="#facc15" />
-          <line x1="70" y1="14" x2="77" y2="4" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="77" cy="4" r="2.4" fill="#facc15" />
-
-          {/* Underside Glow Nodes */}
-          <circle cx="52" cy="36" r="2" fill="#facc15" />
-          <circle cx="60" cy="37" r="2.2" fill="#facc15" />
-          <circle cx="68" cy="36" r="2" fill="#facc15" />
-
-          {/* Lower Hull */}
-          <ellipse cx="60" cy="31" rx="18" ry="6" fill="#4f46e5" />
-
-          {/* Main Rim */}
-          <ellipse cx="60" cy="25" rx="30" ry="8.5" fill="url(#ufoRimGrad)" stroke="#a5b4fc" strokeWidth="1.2" />
-
-          {/* Golden Porthole Lights */}
-          <ellipse cx="36" cy="25" rx="2.4" ry="1.3" fill="#facc15" className="ufo-porthole" />
-          <ellipse cx="47" cy="28" rx="2.4" ry="1.3" fill="#fde047" className="ufo-porthole" />
-          <ellipse cx="60" cy="29" rx="2.6" ry="1.3" fill="#facc15" className="ufo-porthole" />
-          <ellipse cx="73" cy="28" rx="2.4" ry="1.3" fill="#fde047" className="ufo-porthole" />
-          <ellipse cx="84" cy="25" rx="2.4" ry="1.3" fill="#facc15" className="ufo-porthole" />
-
-          {/* Glass Cockpit Dome */}
-          <path d="M 45 23 C 45 10 75 10 75 23 Z" fill="url(#ufoDomeGrad)" stroke="#c7d2fe" strokeWidth="1" />
-          {/* Dome Specular Highlight */}
-          <ellipse cx="54" cy="16" rx="4" ry="2" transform="rotate(-20 54 16)" fill="#ffffff" opacity="0.7" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-const girlPositions = [10, 30, 50, 70, 90];
+// Trail segments connecting each checkpoint on the 1000x360 mountain viewBox
+const trailSegments = [
+  "M 100 285 Q 195 252, 290 230",
+  "M 290 230 Q 390 198, 490 175",
+  "M 490 175 Q 590 142, 690 118",
+  "M 690 118 Q 785 86, 880 66",
+];
 
 export default function Roadmap() {
-  const [activeIdx, setActiveIdx] = useState(4); // Default to current Boss level (Level 5)
+  const [activeIdx, setActiveIdx] = useState(4); // Default to Level 5 Summit
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isWalking, setIsWalking] = useState(false);
+  const [isClimbing, setIsClimbing] = useState(false);
   const timerRef = useRef<number | null>(null);
-  const walkTimeoutRef = useRef<number | null>(null);
+  const climbTimeoutRef = useRef<number | null>(null);
 
   const currentStage = stages[activeIdx];
+  const currentAvatar = levelAvatars[currentStage.id] ?? levelAvatars[1];
+  const progressPct = ((activeIdx + 1) / stages.length) * 100;
 
-  const triggerMove = (targetIdx: number) => {
+  const triggerClimb = (targetIdx: number) => {
     if (targetIdx === activeIdx) return;
-    setIsWalking(true);
+    setIsClimbing(true);
     setActiveIdx(targetIdx);
 
-    if (walkTimeoutRef.current) clearTimeout(walkTimeoutRef.current);
-    walkTimeoutRef.current = window.setTimeout(() => {
-      setIsWalking(false);
-    }, 1100);
+    if (climbTimeoutRef.current) clearTimeout(climbTimeoutRef.current);
+    climbTimeoutRef.current = window.setTimeout(() => {
+      setIsClimbing(false);
+    }, 950);
   };
 
-  // Auto-play / Quest runner loop
   useEffect(() => {
     if (isPlaying) {
       timerRef.current = window.setInterval(() => {
         setActiveIdx((current) => {
           const next = (current + 1) % stages.length;
-          setIsWalking(true);
-          if (walkTimeoutRef.current) clearTimeout(walkTimeoutRef.current);
-          walkTimeoutRef.current = window.setTimeout(() => {
-            setIsWalking(false);
-          }, 1100);
+          setIsClimbing(true);
+          if (climbTimeoutRef.current) clearTimeout(climbTimeoutRef.current);
+          climbTimeoutRef.current = window.setTimeout(() => {
+            setIsClimbing(false);
+          }, 950);
           return next;
         });
       }, 4500);
@@ -276,260 +206,369 @@ export default function Roadmap() {
     }
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
-      if (walkTimeoutRef.current) clearTimeout(walkTimeoutRef.current);
+      if (climbTimeoutRef.current) clearTimeout(climbTimeoutRef.current);
     };
   }, [isPlaying]);
 
   const handleSelectStage = (idx: number) => {
     setIsPlaying(false);
-    triggerMove(idx);
+    triggerClimb(idx);
   };
 
   const handlePrev = () => {
     setIsPlaying(false);
     const prev = activeIdx > 0 ? activeIdx - 1 : stages.length - 1;
-    triggerMove(prev);
+    triggerClimb(prev);
   };
 
   const handleNext = () => {
     setIsPlaying(false);
     const next = (activeIdx + 1) % stages.length;
-    triggerMove(next);
+    triggerClimb(next);
   };
 
   return (
     <section className="roadmap-section" id="roadmap">
       <div className="roadmap-header">
         <div className="roadmap-badge-pill">
-          <span className="pulse-star">⭐</span>
-          <span>Interactive Career Journey</span>
+          <span className="pulse-star">✦</span>
+          <span>Interactive Career Ascent</span>
         </div>
         <h2 className="section-title roadmap-title">
           The Developer <span className="gradient-text">Adventure</span>
         </h2>
         <p className="section-subtitle roadmap-subtitle">
-          From crafting frontend pixels to orchestrating open-source models & autonomous AI film studios.
-          Click any level checkpoint or hit <strong>Auto-Play</strong> to embark on the quest!
+          Climbing from frontend base camp to orchestrating open-source models &amp; autonomous AI film studios.
+          Click any mountain camp or hit <strong>Auto-Play</strong> to watch the climb!
         </p>
       </div>
 
-      {/* Quest Control Center */}
+      {/* HUD Controls & Altitude Progress */}
       <div className="roadmap-hud">
-        <div className="hud-status">
-          <span className="hud-dot" style={{ background: currentStage.themeColor }} />
-          <span className="hud-level-text">
-            <strong>{currentStage.level}</strong>: {currentStage.rank}
-          </span>
-          <span className="hud-period-badge">{currentStage.period}</span>
+        <div className="hud-left">
+          <div className="hud-status">
+            <span className="hud-dot" />
+            <span className="hud-level-text">
+              <strong>{currentStage.level}</strong>
+              <span className="hud-sep">·</span>
+              {currentStage.rank}
+            </span>
+            <span className="hud-period-badge">{currentStage.campLabel} • {currentStage.period}</span>
+          </div>
+          <div className="hud-progress-track" aria-hidden="true">
+            <div className="hud-progress-fill" style={{ width: `${progressPct}%` }} />
+          </div>
         </div>
 
         <div className="hud-controls">
           <button
             className={`hud-btn hud-play-btn ${isPlaying ? "playing" : ""}`}
             onClick={() => setIsPlaying(!isPlaying)}
-            title={isPlaying ? "Pause Quest" : "Auto-Play Quest"}
+            title={isPlaying ? "Pause Climb" : "Auto-Play Climb"}
           >
             {isPlaying ? (
               <>
-                <FiPause /> Pause Quest
+                <FiPause /> Pause Climb
               </>
             ) : (
               <>
-                <FiPlay /> Auto-Play Quest
+                <FiPlay /> Auto-Play Climb
               </>
             )}
           </button>
 
           <div className="hud-steppers">
-            <button className="hud-step-btn" onClick={handlePrev} title="Previous Level">
+            <button className="hud-step-btn" onClick={handlePrev} title="Previous Camp" aria-label="Previous Camp">
               <FiChevronLeft />
             </button>
-            <button className="hud-step-btn" onClick={handleNext} title="Next Level">
+            <button className="hud-step-btn" onClick={handleNext} title="Next Camp" aria-label="Next Camp">
               <FiChevronRight />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Main Interactive Stage Map with Cartoon Girl on the Road */}
-      <div className="roadmap-canvas">
-        {/* Winding Cartoon Road & Checkpoint Islands */}
-        <div className="roadmap-path-container">
-          {/* Animated SVG Path for the Road */}
-          <svg className="roadmap-path-svg" viewBox="0 0 1000 120" fill="none" preserveAspectRatio="none">
+      {/* ============================================================
+          INTERACTIVE MOUNTAIN CLIMB SCENE
+          ============================================================ */}
+      <div className="mountain-stage">
+        {/* Drifting Fluffy Clouds */}
+        <div className="mountain-clouds" aria-hidden="true">
+          <svg className="cloud-svg c1" viewBox="0 0 120 50" fill="none">
+            <path d="M22 40 H98 C108 40 114 33 114 25 C114 17 107 11 99 12 C96 4 86 0 76 3 C69 -2 55 0 49 8 C40 5 29 10 27 19 C17 19 10 25 10 32 C10 37 15 40 22 40 Z" fill="#ffffff" fillOpacity="0.92" />
+          </svg>
+          <svg className="cloud-svg c2" viewBox="0 0 120 50" fill="none">
+            <path d="M22 40 H98 C108 40 114 33 114 25 C114 17 107 11 99 12 C96 4 86 0 76 3 C69 -2 55 0 49 8 C40 5 29 10 27 19 C17 19 10 25 10 32 C10 37 15 40 22 40 Z" fill="#ffffff" fillOpacity="0.85" />
+          </svg>
+          <svg className="cloud-svg c3" viewBox="0 0 120 50" fill="none">
+            <path d="M22 40 H98 C108 40 114 33 114 25 C114 17 107 11 99 12 C96 4 86 0 76 3 C69 -2 55 0 49 8 C40 5 29 10 27 19 C17 19 10 25 10 32 C10 37 15 40 22 40 Z" fill="#ffffff" fillOpacity="0.88" />
+          </svg>
+        </div>
+
+        {/* Warm Sun Glow */}
+        <div className="mountain-sun" aria-hidden="true" />
+
+        {/* Layered Mountain Range, Grass & Ascent Path SVG */}
+        <svg
+          className="mountain-svg"
+          viewBox="0 0 1000 360"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="mtnBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#64748b" />
+              <stop offset="100%" stopColor="#475569" />
+            </linearGradient>
+            <linearGradient id="mtnFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#7c6a58" />
+              <stop offset="55%" stopColor="#635344" />
+              <stop offset="100%" stopColor="#463a2f" />
+            </linearGradient>
+            <linearGradient id="mtnGrassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#4ade80" />
+              <stop offset="45%" stopColor="#22c55e" />
+              <stop offset="100%" stopColor="#15803d" />
+            </linearGradient>
+            <linearGradient id="mtnRidgeGlow" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#a3e635" stopOpacity="0.8" />
+              <stop offset="50%" stopColor="#fde047" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.95" />
+            </linearGradient>
+            <linearGradient id="trailActiveGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f59e0b" />
+              <stop offset="50%" stopColor="#fbbf24" />
+              <stop offset="100%" stopColor="#fef08a" />
+            </linearGradient>
+          </defs>
+
+          {/* Far Background Mountains */}
+          <polygon
+            points="0,360 0,250 155,148 310,235 450,115 610,205 745,84 890,150 1000,95 1000,360"
+            fill="url(#mtnBackGrad)"
+          />
+          {/* Snow Caps on Distant Peaks */}
+          <polygon points="155,148 122,174 144,170 158,180 172,169 189,174" fill="#f8fafc" opacity="0.9" />
+          <polygon points="450,115 415,146 438,140 452,152 468,139 486,146" fill="#f8fafc" opacity="0.9" />
+          <polygon points="745,84 708,118 730,112 746,124 764,111 782,119" fill="#f8fafc" opacity="0.92" />
+
+          {/* Main Foreground Earthy Mountain Slope (matches checkpoint coords) */}
+          <polygon
+            points="0,360 0,320 100,285 200,260 290,230 390,202 490,175 595,146 690,118 785,90 880,66 945,105 1000,145 1000,360"
+            fill="url(#mtnFrontGrad)"
+          />
+
+          {/* Shaded Right Mountain Face */}
+          <polygon
+            points="880,66 945,105 1000,145 1000,360 760,360 820,210"
+            fill="rgba(30, 24, 18, 0.28)"
+          />
+
+          {/* Summit Snow Cap */}
+          <polygon
+            points="880,66 828,80 848,90 866,82 885,94 906,84 926,93 945,105"
+            fill="#f8fafc"
+            opacity="0.95"
+          />
+
+          {/* Lush Green Grass Layer along Lower Slopes & Base */}
+          <path
+            d="M 0 320 Q 100 284, 210 264 Q 330 245, 450 262 Q 610 286, 760 250 Q 890 220, 1000 255 L 1000 360 L 0 360 Z"
+            fill="url(#mtnGrassGrad)"
+          />
+
+          {/* Rolling Grass Hills Accent */}
+          <path
+            d="M 0 336 Q 160 302, 340 322 Q 520 342, 700 305 Q 860 278, 1000 310 L 1000 360 L 0 360 Z"
+            fill="#16a34a"
+            opacity="0.65"
+          />
+
+          {/* Mountain Ridge Outline */}
+          <polyline
+            points="0,320 100,285 200,260 290,230 390,202 490,175 595,146 690,118 785,90 880,66 945,105 1000,145"
+            fill="none"
+            stroke="url(#mtnRidgeGlow)"
+            strokeWidth="2.5"
+          />
+
+          {/* Base Dashed Trail (Unclimbed) */}
+          {trailSegments.map((d, i) => (
             <path
-              d="M 50 60 Q 250 15, 500 60 T 950 60"
-              className="road-track-bg"
-              stroke="rgba(255, 255, 255, 0.08)"
-              strokeWidth="16"
+              key={`base-${i}`}
+              d={d}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.5)"
+              strokeWidth="4"
+              strokeDasharray="8 8"
               strokeLinecap="round"
             />
+          ))}
+
+          {/* Lit Trail (Climbed so far) */}
+          {trailSegments.map((d, i) =>
+            i < activeIdx ? (
+              <path
+                key={`lit-${i}`}
+                d={d}
+                fill="none"
+                stroke="url(#trailActiveGrad)"
+                strokeWidth="5"
+                strokeLinecap="round"
+                className="mountain-trail-lit"
+              />
+            ) : null
+          )}
+        </svg>
+
+        {/* Animated Waving Summit Flag planted below Level 5 */}
+        <div className="summit-flag-marker" aria-hidden="true">
+          <svg
+            className="summit-flag-svg"
+            viewBox="0 0 44 52"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Pole */}
+            <line x1="10" y1="6" x2="10" y2="48" stroke="#f8fafc" strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx="10" cy="5" r="3" fill="#facc15" />
+            {/* Base shadow */}
+            <ellipse cx="10" cy="48" rx="6" ry="2.2" fill="#14532d" opacity="0.55" />
+            {/* Waving Pennant */}
             <path
-              d="M 50 60 Q 250 15, 500 60 T 950 60"
-              className="road-track-active"
-              stroke={`url(#roadGrad-${activeIdx})`}
-              strokeWidth="6"
-              strokeDasharray="10 12"
-              strokeLinecap="round"
+              className="flag-cloth-wave"
+              d="M11 8 C18 4, 26 13, 38 9 L34 17 L39 24 C27 28, 19 20, 11 24 Z"
+              fill="url(#summitFlagGrad)"
+              stroke="#fef08a"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
             />
             <defs>
-              <linearGradient id={`roadGrad-${activeIdx}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#8b35e8" />
-                <stop offset="50%" stopColor="#b78bff" />
-                <stop offset="100%" stopColor="#ec4899" />
+              <linearGradient id="summitFlagGrad" x1="11" y1="8" x2="39" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#ef4444" />
+                <stop offset="60%" stopColor="#f97316" />
+                <stop offset="100%" stopColor="#facc15" />
               </linearGradient>
             </defs>
           </svg>
+        </div>
 
-          {/* CARTOON GIRL DEVELOPER WALKING ALONG THE ROAD */}
-          <div
-            className="cartoon-girl-walker"
-            style={{
-              left: `${girlPositions[activeIdx]}%`,
-            }}
-          >
-            {/* Animated Speech Bubble Travelling Above the Girl's Head */}
-            <div
-              key={activeIdx}
-              className={`girl-speech-bubble bubble-pos-${activeIdx}`}
-              style={{ borderColor: currentStage.themeColor }}
+        {/* Sona Climbing Along the Mountain Slope */}
+        <div
+          className={`mountain-climber ${isClimbing ? "climbing" : "idle"}`}
+          style={{
+            left: `${currentStage.xPct}%`,
+            top: `${currentStage.yPct}%`,
+          }}
+        >
+          <div className="climber-aura" aria-hidden="true" />
+          <img
+            src={currentAvatar.src}
+            alt={currentAvatar.alt}
+            className="climber-avatar-img"
+          />
+        </div>
+
+        {/* 5 Mountain Camp Checkpoints */}
+        {stages.map((stage, idx) => {
+          const isSelected = activeIdx === idx;
+          const isPassed = activeIdx > idx;
+          const isBoss = idx === stages.length - 1;
+
+          return (
+            <button
+              key={stage.id}
+              className={`mountain-checkpoint ${isSelected ? "selected" : ""} ${isPassed ? "passed" : ""}`}
+              style={{
+                left: `${stage.xPct}%`,
+                top: `${stage.yPct}%`,
+              }}
+              onClick={() => handleSelectStage(idx)}
+              aria-label={`${stage.level}: ${stage.title}`}
             >
-              <div className="bubble-speaker">
-                <span className="speaker-name">👩‍💻 Sona • {currentStage.level}</span>
-                <span
-                  className="speaker-tag"
-                  style={{ background: `${currentStage.themeColor}25`, color: currentStage.themeColor }}
-                >
-                  {currentStage.rank}
+              <span className="camp-dot">
+                <span className="camp-emoji">{stage.badgeEmoji}</span>
+                {isSelected && <span className="camp-pulse-ring" />}
+              </span>
+              <span className="camp-caption">
+                <span className="camp-level">
+                  {stage.level} {isBoss && <span className="camp-boss-pill">SUMMIT</span>}
                 </span>
+                <span className="camp-title">{stage.title}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ============================================================
+          ACTIVE CAMP SPOTLIGHT CARD
+          ============================================================ */}
+      <div key={currentStage.id} className="stage-quest-card">
+        <div className="quest-card-header">
+          <div className="quest-meta">
+            <span className="quest-badge-emoji">{currentStage.badgeEmoji}</span>
+            <div>
+              <div className="quest-rank-row">
+                <span className="quest-rank-tag">{currentStage.rank}</span>
+                <span className="quest-period">• {currentStage.period}</span>
               </div>
-              <p className="bubble-text">{currentStage.quote}</p>
-              <div className="bubble-tail" style={{ borderTopColor: currentStage.themeColor }} />
+              <h3 className="quest-title">{currentStage.title}</h3>
+              <p className="quest-subtitle">{currentStage.subtitle}</p>
             </div>
-
-            <CartoonSaucerSpotlight
-              themeColor={currentStage.themeColor}
-              isWalking={isWalking}
-            />
-
-            <CartoonGirl
-              isWalking={isWalking}
-              themeColor={currentStage.themeColor}
-              stageId={currentStage.id}
-              stageTitle={currentStage.title}
-            />
           </div>
 
-          {/* Interactive Checkpoints along the road */}
-          <div className="roadmap-checkpoints">
-            {stages.map((stage, idx) => {
-              const isSelected = activeIdx === idx;
-              const isPast = activeIdx > idx;
-
-              return (
-                <button
-                  key={stage.id}
-                  className={`checkpoint-node ${isSelected ? "selected" : ""} ${isPast ? "passed" : ""}`}
-                  onClick={() => handleSelectStage(idx)}
-                  style={
-                    {
-                      "--node-color": stage.themeColor,
-                    } as React.CSSProperties
-                  }
-                  aria-label={`${stage.level}: ${stage.title}`}
-                >
-                  <div className="checkpoint-island">
-                    <span className="checkpoint-emoji">{stage.badgeEmoji}</span>
-                    {isSelected && <span className="checkpoint-pin-glow" />}
-                  </div>
-
-                  <div className="checkpoint-label">
-                    <span className="checkpoint-level-tag">{stage.level}</span>
-                    <span className="checkpoint-title-text">{stage.title}</span>
-                  </div>
-
-                  {idx === stages.length - 1 && (
-                    <span className="checkpoint-boss-tag">BOSS</span>
-                  )}
-                </button>
-              );
-            })}
+          <div className="quest-loot-box">
+            <div className="loot-icon">
+              <FiAward />
+            </div>
+            <div>
+              <span className="loot-label">Loot Unlocked</span>
+              <span className="loot-name">{currentStage.questLoot}</span>
+            </div>
           </div>
         </div>
 
-        {/* Detailed Quest Log Card */}
-        <div className="stage-quest-card" style={{ borderColor: `${currentStage.themeColor}55` }}>
-          <div className="quest-card-header">
-            <div className="quest-meta">
-              <span className="quest-badge-emoji">{currentStage.badgeEmoji}</span>
-              <div>
-                <div className="quest-rank-row">
-                  <span className="quest-rank-tag" style={{ color: currentStage.themeColor }}>
-                    {currentStage.rank}
-                  </span>
-                  <span className="quest-period">• {currentStage.period}</span>
-                </div>
-                <h3 className="quest-title">{currentStage.title}</h3>
-                <p className="quest-subtitle">{currentStage.subtitle}</p>
-              </div>
-            </div>
+        <blockquote className="climber-quote-banner">
+          <span className="quote-who">👩‍💻 Sona • {currentStage.level} ({currentStage.campLabel})</span>
+          <p>{currentStage.quote}</p>
+        </blockquote>
 
-            <div className="quest-loot-box">
-              <div className="loot-icon">
-                <FiAward />
-              </div>
-              <div>
-                <span className="loot-label">Loot Unlocked</span>
-                <span className="loot-name">{currentStage.questLoot}</span>
-              </div>
-            </div>
+        <p className="quest-description">{currentStage.description}</p>
+
+        <div className="quest-highlight-box">
+          <div className="highlight-icon">
+            <FiZap />
           </div>
-
-          <p className="quest-description">{currentStage.description}</p>
-
-          {/* Achievement Box */}
-          <div className="quest-highlight-box">
-            <div className="highlight-icon">
-              <FiZap />
-            </div>
-            <div className="highlight-text">
-              <strong>Key Milestone: </strong>
-              <span>{currentStage.highlight}</span>
-            </div>
+          <div className="highlight-text">
+            <strong>Key Milestone: </strong>
+            <span>{currentStage.highlight}</span>
           </div>
-
-          {/* Skills / Tech Loot */}
-          <div className="quest-skills-shelf">
-            <span className="skills-shelf-title">
-              <FiCode /> Technologies Mastered in this Level:
-            </span>
-            <div className="quest-skill-pills">
-              {currentStage.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="quest-skill-pill"
-                  style={{
-                    borderColor: `${currentStage.themeColor}40`,
-                    background: `${currentStage.themeColor}15`,
-                    color: currentStage.themeColor,
-                  }}
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Quick Jump Action */}
-          {currentStage.targetAnchor && (
-            <div className="quest-footer">
-              <a href={currentStage.targetAnchor} className="quest-explore-btn">
-                <span>Inspect in {currentStage.targetAnchor === "#architecture" ? "Architecture" : "Projects"}</span>
-                <FiArrowUpRight />
-              </a>
-            </div>
-          )}
         </div>
+
+        <div className="quest-skills-shelf">
+          <span className="skills-shelf-title">
+            <FiCode /> Technologies Mastered at this Altitude
+          </span>
+          <div className="quest-skill-pills">
+            {currentStage.skills.map((skill) => (
+              <span key={skill} className="quest-skill-pill">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {currentStage.targetAnchor && (
+          <div className="quest-footer">
+            <a href={currentStage.targetAnchor} className="quest-explore-btn">
+              <span>
+                Inspect in {currentStage.targetAnchor === "#architecture" ? "Architecture" : "Projects"}
+              </span>
+              <FiArrowUpRight />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

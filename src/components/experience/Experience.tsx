@@ -1,6 +1,6 @@
 import { experiences } from "../../data/portfolio";
 import ExperienceCard from "./ExperienceCard";
-import experienceBannerImg from "../../assets/experience_sona.png";
+import experienceBannerImg from "../../assets/experience.png";
 
 function Experience() {
   return (
