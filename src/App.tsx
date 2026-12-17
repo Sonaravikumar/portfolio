@@ -27,6 +27,55 @@ function App() {
     };
   }, []);
 
+  // Classy scroll-triggered slide & reveal transitions across all portfolio sections
+  useEffect(() => {
+    if (!enteredPortfolio) return;
+
+    const revealModes = [
+      "reveal-depth-lift",
+      "reveal-tilt-glide",
+      "reveal-slide-left",
+      "reveal-slide-right",
+    ];
+    const targets = Array.from(
+      document.querySelectorAll<HTMLElement>("section:not(.hero), .footer")
+    );
+    targets.forEach((el, idx) => {
+      el.classList.add("reveal-section");
+      el.classList.add(revealModes[idx % revealModes.length]);
+
+      const staggerItems = el.querySelectorAll<HTMLElement>(
+        ".about-stat-card, .skill-card, .experience-card, .cert-card, .arch-tab-btn, .contact-info-card"
+      );
+      staggerItems.forEach((item, i) => {
+        item.classList.add("reveal-stagger-item");
+        item.style.setProperty("--stagger-i", String(Math.min(i, 6)));
+      });
+    });
+
+    if (typeof IntersectionObserver === "undefined") {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          } else {
+            entry.target.classList.remove("is-visible");
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, [enteredPortfolio]);
+
   const handleExplore = () => {
     if (isTransitioning) return;
     setIsTransitioning(true);
