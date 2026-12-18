@@ -71,7 +71,14 @@ function Hero() {
         {/* Quick Contact Info */}
         <div className="hero-contact-bar">
           <span className="hero-contact-item">📍 Madurai, Tamil Nadu, India</span>
-          <span className="hero-contact-item">✉ sonaravikumar2872@gmail.com</span>
+          <a
+            href="https://mail.google.com/mail/?view=cm&to=sonaravikumar2872@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-contact-item hero-contact-link"
+          >
+            ✉ sonaravikumar2872@gmail.com
+          </a>
         </div>
 
         {/* Action Buttons */}
@@ -80,8 +87,8 @@ function Hero() {
             Build Together <FiArrowUpRight />
           </a>
           <a
-            href="/Sona_pandi-Resume.pdf"
-            download="Sona_pandi-Resume.pdf"
+            href="/Sona_Pandi_AI_Backend_Developer.pdf"
+            download="Sona_Pandi_AI_Backend_Developer.pdf"
             className="hero-btn-secondary"
           >
             <FiDownload /> Grab My CV
@@ -111,7 +118,9 @@ function Hero() {
             in
           </a>
           <a
-            href="mailto:sonaravikumar2872@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&to=sonaravikumar2872@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="hero-social-icon"
             aria-label="Email"
           >

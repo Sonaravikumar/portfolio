@@ -2,29 +2,45 @@ import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { profile } from "../data/portfolio";
 
+const EMAIL_ADDRESS = "sonaravikumar2872@gmail.com";
+const GMAIL_COMPOSE_BASE = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(EMAIL_ADDRESS)}`;
+
 function Contact() {
     const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+    const [fallbackMailUrl, setFallbackMailUrl] = useState<string>(GMAIL_COMPOSE_BASE);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const form = e.currentTarget;
+        const formData = new FormData(form);
+        const senderName = String(formData.get("name") || "").trim();
+        const senderEmail = String(formData.get("email") || "").trim();
+        const subject = String(formData.get("subject") || "Portfolio Enquiry").trim();
+        const message = String(formData.get("message") || "").trim();
+
+        const prefilledGmailUrl = `${GMAIL_COMPOSE_BASE}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+            `From: ${senderName} (${senderEmail})\n\n${message}`
+        )}`;
+        setFallbackMailUrl(prefilledGmailUrl);
+
+        const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+        const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+        const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+        if (!serviceId || !templateId || !publicKey) {
+            setStatus("error");
+            return;
+        }
+
         setStatus("sending");
         try {
-            await emailjs.sendForm(
-                import.meta.env.VITE_EMAILJS_SERVICE_ID,
-                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-                form,
-                {
-                    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-                }
-            );
+            await emailjs.sendForm(serviceId, templateId, form, { publicKey });
             setStatus("sent");
             form.reset();
-            setTimeout(() => setStatus("idle"), 3000);
+            setTimeout(() => setStatus("idle"), 4000);
         } catch (error) {
             console.error("EmailJS Error:", error);
             setStatus("error");
-            setTimeout(() => setStatus("idle"), 3000);
         }
     };
 
@@ -39,15 +55,20 @@ function Contact() {
             <div className="contact-grid">
                 {/* Left Column – Info Cards */}
                 <div className="contact-info">
-                    <div className="contact-info-card">
+                    <a
+                        href={GMAIL_COMPOSE_BASE}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="contact-info-card contact-info-link"
+                    >
                         <span className="contact-info-icon">📧</span>
                         <div>
                             <span className="contact-info-label">EMAIL</span>
                             <span className="contact-info-value">
-                                sonaravikumar2872@gmail.com
+                                {EMAIL_ADDRESS}
                             </span>
                         </div>
-                    </div>
+                    </a>
 
                     <div className="contact-info-card">
                         <span className="contact-info-icon">📍</span>
@@ -83,7 +104,9 @@ function Contact() {
                             LinkedIn
                         </a>
                         <a
-                            href="mailto:sonaravikumar2872@gmail.com"
+                            href={GMAIL_COMPOSE_BASE}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="contact-social-btn"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style={{marginRight: '8px'}}>
@@ -153,6 +176,25 @@ function Contact() {
                                 ? "Failed – retry"
                                 : "Send message ↗"}
                     </button>
+
+                    {status === "sent" && (
+                        <p className="contact-feedback success">
+                            Message sent! I&apos;ll get back to you soon.
+                        </p>
+                    )}
+
+                    {status === "error" && (
+                        <p className="contact-feedback error">
+                            Direct send failed.{" "}
+                            <a
+                                href={fallbackMailUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Send via Gmail instead ↗
+                            </a>
+                        </p>
+                    )}
                 </form>
             </div>
         </section>
