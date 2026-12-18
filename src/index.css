@@ -3322,7 +3322,7 @@ section:not(.hero) {
 .certifications-mascot-wrap {
   position: relative;
   flex-shrink: 0;
-  width: clamp(140px, 11vw, 185px);
+  width: clamp(165px, 13.5vw, 205px);
   align-self: stretch;
   overflow: visible;
   pointer-events: none;
@@ -3331,9 +3331,9 @@ section:not(.hero) {
 
 .certifications-mascot-img {
   position: absolute;
-  right: -36px;
+  right: -95px;
   bottom: 0;
-  height: 100%;
+  height: min(100%, 470px);
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -3343,11 +3343,12 @@ section:not(.hero) {
 
 @media (max-width: 1520px) {
   .certifications-mascot-wrap {
-    width: clamp(125px, 10vw, 160px);
+    width: clamp(150px, 12.5vw, 180px);
   }
 
   .certifications-mascot-img {
-    right: -28px;
+    right: -82px;
+    height: min(100%, 420px);
   }
 }
 
