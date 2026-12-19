@@ -423,6 +423,60 @@
   }
 }
 
+/* 4K & Ultra-wide Screens (≥2560px) */
+@media (min-width: 2560px) {
+  .header-intro {
+    padding: 36px 80px 44px;
+  }
+
+  .header-intro-topbar {
+    font-size: 0.92rem;
+  }
+
+  .header-intro-script {
+    font-size: 2.3rem;
+  }
+
+  .header-intro-name {
+    font-size: clamp(4.8rem, 6.2vw, 7rem);
+  }
+
+  .header-intro-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .header-intro-bio {
+    font-size: 1rem;
+    max-width: 760px;
+  }
+
+  .header-intro-backdrop-word span {
+    font-size: clamp(13rem, 16vw, 22rem);
+  }
+
+  .header-intro-stat-value {
+    font-size: 2.8rem;
+  }
+
+  .header-intro-stat-label {
+    font-size: 0.78rem;
+  }
+
+  .header-intro-badge-note {
+    max-width: 270px;
+    padding: 12px 16px;
+  }
+
+  .header-intro-badge-note p {
+    font-size: 0.85rem;
+  }
+
+  .header-intro-scroll-btn {
+    padding: 15px 34px;
+    font-size: 1.05rem;
+  }
+}
+
 /* Short desktop / compact laptop screens */
 @media (max-height: 680px) and (min-width: 769px) {
   .header-intro-bio {
@@ -531,8 +585,8 @@
   }
 }
 
-/* Mobile L (425px) & Mobile M (375px) */
-@media (max-width: 480px) {
+/* Mobile L (425px) */
+@media (max-width: 425px) {
   .header-intro {
     padding: 14px 14px 20px;
     gap: 10px;
@@ -544,27 +598,27 @@
   }
 
   .header-intro-name {
-    font-size: clamp(2.1rem, 11vw, 2.9rem);
+    font-size: clamp(2.1rem, 11vw, 2.7rem);
     gap: 10px;
   }
 
   .header-intro-subtitle {
-    font-size: 0.74rem;
-    letter-spacing: 0.11em;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
   }
 
   .header-intro-bio {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     line-height: 1.42;
   }
 
   .header-intro-stage {
-    min-height: 200px;
-    max-height: 38dvh;
+    min-height: 195px;
+    max-height: 36dvh;
   }
 
   .header-intro-backdrop-word span {
-    font-size: clamp(3.8rem, 23vw, 5.4rem);
+    font-size: clamp(3.6rem, 23vw, 5.2rem);
   }
 
   .header-intro-badge-note {
@@ -576,12 +630,12 @@
   }
 
   .header-intro-stat-value {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
   }
 
   .header-intro-stat-label {
     font-size: 0.56rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
   }
 
   .header-intro-scroll-btn {
@@ -590,38 +644,15 @@
   }
 }
 
-/* Mobile S (320px) */
-@media (max-width: 350px) {
+/* Mobile M (375px) */
+@media (max-width: 375px) {
   .header-intro {
     padding: 12px 12px 18px;
     gap: 8px;
   }
 
-  .header-intro-role-tag,
-  .header-intro-top-right {
-    font-size: 0.58rem;
-    letter-spacing: 0.09em;
-  }
-
-  .header-intro-role-sub {
-    font-size: 0.54rem;
-  }
-
-  .header-intro-script {
-    font-size: 1.25rem;
-  }
-
   .header-intro-name {
-    font-size: 2rem;
-    gap: 8px;
-  }
-
-  .header-intro-bio {
-    font-size: 0.72rem;
-  }
-
-  .header-intro-location {
-    font-size: 0.58rem;
+    font-size: 2.05rem;
   }
 
   .header-intro-stage {
@@ -630,19 +661,67 @@
   }
 
   .header-intro-stat-value {
-    font-size: 1.38rem;
+    font-size: 1.42rem;
   }
 
   .header-intro-stat-label {
+    font-size: 0.53rem;
+  }
+}
+
+/* Mobile S (320px) */
+@media (max-width: 320px) {
+  .header-intro {
+    padding: 10px 10px 16px;
+    gap: 6px;
+  }
+
+  .header-intro-role-tag,
+  .header-intro-top-right {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+  }
+
+  .header-intro-role-sub {
     font-size: 0.52rem;
-    letter-spacing: 0.04em;
+  }
+
+  .header-intro-script {
+    font-size: 1.18rem;
+  }
+
+  .header-intro-name {
+    font-size: 1.88rem;
+    gap: 6px;
+  }
+
+  .header-intro-bio {
+    font-size: 0.7rem;
+  }
+
+  .header-intro-location {
+    font-size: 0.56rem;
+  }
+
+  .header-intro-stage {
+    min-height: 165px;
+    max-height: 32dvh;
+  }
+
+  .header-intro-stat-value {
+    font-size: 1.3rem;
+  }
+
+  .header-intro-stat-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.03em;
   }
 
   .header-intro-scroll-btn {
     width: 100%;
-    max-width: 240px;
-    padding: 10px 18px;
-    font-size: 0.84rem;
+    max-width: 230px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
   }
 }
 

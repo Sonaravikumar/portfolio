@@ -65,13 +65,14 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  background: linear-gradient(145deg, rgba(139, 53, 232, 0.12), rgba(18, 10, 33, 0.85));
-  border: 1px solid rgba(183, 139, 255, 0.25);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(139, 53, 232, 0.08), rgba(12, 7, 24, 0.36));
+  border: 1px solid rgba(216, 180, 254, 0.22);
   border-radius: 16px;
   padding: 14px 20px;
   margin-bottom: 28px;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .hud-left {
@@ -515,13 +516,14 @@
    ============================================================ */
 
 .stage-quest-card {
-  background: linear-gradient(160deg, rgba(139, 53, 232, 0.14) 0%, rgba(15, 9, 28, 0.92) 50%, rgba(8, 5, 13, 0.96) 100%);
-  border: 1px solid rgba(183, 139, 255, 0.3);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(139, 53, 232, 0.09) 48%, rgba(12, 7, 24, 0.36) 100%);
+  border: 1px solid rgba(216, 180, 254, 0.24);
   border-radius: 22px;
   padding: 28px;
   position: relative;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   animation: cardFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
@@ -750,8 +752,71 @@
 }
 
 /* ============================================================
-   RESPONSIVENESS (TABLET & MOBILE)
+   RESPONSIVENESS (4K, LAPTOP, TABLET & MOBILE L/M/S)
    ============================================================ */
+
+@media (min-width: 2560px) {
+  .mountain-stage {
+    height: 520px;
+  }
+
+  .climber-avatar-img {
+    width: 110px;
+    height: 138px;
+  }
+
+  .camp-dot {
+    width: 54px;
+    height: 54px;
+    font-size: 22px;
+  }
+
+  .camp-caption {
+    max-width: 165px;
+    padding: 6px 12px;
+  }
+
+  .camp-level {
+    font-size: 11.5px;
+  }
+
+  .camp-title {
+    font-size: 13px;
+  }
+
+  .summit-flag-marker {
+    top: calc(18% + 90px);
+    width: 54px;
+    height: 62px;
+  }
+
+  .stage-quest-card {
+    padding: 36px;
+  }
+
+  .quest-title {
+    font-size: 28px;
+  }
+
+  .quest-description {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .mountain-stage {
+    height: 380px;
+  }
+
+  .climber-avatar-img {
+    width: 78px;
+    height: 98px;
+  }
+
+  .camp-caption {
+    max-width: 118px;
+  }
+}
 
 @media (max-width: 900px) {
   .mountain-stage {
@@ -857,10 +922,10 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 425px) {
   .mountain-stage {
-    height: 245px;
-    margin-top: 18px;
+    height: 235px;
+    margin-top: 16px;
     border-radius: 16px;
   }
 
@@ -872,18 +937,18 @@
   .cloud-svg.c1,
   .cloud-svg.c2,
   .cloud-svg.c3 {
-    width: 68px;
+    width: 64px;
   }
 
   .mountain-sun {
-    width: 40px;
-    height: 40px;
-    top: 14px;
+    width: 38px;
+    height: 38px;
+    top: 12px;
   }
 
   .climber-avatar-img {
-    width: 46px;
-    height: 58px;
+    width: 44px;
+    height: 56px;
   }
 
   .camp-dot {
@@ -894,7 +959,7 @@
 
   .camp-caption {
     margin-top: 4px;
-    max-width: 52px;
+    max-width: 50px;
     padding: 2px 4px;
     border-radius: 6px;
   }
@@ -909,9 +974,9 @@
   }
 
   .summit-flag-marker {
-    top: calc(18% + 42px);
-    width: 28px;
-    height: 34px;
+    top: calc(18% + 40px);
+    width: 26px;
+    height: 32px;
   }
 
   .hud-btn {
@@ -938,9 +1003,9 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 375px) {
   .mountain-stage {
-    height: 215px;
+    height: 220px;
   }
 
   .climber-avatar-img {
@@ -967,5 +1032,44 @@
     top: calc(18% + 36px);
     width: 24px;
     height: 28px;
+  }
+}
+
+@media (max-width: 320px) {
+  .mountain-stage {
+    height: 195px;
+  }
+
+  .climber-avatar-img {
+    width: 36px;
+    height: 45px;
+  }
+
+  .camp-dot {
+    width: 20px;
+    height: 20px;
+    font-size: 9px;
+  }
+
+  .camp-caption {
+    max-width: 38px;
+  }
+
+  .camp-level {
+    font-size: 7px;
+  }
+
+  .summit-flag-marker {
+    top: calc(18% + 30px);
+    width: 20px;
+    height: 24px;
+  }
+
+  .stage-quest-card {
+    padding: 14px;
+  }
+
+  .quest-title {
+    font-size: 17px;
   }
 }

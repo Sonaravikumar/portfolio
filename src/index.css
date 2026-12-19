@@ -2,10 +2,10 @@
 
 :root {
   --bg-dark: #08050d;
-  --bg-card: rgba(18, 10, 33, 0.72);
-  --bg-card-hover: rgba(28, 15, 52, 0.84);
-  --border: rgba(183, 139, 255, 0.22);
-  --border-hover: rgba(216, 180, 254, 0.5);
+  --bg-card: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(139, 53, 232, 0.08) 45%, rgba(12, 7, 24, 0.34) 100%);
+  --bg-card-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(139, 53, 232, 0.18) 50%, rgba(18, 10, 33, 0.45) 100%);
+  --border: rgba(216, 180, 254, 0.2);
+  --border-hover: rgba(216, 180, 254, 0.52);
 
   --primary: #8b35e8;
   --electric-violet: #a855f7;
@@ -176,20 +176,20 @@ section:not(.hero) {
   align-items: center;
   padding: 0 40px;
   z-index: 1000;
-  background: rgba(3, 7, 18, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  background: rgba(8, 5, 13, 0.34);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid rgba(216, 180, 254, 0.16);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
   transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   animation: navSlideDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   overflow: visible;
 }
 
 .navbar.navbar-scrolled {
-  background: rgba(3, 7, 18, 0.92);
-  border-bottom-color: rgba(139, 53, 232, 0.22);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(139, 53, 232, 0.08);
+  background: rgba(8, 5, 13, 0.52);
+  border-bottom-color: rgba(216, 180, 254, 0.28);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.42), 0 0 24px rgba(139, 53, 232, 0.12);
 }
 
 /* Subtle traveling light beam along navbar bottom */
@@ -1026,13 +1026,15 @@ section:not(.hero) {
 
 .about-card {
   width: 100%;
-  background: rgba(18, 10, 33, 0.85);
-  border: 1px solid rgba(183, 139, 255, 0.25);
+  background: var(--bg-card);
+  border: 1px solid rgba(216, 180, 254, 0.24);
   border-radius: 16px;
   padding: 40px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .about-card > .about-text {
@@ -1457,7 +1459,9 @@ section:not(.hero) {
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition: var(--transition-smooth);
   display: flex;
   flex-direction: column;
@@ -1693,7 +1697,9 @@ section:not(.hero) {
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 32px;
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition: var(--transition-smooth);
 }
 
@@ -2650,12 +2656,13 @@ section:not(.hero) {
 
 /* Architecture Showcase */
 .arch-showcase {
-  background: rgba(18, 10, 33, 0.7);
-  border: 1px solid rgba(139, 53, 232, 0.2);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: 24px;
   padding: 36px;
-  backdrop-filter: blur(16px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(139, 53, 232, 0.05);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -3377,7 +3384,9 @@ section:not(.hero) {
   border: 1px solid var(--border);
   border-radius: 20px;
   overflow: hidden;
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition: var(--transition-smooth);
   display: flex;
   flex-direction: column;
@@ -3858,7 +3867,9 @@ section:not(.hero) {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px 24px;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition: var(--transition-smooth);
 }
 
@@ -4319,8 +4330,11 @@ section:not(.hero) {
   }
 
   .hero {
-    grid-template-columns: 1fr 1fr;
     gap: 30px;
+  }
+
+  .hero-content {
+    max-width: 540px;
   }
 
   .hero h1 {
@@ -4336,8 +4350,8 @@ section:not(.hero) {
   }
 
   .about-bg-img {
-    object-position: center center;
-    opacity: 0.55;
+    object-position: right center;
+    opacity: 0.65;
   }
 
   .about-stats {
@@ -4939,10 +4953,12 @@ section:not(.hero) {
   }
 }
 
-/* Tier 9 — ≤480px (small mobile) */
-@media (max-width: 480px) {
+/* Tier 9 — ≤425px (Mobile L) */
+@media (max-width: 425px) {
   :root {
     --section-spacing: 26px;
+    --hero-padding-x: 16px;
+    --section-padding-x: 16px;
   }
 
   .hero h1 {
@@ -4954,7 +4970,39 @@ section:not(.hero) {
   }
 
   .section-title {
-    font-size: 26px;
+    font-size: 25px;
+  }
+
+  .about-card {
+    padding: 22px 16px;
+  }
+
+  .about-card p {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .experience-card {
+    padding: 16px;
+  }
+
+  .experience-role-title {
+    font-size: 17px;
+  }
+
+  .skill-card {
+    flex: 0 0 min(290px, 86vw);
+    padding: 18px;
+  }
+
+  .arch-showcase {
+    padding: 16px;
+  }
+
+  .contact-info-value {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .visual-code-body {
@@ -4974,14 +5022,16 @@ section:not(.hero) {
   }
 }
 
-/* Tier 10 — ≤400px (very small mobile) */
-@media (max-width: 400px) {
+/* Tier 10 — ≤375px (Mobile M) */
+@media (max-width: 375px) {
   :root {
-    --section-spacing: 24px;
+    --section-spacing: 22px;
+    --hero-padding-x: 14px;
+    --section-padding-x: 14px;
   }
 
   .hero h1 {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .hero h2 {
@@ -5001,51 +5051,50 @@ section:not(.hero) {
   }
 
   .section-title {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .arch-tab-title {
     font-size: 13px;
   }
-}
-
-/* Tier 11 — ≤360px (compact mobile) */
-@media (max-width: 360px) {
-  :root {
-    --section-spacing: 20px;
-    --hero-padding-x: 16px;
-    --section-padding-x: 16px;
-  }
-
-  .hero h1 {
-    font-size: 27px;
-  }
-
-  .section-title {
-    font-size: 21px;
-  }
-
-  .hero-visual-card {
-    max-width: 100%;
-  }
-
-  .hero-avatar-wrapper {
-    max-width: 240px;
-  }
-
-  .hero-avatar-img {
-    max-height: 320px;
-  }
 
   .about-card {
-    padding: 18px;
+    padding: 18px 14px;
+  }
+
+  .experience-container {
+    padding-left: 18px;
+  }
+
+  .experience-timeline-node {
+    left: -15px;
+  }
+
+  .experience-card {
+    padding: 14px;
+  }
+
+  .skill-card {
+    flex: 0 0 min(270px, 86vw);
+    padding: 16px;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 14px;
+  }
+
+  .contact-social-links {
+    flex-wrap: wrap;
   }
 }
 
-/* Tier 12 — ≤320px (smallest supported mobile) */
+/* Tier 11 — ≤320px (Mobile S) */
 @media (max-width: 320px) {
   :root {
     --section-spacing: 18px;
+    --hero-padding-x: 12px;
+    --section-padding-x: 12px;
   }
 
   .hero h1 {
@@ -5061,7 +5110,16 @@ section:not(.hero) {
   }
 
   .section-title {
-    font-size: 19px;
+    font-size: 20px;
+  }
+
+  .about-card {
+    padding: 16px 12px;
+  }
+
+  .skill-card {
+    flex: 0 0 min(250px, 88vw);
+    padding: 14px;
   }
 
   .cert-actions {
@@ -5071,6 +5129,15 @@ section:not(.hero) {
   .cert-btn-primary,
   .cert-btn-download {
     width: 100%;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 12px;
+  }
+
+  .contact-info-value {
+    font-size: 12px;
   }
 
   .navbar {
@@ -5250,6 +5317,35 @@ section:not(.hero) {
 
   .skill-card {
     flex: 0 0 380px;
+  }
+
+  .experience-mascot-wrap {
+    height: 290px;
+  }
+
+  .skills-mascot-wrap {
+    height: 350px;
+  }
+
+  .arch-mascot-wrap {
+    height: 360px;
+  }
+
+  .projects-orbit-stage {
+    height: 980px;
+  }
+
+  .projects-center-img {
+    width: 260px;
+  }
+
+  .project-card-orbit {
+    width: 256px;
+    height: 256px;
+  }
+
+  .certifications-mascot-wrap {
+    width: clamp(190px, 11.5vw, 240px);
   }
 
   .certifications-container {
@@ -5491,15 +5587,17 @@ section:not(.hero) {
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 34%,
-    rgba(168, 85, 247, 0.24) 0%,
-    rgba(139, 53, 232, 0.12) 48%,
-    rgba(18, 10, 33, 0.9) 100%
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(168, 85, 247, 0.14) 48%,
+    rgba(18, 10, 33, 0.36) 100%
   );
-  border: 1.5px solid rgba(183, 139, 255, 0.38);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1.5px solid rgba(216, 180, 254, 0.32);
   box-shadow:
-    0 0 28px rgba(139, 53, 232, 0.32),
-    0 0 58px rgba(168, 85, 247, 0.16),
-    inset 0 0 26px rgba(216, 180, 254, 0.1);
+    0 0 28px rgba(139, 53, 232, 0.28),
+    0 0 58px rgba(168, 85, 247, 0.14),
+    inset 0 1px 18px rgba(255, 255, 255, 0.1);
   animation:
     orbitCardFloat 4.4s ease-in-out calc(var(--orbit-idx, 0) * 0.45s) infinite,
     orbitCardGlow 3.6s ease-in-out calc(var(--orbit-idx, 0) * 0.45s) infinite;
