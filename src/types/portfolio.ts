@@ -54,6 +54,8 @@ export interface Architecture {
   nodes: ArchitectureNode[];
   decisions: string[];
   flow?: string[];
+  badge?: string;
+  specs?: { label: string; value: string }[];
 }
 
 export interface Certification {

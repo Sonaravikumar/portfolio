@@ -1,0 +1,222 @@
+/* Experience: ID badges swinging on lanyards */
+
+.xp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.7fr);
+  gap: 24px;
+  align-items: end;
+  margin-top: 16px;
+}
+
+.xp-badges {
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+  border-top: 3px solid var(--primary);
+}
+
+.xp-hanger {
+  flex: 0 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: xpSwing 4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.3s);
+}
+
+.xp-hanger:hover {
+  animation-play-state: paused;
+}
+
+@keyframes xpSwing {
+  0%, 100% {
+    rotate: -2.5deg;
+  }
+  50% {
+    rotate: 2.5deg;
+  }
+}
+
+.xp-lanyard {
+  width: 16px;
+  height: 56px;
+  background: repeating-linear-gradient(180deg, var(--primary) 0 10px, var(--electric-violet) 10px 20px);
+}
+
+/* The metal clip */
+.xp-lanyard::after {
+  content: "";
+  display: block;
+  position: relative;
+  top: 50px;
+  left: -6px;
+  width: 28px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--light-glow);
+}
+
+.xp-badge {
+  width: 100%;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 22px 14px 14px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2a1452, #130a26 55%);
+  color: var(--text-main);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.25s, box-shadow 0.25s, translate 0.25s;
+}
+
+.xp-badge.active {
+  border-color: var(--light-glow);
+  box-shadow: 0 0 36px rgba(168, 85, 247, 0.55);
+  translate: 0 8px;
+}
+
+.xp-company {
+  font: 700 18px var(--font-heading);
+  color: var(--light-glow);
+}
+
+.xp-role {
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.xp-date {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.xp-type {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.xp-barcode {
+  width: 80%;
+  height: 22px;
+  margin-top: auto;
+  opacity: 0.55;
+  background: repeating-linear-gradient(90deg, var(--light-glow) 0 2px, transparent 2px 5px, var(--light-glow) 5px 9px, transparent 9px 11px);
+}
+
+/* The source picture has a wide empty left side, so crop to her */
+.xp-art img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  aspect-ratio: 800 / 941;
+  object-fit: cover;
+  object-position: 73% center;
+  filter: drop-shadow(0 0 36px rgba(139, 53, 232, 0.5));
+}
+
+.xp-detail {
+  margin-top: 30px;
+  animation: xpShow 0.45s ease;
+}
+
+@keyframes xpShow {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.xp-detail h3 {
+  font-size: clamp(20px, 2.4vw, 28px);
+}
+
+.xp-detail h3 span {
+  color: var(--secondary);
+}
+
+.xp-detail header p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.xp-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  list-style: none;
+}
+
+.xp-points li {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--electric-violet);
+  border-radius: 12px;
+  background: rgba(19, 10, 38, 0.92);
+  font-size: 13.5px;
+  animation: xpShow 0.4s ease backwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+@media (max-width: 860px) {
+  .xp-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xp-art {
+    order: -1;
+  }
+
+  .xp-art img {
+    max-width: 210px;
+  }
+}
+
+/* Phones: one short lanyard per badge, stacked */
+@media (max-width: 600px) {
+  .xp-badges {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    border-top: 0;
+  }
+
+  .xp-hanger {
+    flex: none;
+    width: min(260px, 100%);
+    animation: none;
+  }
+
+  .xp-lanyard {
+    display: none;
+  }
+
+  .xp-badge {
+    min-height: 0;
+  }
+
+  .xp-barcode {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-hanger,
+  .xp-detail,
+  .xp-points li {
+    animation: none;
+  }
+}

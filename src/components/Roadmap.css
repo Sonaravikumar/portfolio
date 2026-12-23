@@ -1,1075 +1,258 @@
-/* ============================================================
-   ROADMAP: MOUNTAIN CLIMB PROGRESSION (DARK PURPLE THEME)
-   Palette: #08050D | #8B35E8 | #A855F7 | #B78BFF | #D8B4FE
-   ============================================================ */
+/* Career run: a scroll-driven side-scrolling roadmap.
+   Stacked timeline by default; the pinned horizontal run switches on for larger screens. */
 
-.roadmap-section {
-  position: relative;
-  overflow: visible;
-  padding-bottom: 20px;
+section#roadmap.career-run {
+  padding: var(--section-spacing) var(--section-padding-x);
+  scroll-margin-top: 0;
 }
 
-/* Header Elements */
-.roadmap-header {
-  position: relative;
-  z-index: 1;
-  text-align: left;
-}
-
-.roadmap-badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(139, 53, 232, 0.14);
-  border: 1px solid rgba(183, 139, 255, 0.35);
-  padding: 6px 14px;
-  border-radius: 999px;
-  color: #d8b4fe;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 14px;
-  box-shadow: 0 4px 16px rgba(139, 53, 232, 0.18);
-}
-
-.pulse-star {
-  display: inline-block;
-  color: #a855f7;
-  animation: pulseSpin 3.5s infinite ease-in-out;
-}
-
-@keyframes pulseSpin {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.22) rotate(180deg); }
-}
-
-.roadmap-title {
-  margin-bottom: 16px;
-}
-
-.roadmap-subtitle {
-  margin-top: 0;
-  margin-bottom: 26px;
-}
-
-/* ============================================================
-   HUD CONTROLS & ALTITUDE PROGRESS BAR
-   ============================================================ */
-
-.roadmap-hud {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(139, 53, 232, 0.08), rgba(12, 7, 24, 0.36));
-  border: 1px solid rgba(216, 180, 254, 0.22);
-  border-radius: 16px;
-  padding: 14px 20px;
-  margin-bottom: 28px;
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.hud-left {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-  min-width: 220px;
-}
-
-.hud-status {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 14.5px;
-}
-
-.hud-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #a855f7;
-  box-shadow: 0 0 12px #8b35e8, 0 0 4px #d8b4fe;
-  animation: dotBlink 1.5s infinite alternate;
-  flex-shrink: 0;
-}
-
-@keyframes dotBlink {
-  0% { transform: scale(0.9); opacity: 0.75; }
-  100% { transform: scale(1.2); opacity: 1; }
-}
-
-.hud-level-text {
-  color: #f8fafc;
-  font-weight: 500;
-}
-
-.hud-level-text strong {
-  color: #d8b4fe;
-  font-weight: 800;
-}
-
-.hud-sep {
-  margin: 0 6px;
-  color: rgba(183, 139, 255, 0.5);
-}
-
-.hud-period-badge {
-  background: rgba(139, 53, 232, 0.16);
-  border: 1px solid rgba(183, 139, 255, 0.3);
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #d8b4fe;
-}
-
-.hud-progress-track {
-  width: 100%;
-  max-width: 360px;
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-
-.hud-progress-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #8b35e8, #a855f7, #d8b4fe);
-  box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
-  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hud-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.hud-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: none;
-  border-radius: 10px;
-  padding: 9px 16px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  font-family: inherit;
-}
-
-.hud-play-btn {
-  background: linear-gradient(135deg, #8b35e8, #a855f7);
-  color: #ffffff;
-  box-shadow: 0 4px 18px rgba(139, 53, 232, 0.4);
-}
-
-.hud-play-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.55);
-}
-
-.hud-play-btn.playing {
-  background: linear-gradient(135deg, #a855f7, #d8b4fe);
-  color: #08050d;
-}
-
-.hud-steppers {
-  display: flex;
-  gap: 6px;
-}
-
-.hud-step-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(183, 139, 255, 0.22);
-  color: #f8fafc;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 16px;
-}
-
-.hud-step-btn:hover {
-  background: rgba(139, 53, 232, 0.25);
-  border-color: #d8b4fe;
-  color: #d8b4fe;
-  transform: translateY(-2px);
-}
-
-/* ============================================================
-   MOUNTAIN CLIMB STAGE
-   ============================================================ */
-
-.mountain-stage {
-  position: relative;
-  width: 100%;
-  height: 410px;
-  margin-top: 26px;
-  margin-bottom: 24px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, #2563eb 0%, #38bdf8 48%, #7dd3fc 85%, #bae6fd 100%);
-  border: 1px solid rgba(186, 230, 253, 0.45);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  overflow: visible;
-}
-
-/* Drifting Clouds */
-.mountain-clouds {
-  position: absolute;
-  inset: 0;
-  border-radius: 22px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.cloud-svg {
-  position: absolute;
-  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.12));
-}
-
-.cloud-svg.c1 {
-  top: 12%;
-  left: 8%;
-  width: 120px;
-  animation: cloudDrift 18s ease-in-out infinite alternate;
-}
-
-.cloud-svg.c2 {
-  top: 18%;
-  left: 38%;
-  width: 100px;
-  animation: cloudDrift 22s ease-in-out 2s infinite alternate-reverse;
-}
-
-.cloud-svg.c3 {
-  top: 9%;
-  left: 65%;
-  width: 112px;
-  animation: cloudDrift 20s ease-in-out 1s infinite alternate;
-}
-
-@keyframes cloudDrift {
-  0% { transform: translateX(0px); }
-  100% { transform: translateX(28px); }
-}
-
-/* Warm Sun */
-.mountain-sun {
-  position: absolute;
-  top: 22px;
-  left: 26%;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fef08a 0%, #fde047 55%, rgba(250, 204, 21, 0) 75%);
-  box-shadow: 0 0 42px rgba(253, 224, 71, 0.75);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.mountain-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 22px;
-  overflow: hidden;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.mountain-trail-lit {
-  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9));
-}
-
-.summit-flag-marker {
-  position: absolute;
-  left: 88%;
-  top: calc(18% + 78px);
-  transform: translateX(-50%);
-  z-index: 6;
-  width: 44px;
-  height: 52px;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
-  pointer-events: none;
-}
-
-.summit-flag-svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.flag-cloth-wave {
-  transform-origin: 11px 16px;
-  animation: flagClothWave 1.8s ease-in-out infinite alternate;
-}
-
-@keyframes flagClothWave {
-  0% {
-    transform: skewY(-5deg) scaleX(0.95);
-  }
-  50% {
-    transform: skewY(4deg) scaleX(1.03);
-  }
-  100% {
-    transform: skewY(-3deg) scaleX(0.98);
-  }
-}
-
-/* ============================================================
-   SONA CLIMBING CHARACTER
-   ============================================================ */
-
-.mountain-climber {
-  position: absolute;
-  transform: translate(-50%, -94%);
-  transition: left 0.95s cubic-bezier(0.35, 0.1, 0.25, 1), top 0.95s cubic-bezier(0.35, 0.1, 0.25, 1);
-  z-index: 12;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.climber-aura {
-  position: absolute;
-  bottom: 4px;
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 72%);
-  filter: blur(10px);
-  z-index: 0;
-}
-
-.climber-avatar-img {
-  position: relative;
-  z-index: 2;
-  width: 86px;
-  height: 108px;
-  object-fit: contain;
-  object-position: bottom center;
-  border-radius: 50%;
-  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.45));
-  mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, black 60%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, black 60%, transparent 100%);
-  user-select: none;
-}
-
-.mountain-climber.idle .climber-avatar-img {
-  animation: climberIdle 2.8s ease-in-out infinite;
-}
-
-.mountain-climber.climbing .climber-avatar-img {
-  animation: climberStep 0.34s ease-in-out infinite;
-}
-
-@keyframes climberIdle {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
-}
-
-@keyframes climberStep {
-  0%, 100% { transform: translateY(0px) rotate(-3deg); }
-  50% { transform: translateY(-9px) rotate(4deg); }
-}
-
-/* ============================================================
-   MOUNTAIN CHECKPOINT CAMPS
-   ============================================================ */
-
-.mountain-checkpoint {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  z-index: 8;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: inherit;
-  transition: transform 0.25s ease;
-}
-
-.mountain-checkpoint:hover {
-  z-index: 15;
-  transform: translate(-50%, -54%) scale(1.06);
-}
-
-.mountain-checkpoint.selected {
-  z-index: 14;
-}
-
-.camp-dot {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #120a21;
-  border: 2px solid rgba(183, 139, 255, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-  transition: all 0.3s ease;
-}
-
-.mountain-checkpoint.passed .camp-dot {
-  border-color: #a855f7;
-  background: rgba(139, 53, 232, 0.28);
-}
-
-.mountain-checkpoint.selected .camp-dot {
-  border-color: #d8b4fe;
-  background: linear-gradient(135deg, #8b35e8, #a855f7);
-  box-shadow: 0 0 22px rgba(168, 85, 247, 0.85), 0 8px 20px rgba(0, 0, 0, 0.6);
-  transform: scale(1.12);
-}
-
-.camp-pulse-ring {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px dashed #d8b4fe;
-  animation: spinGlow 7s linear infinite;
-}
-
-@keyframes spinGlow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.camp-caption {
-  margin-top: 7px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  background: rgba(8, 5, 13, 0.84);
-  border: 1px solid rgba(183, 139, 255, 0.22);
-  padding: 4px 9px;
-  border-radius: 10px;
-  backdrop-filter: blur(8px);
-  max-width: 132px;
-  text-align: center;
-  transition: border-color 0.25s ease;
-}
-
-.mountain-checkpoint.selected .camp-caption {
-  border-color: rgba(216, 180, 254, 0.65);
-  box-shadow: 0 6px 16px rgba(139, 53, 232, 0.28);
-}
-
-.camp-level {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #b78bff;
-}
-
-.mountain-checkpoint.selected .camp-level {
-  color: #d8b4fe;
-}
-
-.camp-boss-pill {
-  background: linear-gradient(135deg, #8b35e8, #d8b4fe);
-  color: #08050d;
-  font-size: 8.5px;
-  font-weight: 900;
-  padding: 1px 5px;
-  border-radius: 999px;
-}
-
-.camp-title {
-  font-size: 11px;
-  font-weight: 700;
-  color: #f8fafc;
-  line-height: 1.25;
-}
-
-/* ============================================================
-   ACTIVE CAMP SPOTLIGHT CARD
-   ============================================================ */
-
-.stage-quest-card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(139, 53, 232, 0.09) 48%, rgba(12, 7, 24, 0.36) 100%);
-  border: 1px solid rgba(216, 180, 254, 0.24);
-  border-radius: 22px;
-  padding: 28px;
-  position: relative;
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  animation: cardFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes cardFadeIn {
-  0% { opacity: 0; transform: translateY(10px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-.quest-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(183, 139, 255, 0.15);
-}
-
-.quest-meta {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.quest-badge-emoji {
-  font-size: 38px;
-  line-height: 1;
-  background: rgba(139, 53, 232, 0.15);
-  border: 1px solid rgba(183, 139, 255, 0.3);
-  padding: 12px;
-  border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-}
-
-.quest-rank-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.quest-rank-tag {
-  font-size: 12.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #d8b4fe;
-}
-
-.quest-period {
-  font-size: 13px;
+.career-head p {
   color: var(--text-muted);
 }
 
-.quest-title {
+.career-head .section-title {
+  margin-bottom: 8px;
+}
+
+.career-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.career-levels button {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 700 12px ui-monospace, Consolas, monospace;
+  cursor: pointer;
+}
+
+.career-levels button.done {
+  background: var(--primary);
+  border-color: var(--light-glow);
+  color: var(--text-main);
+}
+
+.career-track {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.career-card {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: rgba(16, 9, 32, 0.92);
+  padding: 22px;
+}
+
+.career-card h3 {
   font-size: 24px;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0 0 4px;
+  margin-top: 4px;
 }
 
-.quest-subtitle {
-  font-size: 14px;
-  color: #b78bff;
-  margin: 0;
+.career-portrait {
+  float: right;
+  width: 84px;
+  height: 100px;
+  margin: 0 0 8px 12px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 40%, rgba(139, 53, 232, 0.55), #100920 75%);
 }
 
-.quest-loot-box {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(139, 53, 232, 0.14);
-  border: 1px solid rgba(216, 180, 254, 0.32);
-  padding: 10px 16px;
-  border-radius: 12px;
+.career-commit {
+  font: 600 11.5px ui-monospace, Consolas, monospace;
+  color: var(--secondary);
 }
 
-.loot-icon {
-  font-size: 20px;
-  color: #d8b4fe;
-}
-
-.loot-label {
-  display: block;
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: #b78bff;
-  letter-spacing: 0.05em;
-}
-
-.loot-name {
+.career-sub {
+  color: var(--light-glow);
   font-size: 13px;
   font-weight: 700;
-  color: #f8fafc;
 }
 
-.climber-quote-banner {
-  margin: 0 0 18px;
-  padding: 12px 16px;
-  background: rgba(139, 53, 232, 0.1);
-  border-left: 3px solid #a855f7;
-  border-radius: 0 12px 12px 0;
-}
-
-.quote-who {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #d8b4fe;
-  margin-bottom: 4px;
-}
-
-.climber-quote-banner p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #e2e8f0;
-  font-style: italic;
-}
-
-.quest-description {
-  font-size: 15.5px;
-  line-height: 1.7;
-  color: #cbd5e1;
-  margin: 0 0 20px;
-}
-
-.quest-highlight-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(18, 10, 33, 0.72);
-  border: 1px solid rgba(183, 139, 255, 0.22);
-  border-radius: 12px;
-  padding: 14px 18px;
-  margin-bottom: 22px;
-}
-
-.highlight-icon {
-  font-size: 20px;
-  color: #d8b4fe;
-  flex-shrink: 0;
-}
-
-.highlight-text {
-  font-size: 14px;
-  color: #f8fafc;
-}
-
-.highlight-text strong {
-  color: #d8b4fe;
-}
-
-.quest-skills-shelf {
-  margin-bottom: 22px;
-}
-
-.skills-shelf-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.career-desc {
+  margin: 10px 0;
   color: var(--text-muted);
+  font-size: 14px;
+}
+
+.career-highlight {
+  font-size: 13.5px;
   margin-bottom: 12px;
 }
 
-.quest-skill-pills {
+.career-skills {
+  clear: both;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+  list-style: none;
 }
 
-.quest-skill-pill {
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 6px 13px;
+.career-skills li {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  border: 1px solid rgba(183, 139, 255, 0.35);
-  background: rgba(139, 53, 232, 0.14);
-  color: #d8b4fe;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: var(--light-glow);
 }
 
-.quest-skill-pill:hover {
-  transform: translateY(-2px);
-  border-color: #d8b4fe;
-  background: rgba(139, 53, 232, 0.28);
-  box-shadow: 0 4px 14px rgba(139, 53, 232, 0.3);
+.career-road {
+  display: none;
 }
 
-.quest-footer {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 16px;
-  border-top: 1px solid rgba(183, 139, 255, 0.14);
-}
-
-.quest-explore-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #d8b4fe;
-  text-decoration: none;
-  background: rgba(139, 53, 232, 0.16);
-  border: 1px solid rgba(183, 139, 255, 0.35);
-  padding: 9px 18px;
-  border-radius: 10px;
-  transition: all 0.25s ease;
-}
-
-.quest-explore-btn:hover {
-  background: linear-gradient(135deg, #8b35e8, #a855f7);
-  border-color: #d8b4fe;
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(139, 53, 232, 0.45);
-}
-
-/* ============================================================
-   RESPONSIVENESS (4K, LAPTOP, TABLET & MOBILE L/M/S)
-   ============================================================ */
-
-@media (min-width: 2560px) {
-  .mountain-stage {
-    height: 520px;
+@media (min-width: 861px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  section#roadmap.career-run {
+    padding: 0;
+    height: calc(100vh + (var(--count) - 1) * 70vh);
   }
 
-  .climber-avatar-img {
-    width: 110px;
-    height: 138px;
-  }
-
-  .camp-dot {
-    width: 54px;
-    height: 54px;
-    font-size: 22px;
-  }
-
-  .camp-caption {
-    max-width: 165px;
-    padding: 6px 12px;
-  }
-
-  .camp-level {
-    font-size: 11.5px;
-  }
-
-  .camp-title {
-    font-size: 13px;
-  }
-
-  .summit-flag-marker {
-    top: calc(18% + 90px);
-    width: 54px;
-    height: 62px;
-  }
-
-  .stage-quest-card {
-    padding: 36px;
-  }
-
-  .quest-title {
-    font-size: 28px;
-  }
-
-  .quest-description {
-    font-size: 17px;
-  }
-}
-
-@media (max-width: 1024px) {
-  .mountain-stage {
-    height: 380px;
-  }
-
-  .climber-avatar-img {
-    width: 78px;
-    height: 98px;
-  }
-
-  .camp-caption {
-    max-width: 118px;
-  }
-}
-
-@media (max-width: 900px) {
-  .mountain-stage {
-    height: 360px;
-  }
-
-  .cloud-svg.c1,
-  .cloud-svg.c2,
-  .cloud-svg.c3 {
-    width: 88px;
-  }
-
-  .mountain-sun {
-    width: 52px;
-    height: 52px;
-  }
-
-  .climber-avatar-img {
-    width: 72px;
-    height: 90px;
-  }
-
-  .camp-dot {
-    width: 38px;
-    height: 38px;
-    font-size: 16px;
-  }
-
-  .camp-caption {
-    max-width: 105px;
-    padding: 3px 6px;
-  }
-
-  .camp-title {
-    font-size: 10px;
-  }
-
-  .summit-flag-marker {
-    top: calc(18% + 66px);
-    width: 38px;
-    height: 45px;
-  }
-}
-
-@media (max-width: 768px) {
-  .roadmap-hud {
+  .career-stage {
+    --card: 560px;
+    --gap: 36px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
     flex-direction: column;
+    padding: 82px 0 10px;
+    overflow: hidden;
+  }
+
+  .career-head {
+    padding: 0 var(--section-padding-x);
+  }
+
+  .career-window {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .career-track {
+    flex-direction: row;
     align-items: stretch;
-    padding: 14px 16px;
-    margin-bottom: 20px;
-  }
-
-  .hud-controls {
-    justify-content: space-between;
-  }
-
-  .mountain-stage {
-    height: 310px;
-    margin-top: 22px;
-  }
-
-  .climber-avatar-img {
-    width: 60px;
-    height: 76px;
-  }
-
-  .camp-dot {
-    width: 34px;
-    height: 34px;
-    font-size: 14px;
-  }
-
-  .camp-caption {
-    max-width: 76px;
-    padding: 2px 5px;
-  }
-
-  .camp-title {
-    display: none;
-  }
-
-  .summit-flag-marker {
-    top: calc(18% + 50px);
-    width: 34px;
-    height: 40px;
-  }
-
-  .quest-card-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .quest-loot-box {
+    gap: var(--gap);
+    height: 100%;
+    max-height: 430px;
+    margin: 0;
+    padding-left: calc(50% - var(--card) / 2);
     width: 100%;
+    transform: translateX(calc(var(--p, 0) * (var(--count) - 1) * -1 * (var(--card) + var(--gap))));
+    transition: transform 0.18s linear;
   }
 
-  .stage-quest-card {
-    padding: 20px;
+  .career-card {
+    flex: 0 0 var(--card);
+    overflow-y: auto;
+    opacity: 0.4;
+    transform: scale(0.92);
+    transition: opacity 0.35s, transform 0.35s, border-color 0.35s;
   }
 
-  .quest-title {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 425px) {
-  .mountain-stage {
-    height: 235px;
-    margin-top: 16px;
-    border-radius: 16px;
+  .career-card.current {
+    opacity: 1;
+    transform: none;
+    border-color: var(--light-glow);
+    box-shadow: 0 0 50px rgba(139, 53, 232, 0.35);
   }
 
-  .mountain-svg,
-  .mountain-clouds {
-    border-radius: 16px;
+  .career-card .career-portrait {
+    width: 112px;
+    height: 134px;
   }
 
-  .cloud-svg.c1,
-  .cloud-svg.c2,
-  .cloud-svg.c3 {
-    width: 64px;
+  .career-road {
+    display: block;
+    position: relative;
+    height: 108px;
+    margin-bottom: 26px;
+    border-bottom: 3px solid var(--primary);
   }
 
-  .mountain-sun {
-    width: 38px;
-    height: 38px;
-    top: 12px;
+  /* Lane markings that rush past as the page scrolls */
+  .career-road::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -16px;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--border-hover) 0 36px, transparent 36px 70px);
+    background-position-x: calc(var(--p, 0) * -4200px);
   }
 
-  .climber-avatar-img {
-    width: 44px;
-    height: 56px;
+  .career-runner {
+    position: absolute;
+    left: calc(50% - 36px);
+    bottom: 0;
+    width: 72px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 14px;
   }
 
-  .camp-dot {
-    width: 26px;
-    height: 26px;
-    font-size: 11px;
+  .career-runner img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%;
+    border: 3px solid var(--light-glow);
+    background: #2a1650;
+    box-shadow: 0 0 26px rgba(168, 85, 247, 0.75);
+    animation: outfitSwap 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
-  .camp-caption {
-    margin-top: 4px;
-    max-width: 50px;
-    padding: 2px 4px;
-    border-radius: 6px;
-  }
-
-  .camp-level {
-    font-size: 8px;
-    letter-spacing: 0.02em;
-  }
-
-  .camp-boss-pill {
-    display: none;
-  }
-
-  .summit-flag-marker {
-    top: calc(18% + 40px);
-    width: 26px;
-    height: 32px;
-  }
-
-  .hud-btn {
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-
-  .stage-quest-card {
-    padding: 16px;
-    border-radius: 18px;
-  }
-
-  .quest-badge-emoji {
-    font-size: 28px;
-    padding: 10px;
-  }
-
-  .quest-title {
-    font-size: 18px;
-  }
-
-  .quest-description {
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 375px) {
-  .mountain-stage {
-    height: 220px;
-  }
-
-  .climber-avatar-img {
-    width: 40px;
-    height: 50px;
-  }
-
-  .camp-dot {
-    width: 23px;
-    height: 23px;
-    font-size: 10px;
-  }
-
-  .camp-caption {
-    max-width: 44px;
-    padding: 1px 3px;
-  }
-
-  .camp-level {
-    font-size: 7.5px;
-  }
-
-  .summit-flag-marker {
-    top: calc(18% + 36px);
-    width: 24px;
-    height: 28px;
-  }
-}
-
-@media (max-width: 320px) {
-  .mountain-stage {
-    height: 195px;
-  }
-
-  .climber-avatar-img {
-    width: 36px;
-    height: 45px;
-  }
-
-  .camp-dot {
-    width: 20px;
-    height: 20px;
-    font-size: 9px;
-  }
-
-  .camp-caption {
-    max-width: 38px;
-  }
-
-  .camp-level {
-    font-size: 7px;
-  }
-
-  .summit-flag-marker {
-    top: calc(18% + 30px);
-    width: 20px;
+  .career-leg {
+    width: 7px;
     height: 24px;
+    border-radius: 6px;
+    background: var(--light-glow);
+    transform-origin: top center;
   }
 
-  .stage-quest-card {
-    padding: 14px;
+  .career-run.running .career-leg {
+    animation: stride 0.26s ease-in-out infinite alternate;
   }
 
-  .quest-title {
-    font-size: 17px;
+  .career-run.running .career-leg:last-child {
+    animation-delay: -0.26s;
+  }
+
+  .career-run.running .career-runner {
+    animation: hop 0.26s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes stride {
+  from {
+    transform: rotate(38deg);
+  }
+  to {
+    transform: rotate(-38deg);
+  }
+}
+
+@keyframes hop {
+  to {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes outfitSwap {
+  from {
+    transform: scale(0.5) rotate(-18deg);
   }
 }

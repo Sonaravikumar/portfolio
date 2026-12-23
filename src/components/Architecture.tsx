@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./Architecture.css";
 import { architectures } from "../data/portfolio";
 import type { ArchitectureNode } from "../types/portfolio";
 import systemArchImg from "../assets/system_arch.png";
@@ -64,34 +65,22 @@ function getNodeIcon(type: ArchitectureNode["type"]) {
   }
 }
 
-function getLayerBadgeClass(type: ArchitectureNode["type"]) {
-  switch (type) {
-    case "client":
-      return "layer-badge-client";
-    case "gateway":
-      return "layer-badge-gateway";
-    case "backend":
-      return "layer-badge-backend";
-    case "queue":
-      return "layer-badge-queue";
-    case "ai":
-      return "layer-badge-ai";
-    case "database":
-      return "layer-badge-database";
-    case "integration":
-      return "layer-badge-integration";
-    default:
-      return "layer-badge-default";
-  }
-}
+const defaultSpecs = [
+  { label: "Pattern", value: "Decoupled Microservices & Worker Queues" },
+  { label: "Reliability", value: "Auto-Retry Dead Letter Queues & Failover" },
+  { label: "Security", value: "HMAC Signature Verification & Rate Limiting" },
+  { label: "Persistence", value: "Atomic Operations & Distributed Redis Cache" },
+];
 
 interface ArchitectureProps {
   selectedId?: string;
   onSelectId?: (id: string) => void;
 }
 
+/** Each system drawn as a tower of floors: open a floor to see what it does. */
 function Architecture({ selectedId: controlledId, onSelectId }: ArchitectureProps) {
   const [internalId, setInternalId] = useState<string>(architectures[0].id);
+  const [floor, setFloor] = useState(0);
   const selectedId = controlledId ?? internalId;
   const setSelectedId = onSelectId ?? setInternalId;
 
@@ -99,177 +88,84 @@ function Architecture({ selectedId: controlledId, onSelectId }: ArchitectureProp
     architectures.find((arch) => arch.id === selectedId) || architectures[0];
 
   return (
-    <section className="architecture" id="architecture">
-      <div className="arch-top-showcase">
-        <div className="arch-header-block">
-          <h2 className="section-title">
-            System <span className="gradient-text">Architectures</span>
-          </h2>
-          <p className="section-subtitle">
-            Production-grade system designs, request lifecycles, and asynchronous event-driven pipelines I&apos;ve engineered.
-          </p>
-        </div>
+    <section className="bp" id="architecture">
+      <h2 className="section-title">
+        System <span className="gradient-text">Architectures</span>
+      </h2>
+      <p className="section-subtitle">Choose a system, then open a floor to follow the request through it.</p>
 
-        <div className="arch-mascot-wrap">
-          <img
-            src={systemArchImg}
-            alt="System Architecture Tiers — Monolithic, Microservices & Serverless"
-            className="arch-mascot-image"
-          />
-        </div>
-
-        {/* Interactive System Tabs */}
-        <div className="arch-tabs">
-          {architectures.map((arch) => {
-            const isActive = arch.id === activeArch.id;
-            return (
-              <button
-                key={arch.id}
-                className={`arch-tab-btn ${isActive ? "active" : ""}`}
-                onClick={() => setSelectedId(arch.id)}
-              >
-                <span className="arch-tab-status"></span>
-                <span className="arch-tab-title">{arch.title.split(" - ")[0]}</span>
-                <span className="arch-tab-category">{arch.category}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="bp-systems">
+        {architectures.map((arch) => (
+          <button
+            key={arch.id}
+            type="button"
+            className={arch.id === activeArch.id ? "active" : ""}
+            aria-pressed={arch.id === activeArch.id}
+            onClick={() => {
+              setSelectedId(arch.id);
+              setFloor(0);
+            }}
+          >
+            {arch.title.split(" - ")[0]}
+          </button>
+        ))}
       </div>
 
-      {/* Main Architectural Blueprint Showcase */}
-      <div className="arch-showcase">
-        <div className="arch-header-bar">
-          <div className="arch-header-left">
-            <div className="arch-badge-row">
-              <span className="arch-category-tag">{activeArch.category}</span>
-              <span className="arch-live-indicator">
-                <span className="live-dot"></span> Production Architecture
-              </span>
-            </div>
-            <h3 className="arch-title">{activeArch.title}</h3>
-            <p className="arch-tagline">{activeArch.tagline}</p>
-          </div>
+      <div className="bp-layout">
+        <figure className="bp-art">
+          <img src={systemArchImg} alt="Sona sitting on a tower of system architecture layers" />
+        </figure>
 
-          <div className="arch-highlights-tags">
+        <div className="bp-main" key={activeArch.id}>
+          <span className="bp-badge">{activeArch.badge ?? "Production Architecture"}</span>
+          <h3>{activeArch.title}</h3>
+          <p className="bp-overview">{activeArch.overview}</p>
+          <ul className="bp-tags">
             {activeArch.highlights.map((tag) => (
-              <span key={tag} className="arch-highlight-pill">
-                ✦ {tag}
-              </span>
+              <li key={tag}>{tag}</li>
             ))}
-          </div>
-        </div>
+          </ul>
 
-        <div className="arch-overview-box">
-          <p>{activeArch.overview}</p>
-        </div>
+          <ol className="bp-tower">
+            {activeArch.nodes.map((node, index) => {
+              const open = index === floor;
+              return (
+                <li key={node.name} className={open ? "open" : ""} style={{ "--i": index } as React.CSSProperties}>
+                  <button type="button" aria-expanded={open} onClick={() => setFloor(index)}>
+                    <span className="bp-icon">{getNodeIcon(node.type)}</span>
+                    <span className="bp-name">
+                      <small>
+                        {String(index + 1).padStart(2, "0")} · {node.layer}
+                      </small>
+                      {node.name}
+                    </span>
+                    {node.protocol && <span className="bp-protocol">{node.protocol}</span>}
+                  </button>
+                  {open && <p>{node.detail}</p>}
+                </li>
+              );
+            })}
+          </ol>
 
-        {/* Visual Data Flow Pipeline */}
-        <div className="arch-pipeline-container">
-          <div className="pipeline-title-row">
-            <div className="pipeline-title-left">
-              <span className="pipeline-title">⚡ End-to-End Request & Data Flow Pipeline</span>
-              <div className="arch-cartoon-bot" aria-hidden="true">
-                <span className="arch-bot-avatar">🤖</span>
-                <span className="arch-bot-speech">Live Packet Stream!</span>
-              </div>
-            </div>
-            <span className="pipeline-hint">Hover over steps for protocol details</span>
-          </div>
-
-          <div className="arch-pipeline">
-            {activeArch.nodes.map((node, index) => (
-              <div key={node.name} className="arch-node-wrapper">
-                <div className={`arch-node-card ${getLayerBadgeClass(node.type)}`}>
-                  <div className="arch-node-top">
-                    <span className="arch-step-num">0{index + 1}</span>
-                    {node.protocol && (
-                      <span className="arch-protocol-badge">{node.protocol}</span>
-                    )}
-                  </div>
-
-                  <div className="arch-node-main">
-                    <div className="arch-node-icon">
-                      {getNodeIcon(node.type)}
-                    </div>
-                    <div className="arch-node-info">
-                      <span className="arch-layer-name">{node.layer}</span>
-                      <h4 className="arch-node-name">{node.name}</h4>
-                    </div>
-                  </div>
-
-                  <p className="arch-node-detail">{node.detail}</p>
-                </div>
-
-                {index !== activeArch.nodes.length - 1 && (
-                  <div className="arch-connector" aria-hidden="true">
-                    {/* Simple Cartoon Data Courier Hopping along line */}
-                    <div className="cartoon-connector-packet" title="Data Packet in Transit">
-                      <span className="packet-char">
-                        {index % 2 === 0 ? "📦" : "⚡"}
-                      </span>
-                      <span className="packet-dust">💨</span>
-                    </div>
-
-                    <div className="connector-line">
-                      <div className="connector-pulse"></div>
-                    </div>
-                    <div className="connector-arrow">›</div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Engineering Decisions & Architecture Highlights */}
-        <div className="arch-details-grid">
-          <div className="arch-decisions-card">
-            <div className="arch-card-heading">
-              <span className="card-heading-icon">⚙️</span>
-              <h4>Core Engineering Decisions</h4>
-            </div>
-            <ul className="arch-decisions-list">
-              {activeArch.decisions.map((decision, i) => {
-                const [title, desc] = decision.includes(":")
-                  ? decision.split(/:(.+)/)
-                  : [decision, ""];
-                return (
-                  <li key={i}>
-                    <span className="decision-bullet">✓</span>
-                    <div>
-                      <strong>{title}:</strong> {desc}
-                    </div>
-                  </li>
-                );
-              })}
+          <details className="bp-more">
+            <summary>Engineering decisions</summary>
+            <ul>
+              {activeArch.decisions.map((decision) => (
+                <li key={decision}>{decision}</li>
+              ))}
             </ul>
-          </div>
-
-          <div className="arch-specs-card">
-            <div className="arch-card-heading">
-              <span className="card-heading-icon">🛡️</span>
-              <h4>System Guarantees & Patterns</h4>
-            </div>
-            <div className="arch-specs-list">
-              <div className="arch-spec-item">
-                <span className="spec-label">Pattern</span>
-                <span className="spec-value">Decoupled Microservices & Worker Queues</span>
-              </div>
-              <div className="arch-spec-item">
-                <span className="spec-label">Reliability</span>
-                <span className="spec-value">Auto-Retry Dead Letter Queues & Failover</span>
-              </div>
-              <div className="arch-spec-item">
-                <span className="spec-label">Security</span>
-                <span className="spec-value">HMAC Signature Verification & Rate Limiting</span>
-              </div>
-              <div className="arch-spec-item">
-                <span className="spec-label">Persistence</span>
-                <span className="spec-value">Atomic Operations & Distributed Redis Cache</span>
-              </div>
-            </div>
-          </div>
+          </details>
+          <details className="bp-more">
+            <summary>System guarantees &amp; patterns</summary>
+            <dl>
+              {(activeArch.specs ?? defaultSpecs).map((spec) => (
+                <div key={spec.label}>
+                  <dt>{spec.label}</dt>
+                  <dd>{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         </div>
       </div>
     </section>

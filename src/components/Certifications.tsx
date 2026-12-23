@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useState, useEffect } from "react";
 import { certifications } from "../data/portfolio";
 import type { Certification } from "../types/portfolio";
@@ -164,7 +165,7 @@ function Certifications() {
       </div>
 
       {/* Interactive Certificate Preview Modal */}
-      {activeModalCert && (
+      {activeModalCert && createPortal(
         <div
           className="cert-modal-backdrop"
           onClick={() => setActiveModalCert(null)}
@@ -247,7 +248,8 @@ function Certifications() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

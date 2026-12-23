@@ -11,6 +11,10 @@ import Projects from "./components/projects/Projects";
 import Architecture from "./components/Architecture";
 import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
+import ApiPlayground from "./components/creative/ApiPlayground";
+import CommandPalette from "./components/creative/CommandPalette";
+import RunningBackdrop from "./components/creative/RunningBackdrop";
+import LoadingBackdrop from "./components/creative/LoadingBackdrop";
 import { architectures } from "./data/portfolio";
 
 function App() {
@@ -38,7 +42,7 @@ function App() {
       "reveal-slide-right",
     ];
     const targets = Array.from(
-      document.querySelectorAll<HTMLElement>("section:not(.hero), .footer")
+      document.querySelectorAll<HTMLElement>("section:not(.hero):not(.career-run), .footer")
     );
     targets.forEach((el, idx) => {
       el.classList.add("reveal-section");
@@ -61,10 +65,10 @@ function App() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          // Reveal once, so content doesn't fade away again while scrolling back
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-          } else {
-            entry.target.classList.remove("is-visible");
+            observer.unobserve(entry.target);
           }
         });
       },
@@ -96,9 +100,11 @@ function App() {
         <HeaderIntro onExplore={handleExplore} />
       ) : (
         <div className="portfolio-shell-enter">
+          <RunningBackdrop />
           <Navbar />
           <Hero />
           <About />
+          <ApiPlayground />
           <Roadmap />
           <Skills />
           <Experience />
@@ -109,12 +115,14 @@ function App() {
           <footer className="footer">
             <p>&copy; {new Date().getFullYear()} Sona Pandi. Built with React & TypeScript.</p>
           </footer>
+          <CommandPalette />
         </div>
       )}
 
       {isTransitioning && (
         <div className="portfolio-transition-curtain" aria-hidden="true">
           <div className="curtain-glow-line" />
+          <LoadingBackdrop />
           <div className="video-transition-stage">
             <div className="video-transition-wrap">
               <video

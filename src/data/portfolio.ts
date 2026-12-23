@@ -37,6 +37,7 @@ export const skillCategories = [
       "Webhooks & Events",
       "JWT Authentication & RBAC",
       "Event-Driven Architecture",
+      "aiohttp (Python Services)",
     ]
   },
   {
@@ -64,7 +65,13 @@ export const skillCategories = [
       "ComfyUI (HDR & Upscaling)",
       "Qwen (Open Source LLMs)",
       "Z-Depth Map Video Generation",
-      "FFmpeg"
+      "FFmpeg",
+      "rembg (U2-Net) Background Removal",
+      "RobustVideoMatting",
+      "Cinematic Color Grading",
+      "SDR to HDR Tone Mapping",
+      "4K Upscaling",
+      "NumPy & Pillow"
     ]
   },
   {
@@ -105,6 +112,7 @@ export const skillCategories = [
       "Postman",
       "VS Code",
       "Antigravity IDE",
+      "Electron (Desktop Apps)",
       "Render / Netlify"
     ]
   },
@@ -130,6 +138,7 @@ export const experiences: import("../types/portfolio").Experience[] = [
     duration: "Jan 2025 - Present",
     isCurrent: true,
     description: [
+      "Currently building the Kelly Gang desktop application.",
       "Developed and maintained scalable REST APIs using Node.js, Express.js, and MongoDB with authentication and role-based access control.",
       "Integrated 14 AI video models and 10 AI image models (including BytePlus Seedance 2.5, ComfyUI workflows, Claid AI, and OpenAI) into unified multi-model generation pipelines.",
       "Integrated open-source Qwen LLMs alongside commercial AI APIs to optimize inference costs and power script and scene generation pipelines.",
@@ -218,6 +227,7 @@ export const projects: import("../types/portfolio").Project[] = [
     tagline: "Transforming ideas into complete cinematic productions using AI-powered script, storyboard, asset, and video generation workflows.",
     status: "In Development",
     description: [
+      "Current focus: building the Kelly Gang desktop application.",
       "Architecting a full-stack AI movie production platform capable of generating scripts, scenes, shots, storyboards, characters, props, worlds, sound, and production assets from natural language prompts.",
       "Orchestrated 14 AI video models and 10 AI image models behind unified generation adapters for multi-style character consistency, scene rendering, and cinematic video synthesis.",
       "Integrated open-source Qwen models alongside commercial LLMs for cost-effective script analysis, character reasoning, and scene prompt expansion.",
@@ -248,6 +258,32 @@ export const projects: import("../types/portfolio").Project[] = [
       "REST APIs"
     ],
     architectureId: "kellygang"
+  },
+  {
+    title: "VFX Studio",
+    category: "Personal Desktop App",
+    tagline: "My own local-first Web & Desktop studio for color grading, SDR to HDR, relighting, AI background removal and 4K upscaling, with no ComfyUI dependency.",
+    status: "Public Repository",
+    description: [
+      "Built an Electron desktop app (also runs in the browser) with an Express API in front of a Python image-processing engine.",
+      "Cinematic color grading with 8 one-click presets, tone and color controls, shadow and highlight balance, film grain and vignette.",
+      "SDR to HDR conversion with 32-bit Radiance .HDR export, plus separate subject, backdrop and master lighting layers.",
+      "Local AI background removal for images (U2-Net via rembg) and videos (rembg or RobustVideoMatting), with a brush to mark what to keep.",
+      "4K, 2x and 4x upscaling, an outputs gallery with rename and download, and Windows and macOS build targets."
+    ],
+    technologies: [
+      "Electron",
+      "Python",
+      "Node.js",
+      "Express.js",
+      "NumPy",
+      "Pillow",
+      "rembg (U2-Net)",
+      "RobustVideoMatting",
+      "JavaScript"
+    ],
+    github: "https://github.com/Sonaravikumar/movie-color-grade",
+    architectureId: "vfxstudio"
   },
   {
     title: "Z-Depth Map Video Generator",
@@ -463,6 +499,86 @@ export const architectures: import("../types/portfolio").Architecture[] = [
       "Qwen & LLM Orchestration Engine",
       "ComfyUI HDR & Media Services",
       "MongoDB Media & Production Store"
+    ]
+  },
+  {
+    id: "vfxstudio",
+    title: "VFX Studio - Local-First Desktop Media Engine",
+    tagline: "Color Grading, SDR to HDR, Relighting, Background Removal & 4K Upscaling on Your Own Machine",
+    category: "Desktop & Media Processing",
+    badge: "Personal Project Architecture",
+    overview:
+      "My own desktop and web studio. An Electron window starts two local services: an Express API that serves the interface and routes requests, and a Python engine that does the image and video processing. Both listen only on 127.0.0.1, with no cloud processing APIs and no ComfyUI.",
+    highlights: [
+      "Electron Desktop Shell",
+      "Express API + Python Engine",
+      "Local AI Background Removal",
+      "SDR to HDR (32-bit .HDR)",
+      "4K Upscaling"
+    ],
+    decisions: [
+      "Two Local Services: Kept the web layer in Node.js and the pixel processing in Python, so each uses the ecosystem it is best at.",
+      "One Codebase, Two Targets: The same frontend and backend run in a browser or inside an Electron desktop window.",
+      "Local Processing: Images and videos are processed on the user's machine, so no paid API keys or cloud uploads are needed.",
+      "Optional AI Upscaling: Uses the 4x-UltraSharp model when it is installed, and otherwise falls back to Lanczos resampling with sharpening."
+    ],
+    specs: [
+      { label: "Pattern", value: "Electron Shell with Local Node.js & Python Services" },
+      { label: "Privacy", value: "Services bound to 127.0.0.1, Processing Stays Local" },
+      { label: "Fallbacks", value: "Lanczos Upscaling When No AI Model Is Installed" },
+      { label: "Persistence", value: "Output Files on Disk with a JSON History" }
+    ],
+    nodes: [
+      {
+        layer: "Desktop Shell",
+        name: "Electron App",
+        type: "client",
+        protocol: "Child Processes",
+        detail: "Starts the local services, shows a splash screen until they are ready and stops them on exit."
+      },
+      {
+        layer: "Studio UI",
+        name: "JavaScript Visualizer",
+        type: "client",
+        protocol: "HTTP / Multipart",
+        detail: "Split before/after view with HDR, grading, lighting, background and 4K controls."
+      },
+      {
+        layer: "Local API",
+        name: "Node.js & Express Server",
+        type: "gateway",
+        protocol: "REST on :3000",
+        detail: "Handles uploads with Multer, forwards processing jobs and manages the outputs gallery."
+      },
+      {
+        layer: "Processing Engine",
+        name: "Python aiohttp Service",
+        type: "backend",
+        protocol: "HTTP on :5050",
+        detail: "Runs color grading, SDR to HDR, lighting layers and upscaling with NumPy and Pillow."
+      },
+      {
+        layer: "Local AI Models",
+        name: "rembg (U2-Net) & RobustVideoMatting",
+        type: "ai",
+        protocol: "ONNX / PyTorch",
+        detail: "Extracts subject masks from images and removes backgrounds from videos."
+      },
+      {
+        layer: "Local Storage",
+        name: "Outputs Folder & History",
+        type: "database",
+        protocol: "File System / JSON",
+        detail: "Saves exports and their titles so they can be renamed, downloaded or deleted."
+      }
+    ],
+    flow: [
+      "Electron App",
+      "Studio UI",
+      "Express API",
+      "Python Engine",
+      "Local AI Models",
+      "Outputs Folder"
     ]
   },
   {
