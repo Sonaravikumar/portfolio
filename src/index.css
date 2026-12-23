@@ -13,7 +13,7 @@
   --light-glow: #d8b4fe;
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-dim: #8290a8;
 
   --font-main: 'Plus Jakarta Sans', -apple-system, sans-serif;
   --font-heading: 'Space Grotesk', sans-serif;
@@ -774,7 +774,8 @@ section:not(.hero) {
   gap: 6px;
   padding: 12px 28px;
   border-radius: 30px;
-  background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+  background: linear-gradient(135deg, var(--electric-violet) 0%, var(--primary) 100%);
+  box-shadow: 0 6px 24px rgba(168, 85, 247, 0.55);
   color: #ffffff;
   font-weight: 700;
   font-size: 15px;
@@ -4002,7 +4003,8 @@ section:not(.hero) {
   padding: 14px 32px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+  background: linear-gradient(135deg, var(--electric-violet) 0%, var(--primary) 100%);
+  box-shadow: 0 6px 24px rgba(168, 85, 247, 0.55);
   color: #ffffff;
   font-family: var(--font-main);
   font-size: 15px;
@@ -4193,7 +4195,7 @@ section:not(.hero) {
   width: min(320px, 86vw);
   height: 100vh;
   height: 100dvh;
-  background: rgba(10, 18, 36, 0.98);
+  background: rgba(18, 10, 33, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-left: 1px solid rgba(139, 53, 232, 0.25);

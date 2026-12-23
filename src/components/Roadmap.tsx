@@ -65,7 +65,7 @@ export default function Roadmap() {
           <h2 className="section-title">
             My Career <span className="gradient-text">Run</span>
           </h2>
-          <p>Keep scrolling: she runs, the levels come to you.</p>
+          <p>Scroll through the levels of my journey.</p>
           <nav className="career-levels" aria-label="Jump to a career level">
             {stages.map((stage, i) => (
               <button

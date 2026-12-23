@@ -10,7 +10,7 @@
 
 .sky-sprite {
   position: absolute;
-  opacity: 0.34;
+  opacity: 0.26;
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
 }
@@ -101,7 +101,7 @@
 /* Smaller and fainter on phones so text stays easy to read */
 @media (max-width: 600px) {
   .sky-sprite {
-    opacity: 0.22;
+    opacity: 0.16;
     zoom: 0.65;
   }
 }

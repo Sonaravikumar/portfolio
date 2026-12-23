@@ -336,7 +336,7 @@
   font-size: clamp(1.55rem, 2.5vw, 2.3rem);
   line-height: 1;
   min-width: 40px;
-  background: linear-gradient(135deg, #8b35e8 0%, #b78bff 100%);
+  background: linear-gradient(135deg, #a855f7 0%, #8b35e8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

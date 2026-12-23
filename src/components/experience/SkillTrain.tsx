@@ -4,7 +4,7 @@ import "./SkillTrain.css";
 function Engine() {
   return (
     <svg className="train-engine" viewBox="0 0 120 46">
-      <path d="M118 2H66C38 2 14 18 4 30c-4 5-1 10 6 10h108Z" fill="#8b35e8" />
+      <path d="M118 2H66C38 2 14 18 4 30c-4 5-1 10 6 10h108Z" fill="#5b2a9e" />
       <path d="M64 8c-14 1-27 8-34 16h34Z" fill="#08050d" />
       <rect x="74" y="8" width="16" height="13" rx="4" fill="#08050d" />
       <rect x="96" y="8" width="16" height="13" rx="4" fill="#08050d" />
