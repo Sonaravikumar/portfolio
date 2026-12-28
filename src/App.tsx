@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import HeaderIntro from "./components/HeaderIntro";
-import loadingVideo from "./assets/loading.mp4";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import About from "./components/About";
@@ -13,8 +12,8 @@ import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import ApiPlayground from "./components/creative/ApiPlayground";
 import CommandPalette from "./components/creative/CommandPalette";
-import RunningBackdrop from "./components/creative/RunningBackdrop";
-import LoadingBackdrop from "./components/creative/LoadingBackdrop";
+import RequestTrace from "./components/creative/RequestTrace";
+import BootScreen from "./components/creative/BootScreen";
 import { architectures } from "./data/portfolio";
 
 function App() {
@@ -100,7 +99,7 @@ function App() {
         <HeaderIntro onExplore={handleExplore} />
       ) : (
         <div className="portfolio-shell-enter">
-          <RunningBackdrop />
+          <RequestTrace />
           <Navbar />
           <Hero />
           <About />
@@ -122,31 +121,7 @@ function App() {
       {isTransitioning && (
         <div className="portfolio-transition-curtain" aria-hidden="true">
           <div className="curtain-glow-line" />
-          <LoadingBackdrop />
-          <div className="video-transition-stage">
-            <div className="video-transition-wrap">
-              <video
-                src={loadingVideo}
-                autoPlay
-                muted
-                playsInline
-                className="transition-loading-video"
-              />
-            </div>
-
-            <div className="loading-dot-bar-wrap">
-              <span className="loading-dot-label">Loading Portfolio</span>
-              <div className="loading-dot-bar">
-                {Array.from({ length: 7 }).map((_, idx) => (
-                  <span
-                    key={idx}
-                    className="loading-dot-node"
-                    style={{ "--dot-idx": idx } as React.CSSProperties}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
+          <BootScreen />
         </div>
       )}
     </>

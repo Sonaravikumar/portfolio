@@ -69,7 +69,7 @@
   padding: 22px 14px 14px;
   border: 2px solid var(--border);
   border-radius: 16px;
-  background: linear-gradient(180deg, #2a1452, #130a26 55%);
+  background: linear-gradient(180deg, #2a1452, #0b0a0f 55%);
   color: var(--text-main);
   font: inherit;
   text-align: center;
@@ -79,7 +79,7 @@
 
 .xp-badge.active {
   border-color: var(--light-glow);
-  box-shadow: 0 0 36px rgba(168, 85, 247, 0.55);
+  box-shadow: 0 0 36px rgba(139, 53, 232, 0.55);
   translate: 0 8px;
 }
 
@@ -165,7 +165,7 @@
   border: 1px solid var(--border);
   border-left: 3px solid var(--electric-violet);
   border-radius: 12px;
-  background: rgba(19, 10, 38, 0.92);
+  background: rgba(14, 13, 18, 0.92);
   font-size: 13.5px;
   animation: xpShow 0.4s ease backwards;
   animation-delay: calc(var(--i) * 45ms);

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { profile } from "../../data/portfolio";
+import robot from "../../assets/CUTE AI ROBOT.png";
 import "./Creative.css";
 
 interface Command {
@@ -45,6 +46,7 @@ function CommandPalette() {
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
+  const [fallen, setFallen] = useState(false);
 
   const matches = commands.filter((c) =>
     `${c.tag} ${c.label}`.toLowerCase().includes(query.trim().toLowerCase())
@@ -94,6 +96,19 @@ function CommandPalette() {
 
   return (
     <>
+      {/* The robot is its own control, a sibling of the button, so poking it can never open the menu */}
+      <button type="button" className="cmdk-buddy" onClick={() => setFallen(true)} aria-label="Poke the robot">
+        <img
+          className={`cmdk-robot${fallen ? " fallen" : ""}`}
+          src={robot}
+          alt=""
+          onAnimationEnd={() => setFallen(false)}
+        />
+        <span className="cmdk-hi" aria-hidden="true">
+          {fallen ? "Whoa! 😵" : "Hi! 👋"}
+        </span>
+      </button>
+
       <button type="button" className="cmdk-fab" onClick={() => toggle(true)} aria-label="Open quick menu">
         <span aria-hidden="true">✦</span>
         <span className="cmdk-label">Quick jump</span>

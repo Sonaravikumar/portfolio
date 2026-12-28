@@ -3,63 +3,73 @@ import { skillCategories } from "../data/portfolio";
 import skillImg from "../assets/skill.png";
 import "./Skills.css";
 
-/** Skills as building blocks: pick a category and its blocks drop into place. */
+/** Skills as a server rack: each category is a unit, and opening it shows what runs on it. */
 function Skills() {
-  const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(0);
   const [showAll, setShowAll] = useState(false);
-  const shown = showAll ? skillCategories : [skillCategories[active]];
 
   return (
     <section className="sk" id="skills">
       <h2 className="section-title">
         I&apos;ve <span className="gradient-text">Built With</span>
       </h2>
-      <p className="section-subtitle">Pick a block to see what I build with it.</p>
+      <p className="section-subtitle">Open a unit in the rack to see what runs on it.</p>
 
       <div className="sk-layout">
         <figure className="sk-art">
           <img src={skillImg} alt="Sona stacking building blocks" />
         </figure>
 
-        <div className="sk-panel">
-          <div className="sk-picker">
-            {skillCategories.map((category, i) => (
-              <button
-                key={category.title}
-                type="button"
-                className={!showAll && i === active ? "active" : ""}
-                aria-pressed={!showAll && i === active}
-                onClick={() => {
-                  setActive(i);
-                  setShowAll(false);
-                }}
-              >
-                {category.title}
-              </button>
-            ))}
-            <button
-              type="button"
-              className={`sk-all${showAll ? " active" : ""}`}
-              aria-pressed={showAll}
-              onClick={() => setShowAll((v) => !v)}
-            >
-              Show all
+        <div className="sk-rack">
+          <div className="sk-rack-head">
+            <span>
+              skill-rack · {skillCategories.length} units
+            </span>
+            <button type="button" aria-pressed={showAll} onClick={() => setShowAll((v) => !v)}>
+              {showAll ? "Collapse" : "Power on all"}
             </button>
           </div>
 
-          {shown.map((category) => (
-            <div className="sk-group" key={category.title}>
-              <h3>{category.title}</h3>
-              {category.description && <p>{category.description}</p>}
-              <ul className="sk-blocks">
-                {category.skills.map((skill, i) => (
-                  <li key={skill} style={{ "--i": i } as React.CSSProperties}>
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {skillCategories.map((category, i) => {
+            const isOpen = showAll || i === open;
+            return (
+              <div className={`sk-unit${isOpen ? " open" : ""}`} key={category.title}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`sk-unit-${i}`}
+                    onClick={() => {
+                      setOpen(!showAll && i === open ? -1 : i);
+                      setShowAll(false);
+                    }}
+                  >
+                    <span className="sk-slot">U{String(i + 1).padStart(2, "0")}</span>
+                    <span className="sk-name">{category.title}</span>
+                    <span className="sk-leds" aria-hidden="true">
+                      {category.skills.map((skill, led) => (
+                        <i key={skill} style={{ "--i": led } as React.CSSProperties} />
+                      ))}
+                    </span>
+                    <span className="sk-count">{category.skills.length}</span>
+                  </button>
+                </h3>
+
+                <div className="sk-drawer" id={`sk-unit-${i}`} inert={!isOpen}>
+                  <div>
+                    {category.description && <p>{category.description}</p>}
+                    <ul>
+                      {category.skills.map((skill, port) => (
+                        <li key={skill} style={{ "--i": port } as React.CSSProperties}>
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

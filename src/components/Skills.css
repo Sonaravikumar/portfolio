@@ -1,4 +1,4 @@
-/* Skills: building blocks */
+/* Skills: a server rack */
 
 .sk-layout {
   display: grid;
@@ -19,78 +19,186 @@
   filter: drop-shadow(0 0 40px rgba(139, 53, 232, 0.45));
 }
 
-.sk-panel {
+.sk-rack {
+  min-width: 0;
+  padding: 0 14px 14px;
+  border: 1px solid rgba(139, 53, 232, 0.3);
+  border-radius: 14px;
+  background: rgba(5, 5, 6, 0.86);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+.sk-rack-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 2px;
+  font: 600 11px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.sk-rack-head button {
+  padding: 6px 12px;
+  border: 1px solid rgba(139, 53, 232, 0.5);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--secondary);
+  font: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sk-rack-head button:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* One rack unit, with a screw hole at each end */
+.sk-unit {
+  position: relative;
+  margin-top: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: #0b0a0f;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.sk-unit:hover {
+  border-color: rgba(139, 53, 232, 0.55);
+}
+
+.sk-unit.open {
+  border-color: var(--primary);
+  box-shadow: inset 3px 0 0 var(--primary), 0 10px 30px rgba(139, 53, 232, 0.18);
+  transform: translateX(-10px);
+}
+
+.sk-unit h3 {
+  font-size: inherit;
+}
+
+.sk-unit h3 button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 16px;
+  border: 0;
+  background: none;
+  color: var(--text-main);
+  font: 600 14px var(--font-main);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sk-slot,
+.sk-count {
+  flex-shrink: 0;
+  font: 600 11px ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: var(--secondary);
+}
+
+.sk-name {
+  flex: 1;
   min-width: 0;
 }
 
-.sk-picker {
+.sk-count {
+  width: 18px;
+  text-align: right;
+  color: var(--text-dim);
+}
+
+/* One status light per skill in the unit */
+.sk-leds {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
-.sk-picker button {
-  padding: 9px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #160c2b;
-  box-shadow: 0 5px 0 #3b1d6e;
-  color: var(--text-main);
-  font: 600 13px var(--font-main);
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+.sk-leds i {
+  width: 4px;
+  height: 12px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.2s calc(var(--i) * 40ms);
 }
 
-.sk-picker button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 0 #3b1d6e;
-}
-
-.sk-picker button.active {
+.sk-unit.open .sk-leds i {
   background: var(--primary);
-  border-color: var(--light-glow);
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 #3b1d6e;
+  animation: skBlink 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.37s);
 }
 
-.sk-group {
-  margin-top: 28px;
+@keyframes skBlink {
+  50% {
+    opacity: 0.3;
+  }
 }
 
-.sk-group h3 {
-  font-size: 22px;
+/* Drawer slides open by animating the grid row */
+.sk-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.sk-group > p {
+.sk-unit.open .sk-drawer {
+  grid-template-rows: 1fr;
+}
+
+.sk-drawer > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sk-drawer p {
+  padding: 12px 16px 0;
+  border-top: 1px dashed rgba(139, 53, 232, 0.35);
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
-.sk-blocks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 12px;
-  margin-top: 16px;
+/* Skills listed like mounted services */
+.sk-drawer ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 2px 18px;
+  padding: 10px 16px 16px;
   list-style: none;
 }
 
-/* Each skill is a glassy cube that drops in, one after another */
-.sk-blocks li {
-  padding: 13px 16px;
-  border: 1px solid rgba(216, 180, 254, 0.4);
-  border-radius: 8px;
-  background: linear-gradient(150deg, rgba(139, 53, 232, 0.22), rgba(59, 29, 110, 0.5));
-  box-shadow: 5px 5px 0 rgba(139, 53, 232, 0.2), inset 0 0 14px rgba(216, 180, 254, 0.2);
-  font-size: 13.5px;
-  font-weight: 600;
-  animation: skDrop 0.55s cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
-  animation-delay: calc(var(--i) * 55ms);
+.sk-drawer li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font: 500 12.5px/1.45 ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
-@keyframes skDrop {
+.sk-drawer li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.sk-unit.open li {
+  animation: skMount 0.35s ease-out backwards;
+  animation-delay: calc(var(--i) * 40ms + 100ms);
+}
+
+@keyframes skMount {
   from {
     opacity: 0;
-    transform: translateY(-46px) rotate(-7deg);
+    transform: translateX(-12px);
   }
 }
 
@@ -105,10 +213,26 @@
     width: min(380px, 100%);
     justify-self: center;
   }
+
+  .sk-unit.open {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .sk-leds {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sk-blocks li {
+  .sk-drawer,
+  .sk-unit {
+    transition: none;
+  }
+
+  .sk-unit.open li,
+  .sk-unit.open .sk-leds i {
     animation: none;
   }
 }

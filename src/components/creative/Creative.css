@@ -79,7 +79,7 @@
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background: rgba(8, 5, 13, 0.82);
+  background: rgba(5, 5, 6, 0.82);
   overflow: hidden;
 }
 
@@ -136,7 +136,7 @@
 
 .api-route li.live::before {
   border-color: var(--light-glow);
-  box-shadow: 0 0 0 5px rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 0 5px rgba(139, 53, 232, 0.3);
 }
 
 .api-console-bar,
@@ -212,7 +212,7 @@
   padding: 10px 16px;
   border: 1px solid var(--border-hover);
   border-radius: 999px;
-  background: rgba(18, 10, 33, 0.9);
+  background: rgba(14, 13, 18, 0.9);
   color: var(--text-main);
   font: 600 13px var(--font-main);
   cursor: pointer;
@@ -233,6 +233,119 @@
   color: var(--light-glow);
 }
 
+/* Robot sitting on the top edge of the button. This box is the robot's click area:
+   it stays put while he falls, and catches clicks that would otherwise reach the button. */
+.cmdk-buddy {
+  position: fixed;
+  left: 29px;
+  bottom: 50px;
+  z-index: 901;
+  width: 64px;
+  height: 67px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+}
+
+.cmdk-buddy:active {
+  cursor: grabbing;
+}
+
+/* The image has empty space below its feet, so it hangs past the click area */
+.cmdk-robot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(139, 53, 232, 0.6));
+  transform-origin: 50% 83%;
+  animation: cmdkWave 3.6s ease-in-out infinite;
+}
+
+.cmdk-hi {
+  position: absolute;
+  left: 62px;
+  top: 5px;
+  padding: 4px 10px;
+  border-radius: 12px 12px 12px 2px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  transform-origin: bottom left;
+  animation: cmdkHi 3.6s ease-in-out infinite;
+}
+
+/* Poked: tips over backwards where it sits, lies there a moment, then sits up */
+.cmdk-robot.fallen {
+  animation: cmdkFall 2.2s ease-in-out;
+}
+
+@keyframes cmdkFall {
+  0%, 100% {
+    transform: perspective(200px) rotateX(0deg);
+  }
+  8% {
+    transform: perspective(200px) rotateX(-12deg);
+  }
+  28%, 70% {
+    transform: perspective(200px) rotateX(62deg);
+    translate: 0 -7px;
+  }
+  36% {
+    transform: perspective(200px) rotateX(50deg);
+    translate: 0 -7px;
+  }
+  44% {
+    transform: perspective(200px) rotateX(62deg);
+    translate: 0 -7px;
+  }
+  90% {
+    transform: perspective(200px) rotateX(-8deg);
+  }
+}
+
+@keyframes cmdkFade {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes cmdkWave {
+  0%, 40%, 100% {
+    transform: rotate(0deg);
+  }
+  10%, 30% {
+    transform: rotate(-9deg);
+  }
+  20% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes cmdkHi {
+  0%, 100% {
+    transform: scale(0.92);
+  }
+  15%, 35% {
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmdk-robot,
+  .cmdk-hi {
+    animation: none;
+  }
+
+  /* No tipping: a brief dim instead */
+  .cmdk-robot.fallen {
+    animation: cmdkFade 1.5s ease;
+  }
+}
+
 .cmdk-backdrop {
   position: fixed;
   inset: 0;
@@ -241,7 +354,7 @@
   justify-content: center;
   align-items: flex-start;
   padding: 14vh 16px 16px;
-  background: rgba(8, 5, 13, 0.72);
+  background: rgba(5, 5, 6, 0.72);
   backdrop-filter: blur(6px);
 }
 
@@ -249,7 +362,7 @@
   width: min(520px, 100%);
   border: 1px solid var(--border-hover);
   border-radius: 18px;
-  background: #120a21;
+  background: #0b0a0f;
   overflow: hidden;
   box-shadow: 0 24px 70px rgba(139, 53, 232, 0.35);
 }
@@ -323,75 +436,3 @@
   }
 }
 
-/* Running backdrop (after the hero) */
-.run-backdrop {
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  pointer-events: none;
-}
-
-.run-backdrop.visible {
-  opacity: 1;
-}
-
-/* The lane stops short of the bottom-right corner, where the Netlify badge sits */
-.run-lane {
-  position: fixed;
-  left: 190px;
-  right: 240px;
-  bottom: 14px;
-  height: 40px;
-  z-index: 800;
-  border-bottom: 2px dashed var(--border);
-}
-
-.run-runner {
-  position: absolute;
-  bottom: 0;
-  left: calc(var(--run, 0) * (100% - 34px));
-  transition: left 0.2s linear;
-}
-
-.run-runner img {
-  display: block;
-  width: 34px;
-  height: 38px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.8));
-}
-
-.run-lane.running img {
-  animation: runBob 0.28s ease-in-out infinite alternate;
-}
-
-.run-lane.running .run-runner::before {
-  content: "";
-  position: absolute;
-  right: 100%;
-  bottom: 12px;
-  width: 46px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, transparent, var(--electric-violet));
-}
-
-@keyframes runBob {
-  from {
-    transform: translateY(0) rotate(4deg);
-  }
-  to {
-    transform: translateY(-7px) rotate(12deg);
-  }
-}
-
-@media (max-width: 860px) {
-  .run-lane {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .run-backdrop {
-    display: none;
-  }
-}

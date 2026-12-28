@@ -82,8 +82,8 @@ function Navbar() {
             <defs>
               <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#8b35e8" />
-                <stop offset="50%" stopColor="#a855f7" />
-                <stop offset="100%" stopColor="#d8b4fe" />
+                <stop offset="50%" stopColor="#8b35e8" />
+                <stop offset="100%" stopColor="#c49af5" />
               </linearGradient>
             </defs>
             <rect
@@ -92,7 +92,7 @@ function Navbar() {
               width="60"
               height="60"
               rx="15"
-              fill="#08050d"
+              fill="#050506"
               stroke="url(#navLogoGrad)"
               strokeWidth="3.5"
             />

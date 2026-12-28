@@ -1,0 +1,175 @@
+/* Backend-themed backgrounds: network canvas, scroll request trace, boot screen */
+
+.backend-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.backend-canvas.site-backdrop {
+  position: fixed;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+/* ── Request trace (left edge) ── */
+.trace-rail {
+  --trace: 0;
+  position: fixed;
+  left: 14px;
+  top: 28vh;
+  height: 46vh;
+  width: 1px;
+  z-index: 800;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.trace-fill {
+  width: 100%;
+  height: calc(var(--trace) * 100%);
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.trace-stage {
+  position: absolute;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  background: var(--bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transform: rotate(45deg);
+}
+
+.trace-stage.done {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.trace-stage.current {
+  box-shadow: 0 0 0 4px rgba(139, 53, 232, 0.25);
+}
+
+/* Only the current stage is labelled, written along the rail so it stays in the margin */
+.trace-stage em {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  white-space: nowrap;
+  font: normal 600 10px/1 ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  opacity: 0;
+  transform: rotate(-45deg) rotate(-90deg) translate(14px, 0);
+  transform-origin: 0 0;
+}
+
+.trace-stage.current em {
+  opacity: 1;
+}
+
+@media (max-width: 1120px) {
+  .trace-rail {
+    display: none;
+  }
+}
+
+/* ── Boot screen ── */
+.boot-panel {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 100%);
+  background: rgba(5, 5, 6, 0.92);
+  border: 1px solid rgba(139, 53, 232, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(139, 53, 232, 0.14);
+  overflow: hidden;
+  font: 500 13px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+.boot-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.boot-log {
+  list-style: none;
+  padding: 16px 18px;
+}
+
+.boot-log li {
+  display: flex;
+  gap: 12px;
+  padding: 3px 0;
+  opacity: 0;
+  animation: bootLine 0.3s ease-out forwards;
+}
+
+.boot-log b {
+  width: 56px;
+  flex-shrink: 0;
+  color: var(--secondary);
+}
+
+.boot-log span {
+  flex: 1;
+  color: var(--text-main);
+}
+
+.boot-log i {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.boot-log .boot-ready {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.boot-ready span {
+  color: var(--secondary);
+}
+
+.boot-progress {
+  height: 2px;
+  background: var(--primary);
+  transform-origin: left;
+  animation: bootProgress 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes bootLine {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bootProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-log li,
+  .boot-progress {
+    animation: none;
+    opacity: 1;
+  }
+}

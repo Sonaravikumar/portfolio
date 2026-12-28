@@ -6,7 +6,7 @@
   padding: 12px;
   border: 1px solid var(--border-hover);
   border-radius: 26px;
-  background: rgba(8, 5, 13, 0.86);
+  background: rgba(5, 5, 6, 0.86);
   box-shadow: 0 0 80px rgba(139, 53, 232, 0.28);
 }
 
@@ -18,7 +18,7 @@
   border-radius: 18px;
   background:
     radial-gradient(at 0% 0%, rgba(139, 53, 232, 0.22), transparent 55%),
-    #100920;
+    #0b0a0f;
   animation: sceneCut 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -152,7 +152,7 @@
   height: 38px;
   border: 1px solid var(--border-hover);
   border-radius: 50%;
-  background: rgba(18, 10, 33, 0.8);
+  background: rgba(14, 13, 18, 0.8);
   color: var(--text-main);
   cursor: pointer;
 }
@@ -167,9 +167,9 @@
   padding: 16px 10px;
   border-radius: 12px;
   background:
-    repeating-linear-gradient(90deg, rgba(216, 180, 254, 0.45) 0 10px, transparent 10px 22px) top 5px left / 100% 6px no-repeat,
-    repeating-linear-gradient(90deg, rgba(216, 180, 254, 0.45) 0 10px, transparent 10px 22px) bottom 5px left / 100% 6px no-repeat,
-    #100920;
+    repeating-linear-gradient(90deg, rgba(196, 154, 245, 0.45) 0 10px, transparent 10px 22px) top 5px left / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, rgba(196, 154, 245, 0.45) 0 10px, transparent 10px 22px) bottom 5px left / 100% 6px no-repeat,
+    #0b0a0f;
 }
 
 .reel-frame {

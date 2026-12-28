@@ -48,7 +48,7 @@ section#roadmap.career-run {
 .career-card {
   border: 1px solid var(--border);
   border-radius: 22px;
-  background: rgba(16, 9, 32, 0.92);
+  background: rgba(11, 10, 15, 0.92);
   padding: 22px;
 }
 
@@ -65,7 +65,7 @@ section#roadmap.career-run {
   object-fit: cover;
   object-position: top;
   border-radius: 14px;
-  background: radial-gradient(circle at 50% 40%, rgba(139, 53, 232, 0.55), #100920 75%);
+  background: radial-gradient(circle at 50% 40%, rgba(139, 53, 232, 0.55), #0b0a0f 75%);
 }
 
 .career-commit {
@@ -211,7 +211,7 @@ section#roadmap.career-run {
     border-radius: 50%;
     border: 3px solid var(--light-glow);
     background: #2a1650;
-    box-shadow: 0 0 26px rgba(168, 85, 247, 0.75);
+    box-shadow: 0 0 26px rgba(139, 53, 232, 0.75);
     animation: outfitSwap 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
