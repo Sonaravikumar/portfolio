@@ -8,10 +8,20 @@ import level5 from "../assets/roadmap level 5.png";
 import "./Roadmap.css";
 
 // One outfit per level: the runner changes as she levels up
-const outfits = [level1, level2, level3, level4, level5];
+const outfits = [level5, level2, level3, level4, level1];
 const last = stages.length - 1;
 
-/** Career as a side-scrolling run: scrolling down moves the track past the runner. */
+// Each level is its own season; `bit` is what drifts across the sky
+const seasons = [
+  { id: "spring", name: "Spring", bit: "🌸" },
+  { id: "summer", name: "Summer", bit: "✨" },
+  { id: "monsoon", name: "Monsoon", bit: "💧" },
+  { id: "autumn", name: "Autumn", bit: "🍂" },
+  { id: "winter", name: "Winter", bit: "❄️" },
+];
+const drops = Array.from({ length: 18 }, (_, i) => i);
+
+/** Career as seasons in the clouds: scrolling merges a level's clouds into one, which splits into the next. */
 export default function Roadmap() {
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -27,6 +37,10 @@ export default function Roadmap() {
       const p = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0;
       section.style.setProperty("--p", String(p));
       setActive(Math.round(p * last));
+      // 0 while resting on a level (clouds apart), 1 halfway to the next one (merged; the level swaps)
+      const step = (p * last) % 1;
+      const cover = Math.min(1, Math.max(0, (0.44 - Math.abs(step - 0.5)) / 0.34));
+      section.style.setProperty("--cover", String(cover));
 
       if (rect.top < window.innerHeight && rect.bottom > 0) {
         setRunning(true);
@@ -58,9 +72,30 @@ export default function Roadmap() {
       className={`career-run${running ? " running" : ""}`}
       id="roadmap"
       ref={sectionRef}
+      data-season={seasons[active].id}
       style={{ "--count": stages.length } as React.CSSProperties}
     >
       <div className="career-stage">
+        {/* Ambient clouds passing naturally across the sky */}
+        <div className="career-passing-clouds" aria-hidden="true">
+          <span className="passing-cloud pc-1" />
+          <span className="passing-cloud pc-2" />
+          <span className="passing-cloud pc-3" />
+          <span className="passing-cloud pc-4" />
+          <span className="passing-cloud pc-5" />
+        </div>
+
+        <div className="career-weather" aria-hidden="true" key={active}>
+          {drops.map((n) => (
+            <span
+              key={n}
+              style={{ left: `${(n * 37 + 5) % 100}%`, animationDelay: `${-n * 0.7}s`, animationDuration: `${6 + (n % 5)}s` }}
+            >
+              {seasons[active].bit}
+            </span>
+          ))}
+        </div>
+
         <header className="career-head">
           <h2 className="section-title">
             My Career <span className="gradient-text">Run</span>
@@ -84,20 +119,37 @@ export default function Roadmap() {
         <div className="career-window">
           <ol className="career-track">
             {stages.map((stage, i) => (
-              <li key={stage.id} className={`career-card${i === active ? " current" : ""}`}>
-                <img className="career-portrait" src={outfits[i]} alt={`Sona at ${stage.level}`} loading="lazy" />
-                <span className="career-commit">
-                  {stage.level} · {stage.rank} · {stage.period}
-                </span>
-                <h3>{stage.title}</h3>
-                <p className="career-sub">{stage.subtitle}</p>
-                <p className="career-desc">{stage.description}</p>
-                <p className="career-highlight">✦ {stage.highlight}</p>
-                <ul className="career-skills">
-                  {stage.skills.map((skill) => (
-                    <li key={skill}>{skill}</li>
-                  ))}
-                </ul>
+              <li
+                key={stage.id}
+                className={`career-cloud${i === active ? " current" : ""}`}
+                data-season={seasons[i].id}
+              >
+                <div className="career-bit">
+                  <p className="career-season">
+                    {seasons[i].bit} {seasons[i].name}
+                  </p>
+                  <span className="career-commit">
+                    {stage.level} · {stage.rank} · {stage.period}
+                  </span>
+                  <h3>{stage.title}</h3>
+                  <p className="career-sub">{stage.subtitle}</p>
+                </div>
+                <div className="career-bit">
+                  <p className="career-desc">{stage.description}</p>
+                </div>
+                <div className="career-bit">
+                  <p className="career-highlight">✦ {stage.highlight}</p>
+                </div>
+                <div className="career-bit">
+                  <ul className="career-skills">
+                    {stage.skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="career-merged" aria-hidden="true">
+                  {seasons[i].bit} {seasons[i].name}
+                </p>
               </li>
             ))}
           </ol>
